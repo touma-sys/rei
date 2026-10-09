@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- フィルタ -->
+  <ItemGroup>
+    <!-- ゲーム -->
+    <Filter Include="Game">
+      <UniqueIdentifier>{2cb470d3-39da-4469-8d29-3b4c1fc1127b}</UniqueIdentifier>
+    </Filter>
+    <!-- ライブラリ -->
+    <Filter Include="Library">
+      <UniqueIdentifier>{b3532405-f2dc-4ee1-af4d-61c8a636a7ae}</UniqueIdentifier>
+    </Filter>
+    <!-- 埋め込みリソース -->
+    <Filter Include="EmbeddedResources">
+      <UniqueIdentifier>{292890c5-e893-4930-b5be-f69a71f521d4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="EmbeddedResources\Icon">
+      <UniqueIdentifier>{465c4a3b-3249-400b-a5dd-a9619b66ffc0}</UniqueIdentifier>
+    </Filter>
+    <!-- リソース -->
+    <Filter Include="Resources">
+      <UniqueIdentifier>{3138f214-865c-4403-a628-49fbb560444c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Resources\Sounds">
+      <UniqueIdentifier>{67809dd6-2240-434e-816d-b3aac7016e22}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Resources\Textures">
+      <UniqueIdentifier>{48aa4fce-5282-4008-afd6-7bfddd934eb5}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <!-- ファイル -->
+  <ItemGroup>
+    <!-- プリコンパイル済みヘッダー -->
+    <ClCompile Include="pch.cpp" />
+    <ClInclude Include="pch.h" />
+    <!-- メイン -->
+    <ClCompile Include="WinMain.cpp" />
+    <!-- ゲーム -->
+    <ClCompile Include="Game\Game.cpp">
+      <Filter>Game</Filter>
+    </ClCompile>
+    <ClInclude Include="Game\Game.h">
+      <Filter>Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Screen.h">
+      <Filter>Game</Filter>
+    </ClInclude>
+    <!-- ライブラリ -->
+    <ClInclude Include="Library\DebugHelper.h">
+      <Filter>Library</Filter>
+    </ClInclude>
+    <ClInclude Include="Library\GameLib.h">
+      <Filter>Library</Filter>
+    </ClInclude>
+    <ClCompile Include="Library\GameLibTime.cpp">
+      <Filter>Library</Filter>
+    </ClCompile>
+    <ClInclude Include="Library\GameLibTime.h">
+      <Filter>Library</Filter>
+    </ClInclude>
+    <ClInclude Include="Library\MemoryLeakDetector.h">
+      <Filter>Library</Filter>
+    </ClInclude>
+    <!-- 埋め込みリソース -->
+    <ClInclude Include="EmbeddedResources\Resource.h">
+      <Filter>EmbeddedResources</Filter>
+    </ClInclude>
+    <ResourceCompile Include="EmbeddedResources\Resource.rc">
+      <Filter>EmbeddedResources</Filter>
+    </ResourceCompile>
+    <Image Include="EmbeddedResources\Icon\Game.ico">
+      <Filter>EmbeddedResources\Icon</Filter>
+    </Image>
+    <!-- リソースファイル -->
+    <None Include="Resources\Sounds\SE00.ogg">
+      <Filter>Resources\Sounds</Filter>
+    </None>
+    <Image Include="Resources\Textures\TridentLogo.png">
+      <Filter>Resources\Textures</Filter>
+    </Image>
+    <ClCompile Include="Game\Player.cpp">
+      <Filter>Game</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Stage.cpp">
+      <Filter>Game</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Enemy.cpp">
+      <Filter>Game</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Game\Player.h">
+      <Filter>Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Stage.h">
+      <Filter>Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Enemy.h">
+      <Filter>Game</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>
