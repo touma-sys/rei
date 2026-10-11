@@ -92,9 +92,6 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <None Include="packages.config" />
-  </ItemGroup>
-  <ItemGroup>
     <ClInclude Include="Game\Player.h">
       <Filter>Game</Filter>
     </ClInclude>
@@ -107,5 +104,11 @@
     <ClInclude Include="Game\PlayerTechnique.h">
       <Filter>Game</Filter>
     </ClInclude>
+    <ClInclude Include="Game\GameMath.h">
+      <Filter>Game</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
   </ItemGroup>
 </Project>
