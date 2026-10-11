@@ -1,4 +1,3 @@
- // 多重インクルードの防止 ========
 #pragma once
 #include<cmath>
 #include <DxLib.h>

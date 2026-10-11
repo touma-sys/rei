@@ -52,7 +52,7 @@ Game::~Game()
 void Game::Initialize()
 {
 	// ゲームの初期化
-
+	m_player.Initialize(Vector2D{100.0f,100.0f});
 }
 
 
@@ -69,10 +69,8 @@ void Game::Update(float elapsedTime)
 	// キー入力の取得
 	m_oldKey = m_key;
 	m_key    = GetJoypadInputState(DX_INPUT_KEY_PAD1);
-
-
 	// ゲームの更新
-
+	m_player.Update(m_key);
 }
 
 
@@ -88,7 +86,7 @@ void Game::Render()
 {
 	// ゲームの描画
 
-
+	m_player.Render();
 
 }
 
