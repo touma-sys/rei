@@ -1,16 +1,17 @@
 ﻿#pragma once
 #include"GameMath.h"
 #include"pch.h"
+#include"Stage.h"
 class Player
 {
 public:
 	
 	Player();
 	// 初期化処理
-	void Initialize(Vector2D startPosition);
+	void Initialize(Vector2D startPositio);
 
 	// 更新処理
-	void Update(int key);
+	void Update(int keyn,float timeScale,float groundY);
 
 	// 描画処理
 	void Render();
@@ -20,13 +21,14 @@ public:
 
 private:
 	static constexpr float RADIUS = 14.0f;//プレイヤーの大きさ
-	static constexpr float MOVE_SPEED = 7.0f;
-	static constexpr float GRAVITY = 1.0f;       ///< 重力加速度
-	static constexpr float JUMP_POWER = 12.0f;   ///< ジャンプの初速
-	static constexpr float MAX_FALL_SPEED = 100.0f; ///< 落下速度の上限
-	int GetJoypadInputState(int InputType);
+	static constexpr float MOVE_SPEED = 420.0f;
+	static constexpr float GRAVITY = 3600.0f;       ///< 重力加速度
+	static constexpr float JUMP_POWER = 900.0f;   ///< ジャンプの初速
+	static constexpr float MAX_FALL_SPEED = 720.0f; ///< 落下速度の上限
 
+	int GetJoypadInputState(int InputType);
+	bool m_isGrounded = false;
 	Vector2D m_position;
-	
+	Vector2D m_velocity;
 };
 
