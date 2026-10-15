@@ -1,5 +1,6 @@
 ﻿#pragma once
 #include"GameMath.h"
+#include"pch.h"
 struct Rect
 {
 	float x;
@@ -12,11 +13,11 @@ class Stage
 {
 public:
 	const int   BLOCK_COUNT = 20;     // 並べるブロックの個数
-	const float BLOCK_WIDTH = 300.0f;  // ブロック1枚の横幅
+	const int BLOCK_WIDTH = 300;  // ブロック1枚の横幅
 	const float BLOCK_HEIGHT = 128.0f;   // ブロック1枚の高さ（地面の厚み）
-	const float GAP = 0.0f;    // ブロック同士の間隔（0なら隙間なく連続）
-	const float START_X = 0.0f;    // 敷き始めのX座標
-	const float GROUND_Y = 600.0f;  // 地面の上面のY座標（この高さに乗る）
+	const int GAP = 0;   // ブロック同士の間隔（0なら隙間なく連続）
+	const int START_X = 0;    // 敷き始めのX座標
+	const int GROUND_Y = 600;  // 地面の上面のY座標（この高さに乗る）
 
 	float GetGroundY();
 	Stage();

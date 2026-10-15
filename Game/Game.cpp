@@ -52,8 +52,10 @@ Game::~Game()
 void Game::Initialize()
 {
 	m_stage.Initialize();
+	m_enemy.Initialize(Vector2D{ 600.0f,300.0f });
 	// ゲームの初期化
 	m_player.Initialize(Vector2D{100.0f,100.0f});
+
 }
 
 
@@ -72,8 +74,9 @@ void Game::Update(float elapsedTime)
 	m_key    = GetJoypadInputState(DX_INPUT_KEY_PAD1);
 	// ゲームの更新	
 	m_stage.Update(elapsedTime);
+	m_enemy.Update(elapsedTime);
 	m_player.Update(m_key, elapsedTime,m_stage.GetGroundY());
-
+	
 }
 
 
@@ -88,7 +91,8 @@ void Game::Update(float elapsedTime)
 void Game::Render()
 {
 	// ゲームの描画
-m_stage.Render();
+    m_stage.Render();
+    m_enemy.Render();
 	m_player.Render();
 	
 }

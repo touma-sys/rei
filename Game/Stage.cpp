@@ -23,7 +23,7 @@ void Stage::Update(float elapsedTime) {
 void Stage::Render() {
 	
 	for (int i = 0; i < BLOCK_COUNT; i++) {
-		float x = START_X + i * (BLOCK_WIDTH + GAP);
+		int x = START_X + i * (BLOCK_WIDTH + GAP);
 		DrawBox((int)x, (int)GROUND_Y, (int)BLOCK_WIDTH+x, (int)BLOCK_HEIGHT+GROUND_Y, GetColor(100, 100, 100), TRUE);
 		//DrawBox((int)m_ground.x, (int)m_ground.y, (int)m_ground.x + 400, (int)m_ground.y + 40, GetColor(100,100,100), TRUE);
 	}

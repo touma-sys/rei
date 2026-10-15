@@ -44,7 +44,7 @@ void Player::Update(int key,float timeScale, float groundY) {
 
 // 描画処理
 void Player::Render() {
-	DrawBox((float)m_position.x, (float)m_position.y, (float)m_position.x+50, (float)m_position.y+50, GetColor(123, 123, 123), TRUE);
+	DrawBox((int)m_position.x, (int)m_position.y, (int)m_position.x+50, (int)m_position.y+50, GetColor(123, 123, 123), TRUE);
 }
 
 // 終了処理

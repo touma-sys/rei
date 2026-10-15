@@ -21,7 +21,7 @@ public:
 
 private:
 	static constexpr float RADIUS = 14.0f;//プレイヤーの大きさ
-	static constexpr float MOVE_SPEED = 420.0f;
+	static constexpr float MOVE_SPEED = 420.0f;  //移動速度
 	static constexpr float GRAVITY = 3600.0f;       ///< 重力加速度
 	static constexpr float JUMP_POWER = 900.0f;   ///< ジャンプの初速
 	static constexpr float MAX_FALL_SPEED = 720.0f; ///< 落下速度の上限

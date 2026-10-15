@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include<cmath>
 #include <DxLib.h>
 // ヘッダファイルの読み込み==

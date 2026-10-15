@@ -12,7 +12,7 @@
 #pragma once
 #include"Player.h"
 #include"Stage.h"
-
+#include"Enemy.h"
 // ヘッダファイルの読み込み ===================================================
 
 
@@ -41,8 +41,7 @@ private:
 	// 入力関連
 	int m_key;       ///< 現在のキー情報
 	int m_oldKey;    ///< 前回のキー情報
-	Player m_player;
-	Stage m_stage;
+
 
 // メンバ関数の宣言 -------------------------------------------------
 // コンストラクタ/デストラクタ
@@ -75,6 +74,7 @@ public:
 
 // 内部実装
 private:
-	
-
+	Player m_player;
+	Stage m_stage;
+	Enemy m_enemy;
 };
