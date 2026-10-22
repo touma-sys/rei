@@ -1,13 +1,7 @@
 ﻿#pragma once
 #include"GameMath.h"
+#include"Enemy.h"
 #include"pch.h"
-struct Rect
-{
-	float x;
-	float y;
-	float width;
-	float height;
-};
 class Stage
 	
 {
@@ -34,6 +28,5 @@ public:
 	void Finalize();
 private:
 	Rect m_ground;//左の位置
-	
 };
 

@@ -9,6 +9,14 @@
 /**
  * @brief 2次元ベクトル
  */
+struct Rect
+{
+    float x;
+    float y;
+    float width;
+    float height;
+};
+
     struct Vector2D
 {
     float x; ///< X成分
@@ -26,7 +34,15 @@ inline constexpr float ToDegrees(float radians)
 {
     return radians * (180.0f / DX_PI_F);
 }
-
+inline bool IsOverlap(Rect a, Rect b)
+{
+    // 重なっていたら true、重なっていなければ false を返す
+    if (a.x+a.width<b.x)return false;
+    if (a.x >b.x + b.width)return false;
+    if (a.y+a.height<b.y)return false;
+    if (a.y > b.y + b.height)return false;
+    return true;
+}
 /**
  * @brief [度] から [ラジアン] への単位変換
  *

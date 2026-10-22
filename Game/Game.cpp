@@ -25,6 +25,7 @@
 Game::Game()
 	: m_key{ 0 }
 	, m_oldKey{ 0 }
+	,m_isHit{0}
 {
 	// 乱数の初期値を設定
 	SRand(static_cast<int>(time(nullptr)));
@@ -74,9 +75,10 @@ void Game::Update(float elapsedTime)
 	m_key    = GetJoypadInputState(DX_INPUT_KEY_PAD1);
 	// ゲームの更新	
 	m_stage.Update(elapsedTime);
-	m_enemy.Update(elapsedTime);
+	m_enemy.Update(elapsedTime, m_player.GetPosition());
 	m_player.Update(m_key, elapsedTime,m_stage.GetGroundY());
-	
+	//m_isHit = IsOverlap(m_player.GetPosition()m_enemy.GrtRect);
+	m_isHit = IsOverlap(m_player.GetRect(), m_enemy.GetRect());
 }
 
 
@@ -94,7 +96,9 @@ void Game::Render()
     m_stage.Render();
     m_enemy.Render();
 	m_player.Render();
-	
+	if (m_isHit) {
+		DrawString(10, 40, L"HIT", GetColor(255, 255, 0));
+	}
 }
 
 

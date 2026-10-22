@@ -16,8 +16,19 @@ void Enemy::Initialize(Vector2D startPositio) {
 }
 
 // 更新処理
-void Enemy::Update(float elapsedTime) {
-
+void Enemy::Update(float elapsedTime, Vector2D playerPosition) {
+	Vector2D toPlayer;
+	toPlayer.x = playerPosition.x - m_enemyposition.x;
+	toPlayer.y = playerPosition.y - m_enemyposition.y;
+	float length = std::sqrt(toPlayer.x*toPlayer.x+toPlayer.y*toPlayer.y);
+		if (length > 0.0f) {
+			toPlayer.x = toPlayer.x / length;
+			toPlayer.y = toPlayer.y / length;
+		}
+		m_enemyvelocity.x = toPlayer.x * MOVE_SPEED;
+		m_enemyvelocity.y = toPlayer.y * MOVE_SPEED;
+		m_enemyposition.x += m_enemyvelocity.x * elapsedTime;
+		m_enemyposition.y += m_enemyvelocity.y * elapsedTime;
 }
 
 // 描画処理
@@ -26,8 +37,13 @@ void Enemy::Render()const {
 		DrawCircle((float)m_enemyposition.x, (float)m_enemyposition.y, (float)RADIUS, GetColor(255, 0, 0), TRUE);
 	}
 }
-
 // 終了処理
 void Enemy::Finalize() {
+
+}
+Rect Enemy::GetRect() {
+
+	return Rect{ m_enemyposition.x - RADIUS,m_enemyposition.y - RADIUS,
+		RADIUS * 2,RADIUS * 2 };
 
 }

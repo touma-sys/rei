@@ -51,3 +51,11 @@ void Player::Render() {
 void Player::Finalize() {
 
 }
+Vector2D Player::GetPosition() {
+	return m_position;
+}
+Rect Player::GetRect() {
+	return Rect{ m_position.x- RADIUS,m_position.y- RADIUS,
+		RADIUS*2,RADIUS*2 };
+
+}

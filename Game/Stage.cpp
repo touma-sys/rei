@@ -37,4 +37,5 @@ void Stage::Finalize() {
 }
 float Stage::GetGroundY() {
 	return  m_ground.y;
+	
 }
