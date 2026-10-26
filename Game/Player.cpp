@@ -21,7 +21,7 @@ void Player::Update(int key, int oldKey, float timeScale, float groundY){
 		if (key & PAD_INPUT_RIGHT) {
 			m_position.x+= MOVE_SPEED* timeScale;
 		}
-		if ((key & PAD_INPUT_2)&&m_isGrounded) {
+		if ((key & PAD_INPUT_UP)&&m_isGrounded) {
 			m_velocity.y -= JUMP_POWER;
 			m_isGrounded = false;
 		}
