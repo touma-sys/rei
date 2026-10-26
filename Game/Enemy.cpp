@@ -47,3 +47,13 @@ Rect Enemy::GetRect() {
 		RADIUS * 2,RADIUS * 2 };
 
 }
+void Enemy::TakeDamage(int damage) {
+	m_enemyHP -= damage;          // 体力を減らす
+
+	if (m_enemyHP <= 0) {         // 体力が0以下になったら
+		m_isAlive = false;       // 祓われた
+	}
+}
+bool Enemy::IsAlive() {
+	return m_isAlive;
+}

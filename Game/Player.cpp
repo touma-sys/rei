@@ -12,7 +12,8 @@ void Player::Initialize(Vector2D startPosition) {
 }
 
 // 更新処理
-void Player::Update(int key,float timeScale, float groundY) {
+void Player::Update(int key, int oldKey, float timeScale, float groundY){	
+	m_technique.Update(key,oldKey,timeScale);
 	float m_moveX = 0.0f;
 	    if (key & PAD_INPUT_LEFT) {
 		    m_position.x -= MOVE_SPEED* timeScale;
@@ -20,7 +21,7 @@ void Player::Update(int key,float timeScale, float groundY) {
 		if (key & PAD_INPUT_RIGHT) {
 			m_position.x+= MOVE_SPEED* timeScale;
 		}
-		if ((key & PAD_INPUT_UP)&&m_isGrounded) {
+		if ((key & PAD_INPUT_2)&&m_isGrounded) {
 			m_velocity.y -= JUMP_POWER;
 			m_isGrounded = false;
 		}
@@ -28,18 +29,27 @@ void Player::Update(int key,float timeScale, float groundY) {
 			m_position.y += MOVE_SPEED;
 		}*/
 		m_position.x += m_moveX;
-		m_velocity.y += GRAVITY  * timeScale;
-		
-		if (m_velocity.y > MAX_FALL_SPEED) {
-			m_velocity.y = MAX_FALL_SPEED;
+		if (m_technique.IsDashing()) {
+			// ダッシュ中：ダッシュの速度で動く（重力なし）
+			Vector2D dashVelocity = m_technique.GetDashVelocity();
+			m_position.x += dashVelocity.x * timeScale;
+			m_position.y += dashVelocity.y * timeScale;
+			m_velocity.y = 0.0f;
 		}
-
-		m_position.y += m_velocity.y * timeScale;
+		else {
+			// ふだん：重力で落ちる
+			m_velocity.y += GRAVITY * timeScale;
+			if (m_velocity.y > MAX_FALL_SPEED) {
+				m_velocity.y = MAX_FALL_SPEED;
+			}
+			m_position.y += m_velocity.y * timeScale;
+		}
 		if (m_position.y+40> groundY) {
 			m_position.y = groundY - 40;
 			m_isGrounded = true;
 		 m_velocity.y = 0.0f;
 		}
+		
 }
 
 // 描画処理
@@ -55,7 +65,9 @@ Vector2D Player::GetPosition() {
 	return m_position;
 }
 Rect Player::GetRect() {
-	return Rect{ m_position.x- RADIUS,m_position.y- RADIUS,
-		RADIUS*2,RADIUS*2 };
+	return Rect{ m_position.x, m_position.y, RADIUS, RADIUS };
 
+}
+bool Player::IsDashing() {
+	return m_technique.IsDashing();
 }

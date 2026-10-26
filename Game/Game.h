@@ -13,7 +13,6 @@
 #include"Player.h"
 #include"Stage.h"
 #include"Enemy.h"
-
 // ヘッダファイルの読み込み ===================================================
 
 
@@ -71,11 +70,11 @@ public:
 
 // 取得/設定
 public:
-
-
-// 内部実装
-private:
-	Player m_player;
+Player m_player;
 	Stage m_stage;
 	Enemy m_enemy;
+// 内部実装
+private:
+	
+
 };

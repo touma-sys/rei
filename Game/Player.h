@@ -2,6 +2,7 @@
 #include"GameMath.h"
 #include"pch.h"
 #include"Stage.h"
+#include"PlayerTechnique.h"
 class Player
 {
 public:
@@ -11,8 +12,7 @@ public:
 	void Initialize(Vector2D startPositio);
 
 	// 更新処理
-	void Update(int keyn,float timeScale,float groundY);
-
+	void Update(int key, int oldKey, float timeScale, float groundY);
 	// 描画処理
 	void Render();
 
@@ -20,6 +20,8 @@ public:
 	void Finalize();
 Vector2D GetPosition();
 Rect GetRect();
+bool IsDashing();
+
 private:
 	static constexpr float RADIUS = 14.0f;//プレイヤーの大きさ
 	static constexpr float MOVE_SPEED = 420.0f;  //移動速度
@@ -31,6 +33,6 @@ private:
 	bool m_isGrounded = false;
 	Vector2D m_position;
 	Vector2D m_velocity;
-	
+	PlayerTechnique m_technique;
 };
 
