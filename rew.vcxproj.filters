@@ -93,6 +93,9 @@
     <ClCompile Include="Game\StageEditor.cpp">
       <Filter>Game</Filter>
     </ClCompile>
+    <ClCompile Include="Game\Ofuda.cpp">
+      <Filter>Game</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Game\Player.h">
@@ -111,6 +114,9 @@
       <Filter>Game</Filter>
     </ClInclude>
     <ClInclude Include="Game\StageEditor.h">
+      <Filter>Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Ofuda.h">
       <Filter>Game</Filter>
     </ClInclude>
   </ItemGroup>

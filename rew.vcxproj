@@ -144,6 +144,7 @@
   <ItemGroup>
     <!-- プリコンパイル済みヘッダー -->
     <ClCompile Include="Game\Enemy.cpp" />
+    <ClCompile Include="Game\Ofuda.cpp" />
     <ClCompile Include="Game\Player.cpp" />
     <ClCompile Include="Game\PlayerTechnique.cpp" />
     <ClCompile Include="Game\Stage.cpp" />
@@ -153,6 +154,7 @@
     </ClCompile>
     <ClInclude Include="Game\Enemy.h" />
     <ClInclude Include="Game\GameMath.h" />
+    <ClInclude Include="Game\Ofuda.h" />
     <ClInclude Include="Game\Player.h" />
     <ClInclude Include="Game\PlayerTechnique.h" />
     <ClInclude Include="Game\Stage.h" />

@@ -18,10 +18,10 @@ public:
 
 	// 終了処理
 	void Finalize();
-Vector2D GetPosition();
+	Vector2D GetPosition();
 Rect GetRect();
 bool IsDashing();
-
+float GetFacing();
 private:
 	static constexpr float RADIUS = 14.0f;//プレイヤーの大きさ
 	static constexpr float MOVE_SPEED = 420.0f;  //移動速度
@@ -34,5 +34,6 @@ private:
 	Vector2D m_position;
 	Vector2D m_velocity;
 	PlayerTechnique m_technique;
+	float m_facing;   // 向き（右なら1、左なら-1）
 };
 

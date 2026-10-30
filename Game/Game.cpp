@@ -82,6 +82,16 @@ void Game::Update(float elapsedTime)
 	if (m_isHit && m_player.IsDashing() ) {
 		m_enemy.TakeDamage(1);
 	}
+	bool shotNow = (m_key & PAD_INPUT_3) != 0;
+	bool shotBefore = (m_oldKey & PAD_INPUT_3) != 0;
+	if (shotNow && !shotBefore) {
+		m_ofuda.Fire(m_player.GetPosition(), Vector2D{m_player.GetFacing(),0.0f});
+	}
+	m_ofuda.Update(elapsedTime, m_enemy.GetPosition(),m_enemy.IsAlive());
+	if (m_ofuda.IsActive() && IsOverlap(m_ofuda.GetRect(), m_enemy.GetRect())) {
+		m_enemy.TakeDamage(1);
+		m_ofuda.Deactivate();
+	}
 }
 
 
@@ -99,6 +109,7 @@ void Game::Render()
     m_stage.Render();
     m_enemy.Render();
 	m_player.Render();
+	m_ofuda.Render();
 	if (m_isHit) {
 		DrawString(10, 40, L"HIT", GetColor(255, 255, 0));
 	}

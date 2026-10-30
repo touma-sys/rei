@@ -17,9 +17,11 @@ void Player::Update(int key, int oldKey, float timeScale, float groundY){
 	float m_moveX = 0.0f;
 	    if (key & PAD_INPUT_LEFT) {
 		    m_position.x -= MOVE_SPEED* timeScale;
-	    }
+			m_facing = -1;
+		}
 		if (key & PAD_INPUT_RIGHT) {
 			m_position.x+= MOVE_SPEED* timeScale;
+			m_facing = +1;
 		}
 		if ((key & PAD_INPUT_UP)&&m_isGrounded) {
 			m_velocity.y -= JUMP_POWER;
@@ -70,4 +72,8 @@ Rect Player::GetRect() {
 }
 bool Player::IsDashing() {
 	return m_technique.IsDashing();
+
+}
+float Player::GetFacing() {
+	return m_facing;
 }

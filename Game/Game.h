@@ -13,6 +13,7 @@
 #include"Player.h"
 #include"Stage.h"
 #include"Enemy.h"
+#include"Ofuda.h"
 // ヘッダファイルの読み込み ===================================================
 
 
@@ -70,11 +71,11 @@ public:
 
 // 取得/設定
 public:
+
+// 内部実装
+private:
+	Ofuda m_ofuda;
 Player m_player;
 	Stage m_stage;
 	Enemy m_enemy;
-// 内部実装
-private:
-	
-
 };

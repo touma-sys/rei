@@ -20,6 +20,8 @@ public:
 	Rect GetRect();
 void TakeDamage(int damage);
 	bool IsAlive();
+	void Deactivate();
+	Vector2D GetPosition();
 private:
 	static constexpr float RADIUS = 20.0f;//エネミーの大きさ
 	static constexpr float MOVE_SPEED =200.0f;   //敵の移動速度
