@@ -147,6 +147,7 @@
     <ClCompile Include="Game\Ofuda.cpp" />
     <ClCompile Include="Game\Player.cpp" />
     <ClCompile Include="Game\PlayerTechnique.cpp" />
+    <ClCompile Include="Game\SpecialAttack.cpp" />
     <ClCompile Include="Game\Stage.cpp" />
     <ClCompile Include="Game\StageEditor.cpp" />
     <ClCompile Include="pch.cpp">
@@ -157,6 +158,7 @@
     <ClInclude Include="Game\Ofuda.h" />
     <ClInclude Include="Game\Player.h" />
     <ClInclude Include="Game\PlayerTechnique.h" />
+    <ClInclude Include="Game\SpecialAttack.h" />
     <ClInclude Include="Game\Stage.h" />
     <ClInclude Include="Game\StageEditor.h" />
     <ClInclude Include="pch.h" />

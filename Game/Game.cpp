@@ -78,7 +78,7 @@ void Game::Update(float elapsedTime)
 	m_enemy.Update(elapsedTime, m_player.GetPosition());
 	m_player.Update(m_key, m_oldKey, elapsedTime,m_stage.GetGroundY());
 	//m_isHit = IsOverlap(m_player.GetPosition()m_enemy.GrtRect);
-	m_isHit = IsOverlap(m_player.GetRect(), m_enemy.GetRect());
+	m_isHit = m_enemy.IsAlive() && IsOverlap(m_player.GetRect(), m_enemy.GetRect());
 	if (m_isHit && m_player.IsDashing() ) {
 		m_enemy.TakeDamage(1);
 	}
@@ -88,7 +88,7 @@ void Game::Update(float elapsedTime)
 		m_ofuda.Fire(m_player.GetPosition(), Vector2D{m_player.GetFacing(),0.0f});
 	}
 	m_ofuda.Update(elapsedTime, m_enemy.GetPosition(),m_enemy.IsAlive());
-	if (m_ofuda.IsActive() && IsOverlap(m_ofuda.GetRect(), m_enemy.GetRect())) {
+	if (m_ofuda.IsActive() && IsOverlap(m_ofuda.GetRect(), m_enemy.GetRect()) && m_enemy.IsAlive()) {
 		m_enemy.TakeDamage(1);
 		m_ofuda.Deactivate();
 	}

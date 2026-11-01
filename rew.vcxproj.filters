@@ -87,13 +87,16 @@
     <ClCompile Include="Game\Enemy.cpp">
       <Filter>Game</Filter>
     </ClCompile>
-    <ClCompile Include="Game\PlayerTechnique.cpp">
-      <Filter>Game</Filter>
-    </ClCompile>
     <ClCompile Include="Game\StageEditor.cpp">
       <Filter>Game</Filter>
     </ClCompile>
     <ClCompile Include="Game\Ofuda.cpp">
+      <Filter>Game</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\PlayerTechnique.cpp">
+      <Filter>Game</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\SpecialAttack.cpp">
       <Filter>Game</Filter>
     </ClCompile>
   </ItemGroup>
@@ -117,6 +120,9 @@
       <Filter>Game</Filter>
     </ClInclude>
     <ClInclude Include="Game\Ofuda.h">
+      <Filter>Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\SpecialAttack.h">
       <Filter>Game</Filter>
     </ClInclude>
   </ItemGroup>
