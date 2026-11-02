@@ -92,6 +92,7 @@ void Game::Update(float elapsedTime)
 		m_enemy.TakeDamage(1);
 		m_ofuda.Deactivate();
 	}
+	m_specialsttack.Update(m_key, m_oldKey, elapsedTime, m_player.GetPosition(),m_player.GetFacing());
 }
 
 
@@ -110,6 +111,7 @@ void Game::Render()
     m_enemy.Render();
 	m_player.Render();
 	m_ofuda.Render();
+	m_specialsttack.Render();
 	if (m_isHit) {
 		DrawString(10, 40, L"HIT", GetColor(255, 255, 0));
 	}

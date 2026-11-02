@@ -26,11 +26,11 @@ void Enemy::Update(float elapsedTime, Vector2D playerPosition) {
 			toPlayer.x = toPlayer.x / length;
 			toPlayer.y = toPlayer.y / length;
 		}
-		m_enemyvelocity.x = toPlayer.x * MOVE_SPEED;
+		/*m_enemyvelocity.x = toPlayer.x * MOVE_SPEED;
 		m_enemyvelocity.y = toPlayer.y * MOVE_SPEED;
 		m_enemyposition.x += m_enemyvelocity.x * elapsedTime;
 		m_enemyposition.y += m_enemyvelocity.y * elapsedTime;
-	}
+	*/}
 }
 // 描画処理
 void Enemy::Render()const {

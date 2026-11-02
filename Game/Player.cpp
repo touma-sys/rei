@@ -1,8 +1,10 @@
 ﻿#include "pch.h"
 #include "Player.h"
 Player::Player()
-:m_position()
-,m_velocity()
+:m_position{}
+,m_velocity{}
+, m_facing{1}
+, m_isGrounded{false}
 {
 	
 }
