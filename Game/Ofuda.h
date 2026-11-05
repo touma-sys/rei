@@ -12,7 +12,7 @@ public:
 	void Update(float timeScale, Vector2D targetPosition, bool toTarge);
 
 	// 描画処理
-	void Render();
+	virtual void Render();
 
 	// 終了処理
 	void Fire(Vector2D startPosition, Vector2D direction);
@@ -20,12 +20,12 @@ public:
 	bool IsActive();
 	void Deactivate();
 	Vector2D GetPosition();
-private:
-	bool m_isActive;//移動中か
 
-	static constexpr float SPEED = 600;//お札の速さ
-	static constexpr float RADIUS = 10.0f;//お札のの大きさ
-	Vector2D m_position;
+    Vector2D m_position;
 	Vector2D m_velocity;
+    bool m_isActive;//移動中か
+    static constexpr float RADIUS = 10.0f;//お札のの大きさ
+private:
+	static constexpr float SPEED = 600;//お札の速さ
 	static constexpr  float HOMING_RANGE =200.0f;
 };

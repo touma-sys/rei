@@ -24,6 +24,10 @@ void SpecialAttack::Update(int key, int oldKey, float timeScale, Vector2D player
 		if (m_eventtimer <= 0.0f) {
 			m_directing = false;
 			m_ofudas[0].Fire(playerPosition,Vector2D{facing,0.0f});
+			for (int i = 0;i < OFUDA_COUNT;i++) {
+				m_ofudas[i].Fire(Vector2D(playerPosition.x, playerPosition.y - i * 30), Vector2D{ facing, 0.0f });
+			}
+
 		}
 	}
 	for (int i = 0; i < OFUDA_COUNT; i++) {
