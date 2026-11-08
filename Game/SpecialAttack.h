@@ -24,4 +24,3 @@ private:
 	Ofuda m_ofudas[OFUDA_COUNT];   // 必殺技用のお札
 	float m_eventtimer;   // 演出の残り時間
 };
-
