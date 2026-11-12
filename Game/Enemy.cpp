@@ -5,13 +5,14 @@ Enemy::Enemy()
 	,m_enemyposition{}
 	, m_enemyvelocity{}
 	,m_isAlive{}
+	,m_lastHitDash{}
 {
 
 }
 // 初期化処理
 void Enemy::Initialize(Vector2D startPositio) {
 	m_enemyposition = startPositio;
-	m_enemyHP = 1;
+	m_enemyHP = 40;
 	m_isAlive = true;
 }
 
@@ -34,9 +35,11 @@ void Enemy::Update(float elapsedTime, Vector2D playerPosition) {
 }
 // 描画処理
 void Enemy::Render()const {
+	DrawFormatString(m_enemyposition.x-50, m_enemyposition.y - 50, GetColor(255, 255, 255), L"%d", m_enemyHP);
+
 	if (!m_isAlive)return;
 	{
-		DrawCircle((int)m_enemyposition.x, (int)m_enemyposition.y, (int)RADIUS, GetColor(255, 0, 0), TRUE);
+		DrawCircle((int)m_enemyposition.x, (int)m_enemyposition.y, (int)RADIUS+20, GetColor(255, 0, 0), TRUE);
 	}
 }
 // 終了処理
@@ -64,4 +67,7 @@ void Enemy::Deactivate() {
 }
 Vector2D Enemy::GetPosition() {
 	return m_enemyposition;
+}
+int Enemy::OnHitDash(int dashNumber) {
+	m_lastHitDash = dashNumber;
 }

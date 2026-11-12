@@ -4,6 +4,7 @@ PlayerTechnique::PlayerTechnique()
 	:m_dashDirection{}
 	,m_dashTimer{0.0f}
 	,m_isDashing{false}
+	,m_dashnumber{0}
 {
 
 }
@@ -19,6 +20,7 @@ void PlayerTechnique::Update(int key, int oldKey, float timeScale) {
 	if (pressedNow && !pressedBefore && !m_isDashing) {
 		m_isDashing =true ;
 		m_dashTimer = DASH_TIME;
+		m_dashnumber++;
 		Vector2D dir{ 0.0f, 0.0f };
 
 		if (key & PAD_INPUT_RIGHT) dir.x += 1.0f;
@@ -57,4 +59,7 @@ Vector2D PlayerTechnique::GetDashVelocity() {
 // 終了処理
 void PlayerTechnique::Finalize() {
 
+}
+int PlayerTechnique::GetDashCount() {
+	return m_dashnumber;
 }

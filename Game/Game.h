@@ -10,14 +10,16 @@
 
 // 多重インクルードの防止 =====================================================
 #pragma once
+
+
+// ヘッダファイルの読み込み ===================================================
 #include"Player.h"
 #include"Stage.h"
 #include"Enemy.h"
 #include"Ofuda.h"
+#include"Hitstop.h"
 #include"SpecialAttack.h"
-// ヘッダファイルの読み込み ===================================================
-
-
+#include"SpecialOfuda.h"
 
 
 // クラスの宣言 ===============================================================
@@ -80,4 +82,6 @@ private:
 	Stage m_stage;
 	Enemy m_enemy;
 	SpecialAttack m_specialsttack;
+	//SpecialOfuda m_specialOfuda;
+	Hitstop m_hitstop;
 };

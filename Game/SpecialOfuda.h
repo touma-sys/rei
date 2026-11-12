@@ -6,17 +6,12 @@ class SpecialOfuda
 public:
 
 	SpecialOfuda();
-	void Initialize();
-
-	// 更新処理
-	void Update();
+	int GetDamage();
 
 	// 描画処理
 	void Render()override;
+	static constexpr int DAMAGE = 10;
 
-	// 終了処理
-	void Fire();
-	Rect GetRect();
-
+	
 };
 

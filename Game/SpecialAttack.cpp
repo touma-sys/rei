@@ -7,10 +7,6 @@ SpecialAttack::SpecialAttack()
 {
 
 }
-void SpecialAttack::Initialize() {
-
-}
-
 // 更新処理
 void SpecialAttack::Update(int key, int oldKey, float timeScale, Vector2D playerPosition, float facing) {
 	bool Newkey    = (key & PAD_INPUT_2)    != 0;
@@ -23,7 +19,7 @@ void SpecialAttack::Update(int key, int oldKey, float timeScale, Vector2D player
 		m_eventtimer -=timeScale;
 		if (m_eventtimer <= 0.0f) {
 			m_directing = false;
-			m_ofudas[0].Fire(playerPosition,Vector2D{facing,0.0f});
+			//m_ofudas[0].Fire(playerPosition,Vector2D{facing,0.0f});
 			for (int i = 0;i < OFUDA_COUNT;i++) {
 				m_ofudas[i].Fire(Vector2D(playerPosition.x, playerPosition.y - i * 30), Vector2D{ facing, 0.0f });
 			}
@@ -45,7 +41,11 @@ void SpecialAttack::Render() {
 	}
 }
 
-// 終了処理
-void SpecialAttack::Fire() {
-
+void SpecialAttack::CheckHit(Enemy& enemy) {
+	for (int i = 0;i < OFUDA_COUNT;i++) {
+		if (m_ofudas[i].IsActive()&&IsOverlap(m_ofudas[i].GetRect(),enemy.GetRect())&&enemy.IsAlive()) {
+			enemy.TakeDamage(m_ofudas[i].GetDamage());
+			m_ofudas[i].Deactivate();
+		}
+	}
 }

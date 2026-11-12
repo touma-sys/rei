@@ -102,6 +102,9 @@
     <ClCompile Include="Game\SpecialOfuda.cpp">
       <Filter>Game</Filter>
     </ClCompile>
+    <ClCompile Include="Game\Hitstop.cpp">
+      <Filter>Game</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Game\Player.h">
@@ -129,6 +132,9 @@
       <Filter>Game</Filter>
     </ClInclude>
     <ClInclude Include="Game\SpecialOfuda.h">
+      <Filter>Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Hitstop.h">
       <Filter>Game</Filter>
     </ClInclude>
   </ItemGroup>

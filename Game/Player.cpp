@@ -79,3 +79,6 @@ bool Player::IsDashing() {
 float Player::GetFacing() {
 	return m_facing;
 }
+int Player::GetDashCount() {
+	return m_technique.GetDashCount();
+}

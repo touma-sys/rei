@@ -19,9 +19,10 @@ public:
 	// 終了処理
 	void Finalize();
 	Vector2D GetPosition();
-Rect GetRect();
-bool IsDashing();
-float GetFacing();
+    Rect GetRect();
+    bool IsDashing();
+    float GetFacing();
+    int  GetDashCount();
 private:
 	static constexpr float RADIUS = 14.0f;//プレイヤーの大きさ
 	static constexpr float MOVE_SPEED = 420.0f;  //移動速度

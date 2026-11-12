@@ -70,29 +70,44 @@ void Game::Initialize()
  */
 void Game::Update(float elapsedTime)
 {
+	m_hitstop.Update(elapsedTime);
+	float gameTime = elapsedTime;   // ふだんは本当の時間
+	if (m_hitstop.IsStopping()) {
+		gameTime = 0.0f;
+	}
+	
 	// キー入力の取得
 	m_oldKey = m_key;
 	m_key    = GetJoypadInputState(DX_INPUT_KEY_PAD1);
 	// ゲームの更新	
-	m_stage.Update(elapsedTime);
-	m_enemy.Update(elapsedTime, m_player.GetPosition());
-	m_player.Update(m_key, m_oldKey, elapsedTime,m_stage.GetGroundY());
+	m_stage.Update(gameTime);
+	m_enemy.Update(gameTime, m_player.GetPosition());
+	m_player.Update(m_key, m_oldKey, gameTime,m_stage.GetGroundY());
 	//m_isHit = IsOverlap(m_player.GetPosition()m_enemy.GrtRect);
 	m_isHit = m_enemy.IsAlive() && IsOverlap(m_player.GetRect(), m_enemy.GetRect());
+	//ダッシュ攻撃の攻撃力の数値変えれる
 	if (m_isHit && m_player.IsDashing() ) {
 		m_enemy.TakeDamage(1);
+		//m_ofuda.Deactivate();
+		
+		m_hitstop.Start(0.05f);
 	}
+	
 	bool shotNow = (m_key & PAD_INPUT_3) != 0;
 	bool shotBefore = (m_oldKey & PAD_INPUT_3) != 0;
 	if (shotNow && !shotBefore) {
 		m_ofuda.Fire(m_player.GetPosition(), Vector2D{m_player.GetFacing(),0.0f});
 	}
-	m_ofuda.Update(elapsedTime, m_enemy.GetPosition(),m_enemy.IsAlive());
+	m_ofuda.Update(gameTime, m_enemy.GetPosition(),m_enemy.IsAlive());
 	if (m_ofuda.IsActive() && IsOverlap(m_ofuda.GetRect(), m_enemy.GetRect()) && m_enemy.IsAlive()) {
-		m_enemy.TakeDamage(1);
+		m_enemy.TakeDamage(m_ofuda.GetDamage());
 		m_ofuda.Deactivate();
+		
+		m_hitstop.Start(0.05f);
 	}
-	m_specialsttack.Update(m_key, m_oldKey, elapsedTime, m_player.GetPosition(),m_player.GetFacing());
+	m_specialsttack.Update(m_key, m_oldKey, gameTime, m_player.GetPosition(),m_player.GetFacing());
+	m_specialsttack.CheckHit(m_enemy);
+
 }
 
 

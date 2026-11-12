@@ -71,3 +71,6 @@ void Ofuda::Deactivate() {
 Vector2D Ofuda::GetPosition() {
 	return m_position;
 }
+int Ofuda::GetDamage() {
+	return DAMAGE;
+}
