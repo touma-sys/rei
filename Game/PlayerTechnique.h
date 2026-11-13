@@ -23,8 +23,8 @@ private:
 	float m_dashTimer;//残り時間（ダッシュ）
 	int m_dashnumber;
 	Vector2D m_dashDirection;//ダッシュの方向
-	float DASH_SPEED =600;;//ダッシュの速さ
-	float DASH_TIME=0.2f;//ダッシュが続く秒数１秒＝１．０ｆ
+	float DASH_SPEED =800;;//ダッシュの速さ
+	float DASH_TIME=0.3f;//ダッシュが続く秒数１秒＝１．０ｆ
 	
 };
 

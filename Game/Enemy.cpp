@@ -5,7 +5,7 @@ Enemy::Enemy()
 	,m_enemyposition{}
 	, m_enemyvelocity{}
 	,m_isAlive{}
-	,m_lastHitDash{}
+	,m_lastHitDash{0}
 {
 
 }
@@ -68,6 +68,9 @@ void Enemy::Deactivate() {
 Vector2D Enemy::GetPosition() {
 	return m_enemyposition;
 }
-int Enemy::OnHitDash(int dashNumber) {
+void Enemy::OnHitDash(int dashNumber) {
 	m_lastHitDash = dashNumber;
+}
+int Enemy::GetLastHitDash(){
+	return m_lastHitDash;
 }

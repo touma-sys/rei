@@ -18,11 +18,12 @@ public:
 	// 終了処理
 	void Finalize();
 	Rect GetRect();
-    void TakeDamage(int damage);
- 	bool IsAlive();
+	void TakeDamage(int damage);
+	bool IsAlive();
 	void Deactivate();
 	Vector2D GetPosition();
-	int OnHitDash(int dashNumber);
+	 void OnHitDash(int dashNumber);
+	 int GetLastHitDash();
 private:
 	static constexpr float RADIUS = 20.0f;//エネミーの大きさ
 	static constexpr float MOVE_SPEED =200.0f;   //敵の移動速度

@@ -86,11 +86,12 @@ void Game::Update(float elapsedTime)
 	//m_isHit = IsOverlap(m_player.GetPosition()m_enemy.GrtRect);
 	m_isHit = m_enemy.IsAlive() && IsOverlap(m_player.GetRect(), m_enemy.GetRect());
 	//ダッシュ攻撃の攻撃力の数値変えれる
-	if (m_isHit && m_player.IsDashing() ) {
+	if (m_isHit && m_player.IsDashing()&& m_player.GetDashCount()!=m_enemy.GetLastHitDash()) {
 		m_enemy.TakeDamage(1);
 		//m_ofuda.Deactivate();
 		
 		m_hitstop.Start(0.05f);
+		m_enemy.OnHitDash(m_player.GetDashCount());
 	}
 	
 	bool shotNow = (m_key & PAD_INPUT_3) != 0;
@@ -103,7 +104,7 @@ void Game::Update(float elapsedTime)
 		m_enemy.TakeDamage(m_ofuda.GetDamage());
 		m_ofuda.Deactivate();
 		
-		m_hitstop.Start(0.05f);
+		m_hitstop.Start(0.0f);
 	}
 	m_specialsttack.Update(m_key, m_oldKey, gameTime, m_player.GetPosition(),m_player.GetFacing());
 	m_specialsttack.CheckHit(m_enemy);
