@@ -53,7 +53,7 @@ Game::~Game()
 void Game::Initialize()
 {
 	m_stage.Initialize();
-	m_enemy.Initialize(Vector2D{ 600.0f,300.0f });
+	m_enemy.Initialize(Vector2D{ 600.0f,550.0f });
 	// ゲームの初期化
 	m_player.Initialize(Vector2D{100.0f,100.0f});
 
@@ -87,10 +87,11 @@ void Game::Update(float elapsedTime)
 	m_isHit = m_enemy.IsAlive() && IsOverlap(m_player.GetRect(), m_enemy.GetRect());
 	//ダッシュ攻撃の攻撃力の数値変えれる
 	if (m_isHit && m_player.IsDashing()&& m_player.GetDashCount()!=m_enemy.GetLastHitDash()) {
+		
 		m_enemy.TakeDamage(1);
 		//m_ofuda.Deactivate();
-		
-		m_hitstop.Start(0.05f);
+		//ダッシュのヒットストップの秒数
+		m_hitstop.Start(0.1f);
 		m_enemy.OnHitDash(m_player.GetDashCount());
 	}
 	
@@ -100,11 +101,12 @@ void Game::Update(float elapsedTime)
 		m_ofuda.Fire(m_player.GetPosition(), Vector2D{m_player.GetFacing(),0.0f});
 	}
 	m_ofuda.Update(gameTime, m_enemy.GetPosition(),m_enemy.IsAlive());
+	
 	if (m_ofuda.IsActive() && IsOverlap(m_ofuda.GetRect(), m_enemy.GetRect()) && m_enemy.IsAlive()) {
 		m_enemy.TakeDamage(m_ofuda.GetDamage());
 		m_ofuda.Deactivate();
-		
-		m_hitstop.Start(0.0f);
+		//お札のヒットストップの秒数
+		m_hitstop.Start(0.05f);
 	}
 	m_specialsttack.Update(m_key, m_oldKey, gameTime, m_player.GetPosition(),m_player.GetFacing());
 	m_specialsttack.CheckHit(m_enemy);

@@ -26,7 +26,7 @@ public:
 	 int GetLastHitDash();
 private:
 	static constexpr float RADIUS = 20.0f;//エネミーの大きさ
-	static constexpr float MOVE_SPEED =200.0f;   //敵の移動速度
+	static constexpr float MOVE_SPEED =0.0f;   //敵の移動速度
 	int m_enemyHP;
 	Vector2D m_enemyposition;
 	Vector2D m_enemyvelocity;

@@ -12,7 +12,7 @@ public:
 	void Update(int key, int oldKey, float timeScale);
 
 	// 描画処理
-	void Render();
+	void Render();float DASH_TIME=0.3f;
     int GetDashCount();
 	// 終了処理
 	void Finalize();
@@ -24,7 +24,7 @@ private:
 	int m_dashnumber;
 	Vector2D m_dashDirection;//ダッシュの方向
 	float DASH_SPEED =800;;//ダッシュの速さ
-	float DASH_TIME=0.3f;//ダッシュが続く秒数１秒＝１．０ｆ
+	//ダッシュが続く秒数１秒＝１．０ｆ
 	
 };
 
