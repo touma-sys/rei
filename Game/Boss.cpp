@@ -15,7 +15,7 @@ void Boss::Update(float elapsedTime) {
 	m_bossTimer -= elapsedTime;
 	if (m_bossTimer <= 0.0f) {
 		m_previousAttack = m_attackIndex;
-		m_attackIndex = GetRand(2);
+		m_attackIndex = m_skillSelector.SelectNext();
 		m_bossTimer = BOSS_ABILITY;
 	}
 }
