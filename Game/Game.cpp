@@ -110,7 +110,7 @@ void Game::Update(float elapsedTime)
 	}
 	m_specialsttack.Update(m_key, m_oldKey, gameTime, m_player.GetPosition(),m_player.GetFacing());
 	m_specialsttack.CheckHit(m_enemy);
-
+	m_boss.Update(gameTime);
 }
 
 
@@ -133,6 +133,7 @@ void Game::Render()
 	if (m_isHit) {
 		DrawString(10, 40, L"HIT", GetColor(255, 255, 0));
 	}
+	m_boss.Render();
 }
 
 

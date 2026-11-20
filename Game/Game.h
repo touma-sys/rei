@@ -17,6 +17,7 @@
 #include"Stage.h"
 #include"Enemy.h"
 #include"Ofuda.h"
+#include"Boss.h"
 #include"Hitstop.h"
 #include"SpecialAttack.h"
 #include"SpecialOfuda.h"
@@ -77,6 +78,7 @@ public:
 
 // 内部実装
 private:
+	Boss m_boss;
 	Ofuda m_ofuda;
     Player m_player;
 	Stage m_stage;
