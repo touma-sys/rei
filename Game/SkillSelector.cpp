@@ -1,24 +1,27 @@
 ﻿#include "pch.h"
 #include "SkillSelector.h"
-int SkillSelector::SelectNext(int previousAttack, bool hasMinion) 
+int SkillSelector::SelectNext(int previousAttack, bool hasMinion)
 {
-	int won = 1;
-	int tow = 2;
-	int row = previousAttack * tow;
-	if (hasMinion) {
-		row += won;
-	
+	if (previousAttack < 0) {
+		return Roll(FIRST_TABLE);
 	}
-	int roll = GetRand(99);
-	for (int i = 0;i < 3;i++) {
 
-		if(roll<TABLE[row][i])
-		{
+	int row = previousAttack * 2;
+	if (hasMinion) {
+		row += 1;
+	}
+
+	return Roll(TABLE[row]);
+}
+int SkillSelector::Roll(const int probabilities[3])
+{
+	int roll = GetRand(99);
+	for (int i = 0; i < 3; i++) {
+		if (roll < probabilities[i]) {
 			return i;
 		}
-		else {
-			roll -= TABLE[row][i];
-		}
+		roll -= probabilities[i];
 	}
+	
 	return 0;
 }

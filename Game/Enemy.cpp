@@ -12,7 +12,7 @@ Enemy::Enemy()
 // 初期化処理
 void Enemy::Initialize(Vector2D startPositio) {
 	m_enemyposition = startPositio;
-	m_enemyHP = 40;
+	m_enemyHP = 2;
 	m_isAlive = true;
 }
 
