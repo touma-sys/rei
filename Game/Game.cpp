@@ -56,7 +56,7 @@ void Game::Initialize()
 	m_enemy.Initialize(Vector2D{ 600.0f,550.0f });
 	// ゲームの初期化
 	m_player.Initialize(Vector2D{100.0f,100.0f});
-
+	m_boss.Initialize(Vector2D{ 900.0f, 300.0f });
 }
 
 
@@ -109,8 +109,8 @@ void Game::Update(float elapsedTime)
 		m_hitstop.Start(0.05f);
 	}
 	m_specialsttack.Update(m_key, m_oldKey, gameTime, m_player.GetPosition(),m_player.GetFacing());
-	m_specialsttack.CheckHit(m_enemy);
-	m_boss.Update(gameTime);
+	m_specialsttack.CheckHit(m_enemy, m_boss);
+	m_boss.Update(gameTime, m_player.GetPosition());
 }
 
 

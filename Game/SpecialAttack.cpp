@@ -41,10 +41,14 @@ void SpecialAttack::Render() {
 	}
 }
 
-void SpecialAttack::CheckHit(Enemy& enemy) {
-	for (int i = 0;i < OFUDA_COUNT;i++) {
-		if (m_ofudas[i].IsActive()&&IsOverlap(m_ofudas[i].GetRect(),enemy.GetRect())&&enemy.IsAlive()) {
+void SpecialAttack::CheckHit(Enemy& enemy, Boss& boss) {
+	for (int i = 0; i < OFUDA_COUNT; i++) {
+		if (m_ofudas[i].IsActive() && IsOverlap(m_ofudas[i].GetRect(), enemy.GetRect()) && enemy.IsAlive()) {
 			enemy.TakeDamage(m_ofudas[i].GetDamage());
+			m_ofudas[i].Deactivate();
+		}
+		if (m_ofudas[i].IsActive() && IsOverlap(m_ofudas[i].GetRect(), boss.GetRect()) && boss.IsAlive()) {
+			boss.TakeDamage(m_ofudas[i].GetDamage());
 			m_ofudas[i].Deactivate();
 		}
 	}

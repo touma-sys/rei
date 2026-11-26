@@ -26,6 +26,6 @@ Execution  BTSequence::Run(float elapsedTime) {
 
 	return Execution::Running;                      // ③ まだ残っている
 }
-int BTSequence::GetCurrentIndex() {
+int BTSequence::GetCurrentIndex() const{
 	return m_currentIndex;
 }

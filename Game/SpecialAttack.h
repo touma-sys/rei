@@ -3,6 +3,7 @@
 #include"SpecialOfuda.h"
 #include"Ofuda.h"
 #include "Enemy.h"
+#include"Boss.h"
 class SpecialAttack
 {
 public:
@@ -14,7 +15,7 @@ public:
 
 	// 描画処理
 	void Render();
-	void CheckHit(Enemy& enemy);
+	void CheckHit(Enemy& enemy,Boss& boss);
 	
 private:
 	bool m_directing;//必殺技が使用中か
