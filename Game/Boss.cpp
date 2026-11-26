@@ -62,6 +62,9 @@ void Boss::Render() const {
 	DrawCircle((int)m_Bossposition.x, (int)m_Bossposition.y, (int)RADIUS + 20, GetColor(255, 255, 255), TRUE);
 
 	// ↓ここに予兆の描画を書く（今やっているところ）
+	if (m_isSign) {
+		DrawCircle((int)m_warpTarget.x, (int)m_warpTarget.y, (int)RADIUS + 20, GetColor(255, 255, 0), TRUE);
+	}
 }
 
 Rect Boss::GetRect() {

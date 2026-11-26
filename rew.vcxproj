@@ -147,6 +147,8 @@
     <ClCompile Include="Game\BTNode.cpp" />
     <ClCompile Include="Game\BTSequence.cpp" />
     <ClCompile Include="Game\BTWait.cpp" />
+    <ClCompile Include="Game\BTWarp.cpp" />
+    <ClCompile Include="Game\BTWarpSign.cpp" />
     <ClCompile Include="Game\Enemy.cpp" />
     <ClCompile Include="Game\Hitstop.cpp" />
     <ClCompile Include="Game\Ofuda.cpp" />
@@ -164,6 +166,8 @@
     <ClInclude Include="Game\BTNode.h" />
     <ClInclude Include="Game\BTSequence.h" />
     <ClInclude Include="Game\BTWait.h" />
+    <ClInclude Include="Game\BTWarp.h" />
+    <ClInclude Include="Game\BTWarpSign.h" />
     <ClInclude Include="Game\Enemy.h" />
     <ClInclude Include="Game\GameMath.h" />
     <ClInclude Include="Game\Hitstop.h" />

@@ -120,6 +120,12 @@
     <ClCompile Include="Game\BTSequence.cpp">
       <Filter>Game</Filter>
     </ClCompile>
+    <ClCompile Include="Game\BTWarpSign.cpp">
+      <Filter>Game</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\BTWarp.cpp">
+      <Filter>Game</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Game\Player.h">
@@ -165,6 +171,12 @@
       <Filter>Game</Filter>
     </ClInclude>
     <ClInclude Include="Game\BTSequence.h">
+      <Filter>Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\BTWarpSign.h">
+      <Filter>Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\BTWarp.h">
       <Filter>Game</Filter>
     </ClInclude>
   </ItemGroup>
