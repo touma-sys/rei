@@ -3,6 +3,8 @@
 #include "SkillSelector.h"
 #include "BTSequence.h"
 #include "BTWait.h"
+#include "BTWarpSign.h" 
+#include "BTWarp.h"
 #include <memory>
 
 class Boss

@@ -19,9 +19,9 @@ void Boss::Initialize(Vector2D startPositio) {
 	m_isSign = false;
 	m_isAlive = true;
 	m_BossHP = 100;
+	m_testSequence.AddChild(std::make_unique<BTWarpSign>(*this));
 	m_testSequence.AddChild(std::make_unique<BTWait>(1.0f));
-	m_testSequence.AddChild(std::make_unique<BTWait>(2.0f));
-	m_testSequence.AddChild(std::make_unique<BTWait>(0.5f));
+	m_testSequence.AddChild(std::make_unique<BTWarp>(*this));
 }
 
 // 更新処理
