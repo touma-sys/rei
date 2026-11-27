@@ -34,6 +34,7 @@ public:
 
 	static constexpr float BOSS_ABILITY = 0.05f; // ボスの技の変わる速さ（テスト用に短め）
 	static constexpr float RADIUS = 30.0f;       // ※前の数字を覚えていたら、それに直してください
+    Vector2D GetPlayerPosition();
 
 private:
 	Vector2D m_Bossposition; // ボスの位置
@@ -52,4 +53,5 @@ private:
 	Vector2D m_warpTarget;   // ワープの行き先
 
 	BTSequence m_testSequence; // テスト用シーケンス
+	Vector2D m_playerPosition;
 };

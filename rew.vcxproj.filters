@@ -126,6 +126,12 @@
     <ClCompile Include="Game\BTWarp.cpp">
       <Filter>Game</Filter>
     </ClCompile>
+    <ClCompile Include="Game\BTBackStep.cpp">
+      <Filter>Game</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\BTRush.cpp">
+      <Filter>Game</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Game\Player.h">
@@ -177,6 +183,12 @@
       <Filter>Game</Filter>
     </ClInclude>
     <ClInclude Include="Game\BTWarp.h">
+      <Filter>Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\BTBackStep.h">
+      <Filter>Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\BTRush.h">
       <Filter>Game</Filter>
     </ClInclude>
   </ItemGroup>

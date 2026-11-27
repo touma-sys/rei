@@ -22,10 +22,13 @@ void Boss::Initialize(Vector2D startPositio) {
 	m_testSequence.AddChild(std::make_unique<BTWarpSign>(*this));
 	m_testSequence.AddChild(std::make_unique<BTWait>(1.0f));
 	m_testSequence.AddChild(std::make_unique<BTWarp>(*this));
+	m_testSequence.AddChild(std::make_unique<BTWait>(2.0f));
+
 }
 
 // 更新処理
 void Boss::Update(float elapsedTime, Vector2D playerPosition) {
+	m_playerPosition = playerPosition;
 	m_bossTimer -= elapsedTime;
 	m_testSequence.Run(elapsedTime);
 
@@ -109,4 +112,8 @@ void Boss::ShowSign() {
 
 void Boss::HideSign() {
 	m_isSign = false;
+}
+Vector2D Boss::GetPlayerPosition() {
+	return m_warpTarget;
+
 }
