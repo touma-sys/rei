@@ -13,6 +13,7 @@ private:
 	Boss& m_boss;
 	static constexpr float BOSS_SPEED = 100.0f;
 	float m_bossdirection;
+	bool m_isStarted;
 };
 
 

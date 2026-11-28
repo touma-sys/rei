@@ -5,6 +5,7 @@
 #include "BTWait.h"
 #include "BTWarpSign.h" 
 #include "BTWarp.h"
+#include "BTBackStep.h"
 #include <memory>
 
 class Boss
