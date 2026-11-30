@@ -144,15 +144,22 @@
   <ItemGroup>
     <!-- プリコンパイル済みヘッダー -->
     <ClCompile Include="Game\Boss.cpp" />
+    <ClCompile Include="Game\BossAI.cpp" />
+    <ClCompile Include="Game\BossBullets.cpp" />
     <ClCompile Include="Game\BTBackStep.cpp" />
     <ClCompile Include="Game\BTNode.cpp" />
     <ClCompile Include="Game\BTRush.cpp" />
     <ClCompile Include="Game\BTSequence.cpp" />
+    <ClCompile Include="Game\BTSetCharge.cpp" />
+    <ClCompile Include="Game\BTSetSummonCircle.cpp" />
+    <ClCompile Include="Game\BTShoot.cpp" />
+    <ClCompile Include="Game\BTSummon.cpp" />
     <ClCompile Include="Game\BTWait.cpp" />
     <ClCompile Include="Game\BTWarp.cpp" />
     <ClCompile Include="Game\BTWarpSign.cpp" />
     <ClCompile Include="Game\Enemy.cpp" />
     <ClCompile Include="Game\Hitstop.cpp" />
+    <ClCompile Include="Game\Minions.cpp" />
     <ClCompile Include="Game\Ofuda.cpp" />
     <ClCompile Include="Game\Player.cpp" />
     <ClCompile Include="Game\PlayerTechnique.cpp" />
@@ -165,16 +172,23 @@
       <PrecompiledHeader>Create</PrecompiledHeader>
     </ClCompile>
     <ClInclude Include="Game\Boss.h" />
+    <ClInclude Include="Game\BossAI.h" />
+    <ClInclude Include="Game\BossBullets.h" />
     <ClInclude Include="Game\BTBackStep.h" />
     <ClInclude Include="Game\BTNode.h" />
     <ClInclude Include="Game\BTRush.h" />
     <ClInclude Include="Game\BTSequence.h" />
+    <ClInclude Include="Game\BTSetCharge.h" />
+    <ClInclude Include="Game\BTSetSummonCircle.h" />
+    <ClInclude Include="Game\BTShoot.h" />
+    <ClInclude Include="Game\BTSummon.h" />
     <ClInclude Include="Game\BTWait.h" />
     <ClInclude Include="Game\BTWarp.h" />
     <ClInclude Include="Game\BTWarpSign.h" />
     <ClInclude Include="Game\Enemy.h" />
     <ClInclude Include="Game\GameMath.h" />
     <ClInclude Include="Game\Hitstop.h" />
+    <ClInclude Include="Game\Minions.h" />
     <ClInclude Include="Game\Ofuda.h" />
     <ClInclude Include="Game\Player.h" />
     <ClInclude Include="Game\PlayerTechnique.h" />

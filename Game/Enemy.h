@@ -24,6 +24,7 @@ public:
 	Vector2D GetPosition();
 	 void OnHitDash(int dashNumber);
 	 int GetLastHitDash();
+	 bool IsAlive() const;
 private:
 	static constexpr float RADIUS = 20.0f;//エネミーの大きさ
 	static constexpr float MOVE_SPEED =0.0f;   //敵の移動速度

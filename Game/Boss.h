@@ -1,14 +1,11 @@
 ﻿#pragma once
 #include "GameMath.h"
 #include "SkillSelector.h"
-#include "BTSequence.h"
-#include "BTWait.h"
-#include "BTWarpSign.h" 
-#include "BTWarp.h"
-#include "BTBackStep.h"
-#include"BTRush.h"
+#include "Minions.h"     // 上に足す"
 #include <memory>
-
+#include "BossBullets.h"
+#include "BTSequence.h"
+#include "BossAI.h"
 class Boss
 {
 public:
@@ -33,16 +30,23 @@ public:
 	Vector2D GetWarpTarget();
 	void ShowSign();
 	void HideSign();
-
+	void SetSummonCircle(bool isShow);
+	void SummonMinion(Vector2D position);
+	bool HasMinion() const;
+	Enemy& GetMinion(int index);
 	static constexpr float BOSS_ABILITY = 0.05f; // ボスの技の変わる速さ（テスト用に短め）
 	static constexpr float RADIUS = 30.0f;       // ※前の数字を覚えていたら、それに直してください
     Vector2D GetPlayerPosition();
-
+	// 弾幕用の窓口
+	void SetCharging(bool isCharging);
+	void FireBullet(Vector2D position, Vector2D velocity);
+	bool HitBullet(Rect target);
 private:
 	Vector2D m_Bossposition; // ボスの位置
 	bool m_isAlive;          // 生きているか
 	int m_BossHP;            // ボスの体力
-
+	BossBullets m_bullets;   // ボスの弾
+	bool m_isCharging;       // 予兆で光っているか
 	int m_attackIndex;       // ボスの今の技
 	int m_previousAttack;    // ボスの前の技
 	float m_bossTimer;       // ボスの技のタイマー
@@ -56,4 +60,7 @@ private:
 
 	BTSequence m_testSequence; // テスト用シーケンス
 	Vector2D m_playerPosition;
+	BossAI m_ai;
+	Minions m_minions;       // 呼んだ雑魚
+	bool m_isSummonCircle;   // 召喚陣を出しているか
 };

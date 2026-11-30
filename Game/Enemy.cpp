@@ -74,3 +74,6 @@ void Enemy::OnHitDash(int dashNumber) {
 int Enemy::GetLastHitDash(){
 	return m_lastHitDash;
 }
+bool Enemy::IsAlive() const {
+	return m_isAlive;
+}

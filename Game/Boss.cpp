@@ -2,15 +2,15 @@
 #include "Boss.h"
 
 Boss::Boss()
-	:m_attackIndex{ -1 }
-	, m_bossTimer{}
-	, m_previousAttack{}
-	, m_sameCount{ 0 }
-	, m_selectCount{ 0 }
-	, m_BossHP{}
+	: m_BossHP{}
 	, m_isAlive{}
 	, m_isSign{}
 	, m_warpTarget{}
+	, m_Bossposition{}
+	, m_playerPosition{}
+	, m_ai{ *this }
+	, m_isCharging{ false }
+	, m_isSummonCircle{ false }
 {
 }
 
@@ -19,59 +19,46 @@ void Boss::Initialize(Vector2D startPositio) {
 	m_isSign = false;
 	m_isAlive = true;
 	m_BossHP = 100;
-	m_testSequence.AddChild(std::make_unique<BTWarpSign>(*this));
-	m_testSequence.AddChild(std::make_unique<BTWait>(1.0f));
-	m_testSequence.AddChild(std::make_unique<BTWarp>(*this));
-	m_testSequence.AddChild(std::make_unique<BTWait>(2.0f));
-	//m_testSequence.AddChild(std::make_unique<BTBackStep>(*this));
-	m_testSequence.AddChild(std::make_unique<BTRush>(*this));
+	m_ai.Initialize();
 
 }
 
 // 更新処理
 void Boss::Update(float elapsedTime, Vector2D playerPosition) {
 	m_playerPosition = playerPosition;
-	m_bossTimer -= elapsedTime;
-	m_testSequence.Run(elapsedTime);
-
-	if (m_bossTimer <= 0.0f) {
-		m_previousAttack = m_attackIndex;
-		m_attackIndex = m_skillSelector.SelectNext(m_previousAttack, false);
-		m_bossTimer = BOSS_ABILITY;
-
-		m_selectCount++;                          // 選ぶたびに1増やす
-		if (m_previousAttack == m_attackIndex) {  // 前と同じ技なら
-			m_sameCount++;                        // 1増やす
-		}
-	}
+	m_ai.Update(elapsedTime);
+	m_bullets.Update(elapsedTime);
+	m_minions.Update(elapsedTime, m_playerPosition);
 }
-
 // 描画処理
 void Boss::Render() const {
-	DrawFormatString(10, 190, GetColor(255, 255, 255), L"%f", m_bossTimer);
-	if (m_attackIndex == 0) {
-		DrawString(10, 160, L"召喚", GetColor(255, 255, 255));
-	}
-	if (m_attackIndex == 1) {
-		DrawString(10, 160, L"弾幕", GetColor(255, 255, 255));
-	}
-	if (m_attackIndex == 2) {
-		DrawString(10, 160, L"突撃", GetColor(255, 255, 255));
-	}
+	// 弾と雑魚（ボスが倒れても残るので、先に描く）
+	m_bullets.Render();
+	m_minions.Render();
+
+	// 体力
 	DrawFormatString((int)m_Bossposition.x - 70, (int)m_Bossposition.y - 70, GetColor(255, 255, 255), L"%d", m_BossHP);
-	DrawFormatString(10, 220, GetColor(255, 255, 255), L"選んだ:%d 同じ:%d", m_selectCount, m_sameCount);
-	DrawFormatString(10, 250, GetColor(255, 255, 255), L"シーケンス:%d", m_testSequence.GetCurrentIndex());
 
 	if (!m_isAlive) return;
 
-	DrawCircle((int)m_Bossposition.x, (int)m_Bossposition.y, (int)RADIUS + 20, GetColor(255, 255, 255), TRUE);
+	// 召喚陣（本体の後ろに、紫の輪っか）
+	if (m_isSummonCircle) {
+		DrawCircle((int)m_Bossposition.x, (int)m_Bossposition.y + 80, (int)RADIUS + 60,
+			GetColor(180, 80, 255), FALSE, 4);
+	}
 
-	// ↓ここに予兆の描画を書く（今やっているところ）
+	// 本体（弾幕の予兆中は青く光る）
+	unsigned int bodyColor = GetColor(255, 255, 255);
+	if (m_isCharging) {
+		bodyColor = GetColor(100, 180, 255);
+	}
+	DrawCircle((int)m_Bossposition.x, (int)m_Bossposition.y, (int)RADIUS + 20, bodyColor, TRUE);
+
+	// ワープの予兆
 	if (m_isSign) {
 		DrawCircle((int)m_warpTarget.x, (int)m_warpTarget.y, (int)RADIUS + 20, GetColor(255, 255, 0), TRUE);
 	}
 }
-
 Rect Boss::GetRect() {
 	return Rect{ m_Bossposition.x - RADIUS, m_Bossposition.y - RADIUS,
 		RADIUS * 2, RADIUS * 2 };
@@ -118,4 +105,30 @@ void Boss::HideSign() {
 Vector2D Boss::GetPlayerPosition() {
 	return m_playerPosition;
 
+}
+void Boss::SetCharging(bool isCharging) {
+	m_isCharging = isCharging;
+}
+
+void Boss::FireBullet(Vector2D position, Vector2D velocity) {
+	m_bullets.Fire(position, velocity);
+}
+
+bool Boss::HitBullet(Rect target) {
+	return m_bullets.CheckHit(target);
+}
+void Boss::SetSummonCircle(bool isShow) {
+	m_isSummonCircle = isShow;
+}
+
+void Boss::SummonMinion(Vector2D position) {
+	m_minions.Spawn(position);
+}
+
+bool Boss::HasMinion() const {
+	return m_minions.HasAlive();
+}
+
+Enemy& Boss::GetMinion(int index) {
+	return m_minions.Get(index);
 }
