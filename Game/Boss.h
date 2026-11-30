@@ -6,6 +6,7 @@
 #include "BTWarpSign.h" 
 #include "BTWarp.h"
 #include "BTBackStep.h"
+#include"BTRush.h"
 #include <memory>
 
 class Boss

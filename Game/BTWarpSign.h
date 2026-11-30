@@ -10,12 +10,14 @@ public:
 	 Execution  Run(float elapsedTime)override;
 private:
 	Boss& m_boss;
-static constexpr Vector2D WARP_POINTS[(5)] = {
-	{150,300},
-	{1000,300},
+static constexpr Vector2D WARP_POINTS[(6)] = {
+	{150,200},
+	{1000,200},
 	{640,300},
-	{150,500},
-	{1000,500},
+	{150,300},
+	{100,500},
+   { 1000,500 },
+
 };
 
 };
