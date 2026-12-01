@@ -1,8 +1,28 @@
-﻿#include "pch.h"
+﻿/**
+ * @file   BTRush.cpp
+ *
+ * @brief  ボスの行動：弧を描く突撃に関するソースファイル
+ *
+ * @author 制作者名
+ *
+ * @date   2026/12/01
+ */
+
+// ヘッダファイルの読み込み ===============================================
+#include "pch.h"
 #include "Game/Boss/Boss.h"
 #include "BTRush.h"
 #include "Game/Game/Screen.h"
 
+
+
+
+// メンバ関数の定義 =======================================================
+/**
+ * @brief コンストラクタ
+ *
+ * @param[in,out] boss 行動させるボス
+ */
 BTRush::BTRush(Boss& boss)
 	: m_boss{ boss }
 	, m_bossdirection{}
@@ -13,6 +33,15 @@ BTRush::BTRush(Boss& boss)
 {
 }
 
+
+
+/**
+ * @brief 弧を描いてプレイヤー側の画面端まで突撃する
+ *
+ * @param[in] elapsedTime 前のフレームからの経過時間[秒]
+ *
+ * @return Success：画面端に着いた / Running：突撃中
+ */
 Execution BTRush::Run(float elapsedTime) {
 	if (!m_isStarted) {
 		// 向きを決める

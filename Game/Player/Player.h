@@ -1,8 +1,26 @@
-﻿#pragma once
+﻿/**
+ * @file   Player.h
+ *
+ * @brief  プレイヤー（移動・ジャンプ・重力）に関するヘッダファイル
+ *
+ * @author 制作者名
+ *
+ * @date   2026/12/01
+ */
+
+// 多重インクルードの防止 =================================================
+#pragma once
+
+// ヘッダファイルの読み込み ===============================================
 #include"Game/Game/GameMath.h"
 #include"pch.h"
 #include"Game/Stage/Stage.h"
 #include"Game/Player/Attack/PlayerTechnique.h"
+
+// クラスの定義 ===========================================================
+/**
+ * @brief プレイヤー（移動・ジャンプ・重力・ダッシュ）
+ */
 class Player
 {
 public:

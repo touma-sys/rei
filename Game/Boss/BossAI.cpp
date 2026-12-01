@@ -1,13 +1,42 @@
-﻿#include "pch.h"
+﻿/**
+ * @file   BossAI.cpp
+ *
+ * @brief  ボスのAI（ビヘイビアツリーの組み立てと実行）に関するソースファイル
+ *
+ * @author 制作者名
+ *
+ * @date   2026/12/01
+ */
+
+// ヘッダファイルの読み込み ===============================================
+#include "pch.h"
 #include "BossAI.h"
 #include "Boss.h"
 #include <memory>
 
+
+
+
+// メンバ関数の定義 =======================================================
+/**
+ * @brief コンストラクタ
+ *
+ * @param[in,out] boss 行動させるボス
+ */
 BossAI::BossAI(Boss& boss)
 	: m_boss{ boss }
 {
 }
 
+
+
+/**
+ * @brief ビヘイビアツリーを組み立てる
+ *
+ * @param なし
+ *
+ * @return なし
+ */
 void BossAI::Initialize() {
 	// ===== ① 逃げる：プレイヤーが近ければ、遠くへワープ =====
 	auto escape = std::make_unique<BTSequence>();
@@ -60,6 +89,15 @@ void BossAI::Initialize() {
 	m_root.AddChild(std::move(attack));
 }
 
+
+
+/**
+ * @brief ビヘイビアツリーを実行する
+ *
+ * @param[in] elapsedTime 前のフレームからの経過時間[秒]
+ *
+ * @return なし
+ */
 void BossAI::Update(float elapsedTime) {
 	m_root.Run(elapsedTime);
 }

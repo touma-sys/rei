@@ -1,4 +1,17 @@
-﻿#pragma once
+﻿/**
+ * @file   BossAI.h
+ *
+ * @brief  ボスのAI（ビヘイビアツリーの組み立てと実行）に関するヘッダファイル
+ *
+ * @author 制作者名
+ *
+ * @date   2026/12/01
+ */
+
+// 多重インクルードの防止 =================================================
+#pragma once
+
+// ヘッダファイルの読み込み ===============================================
 #include "Game/Game/GameMath.h"
 #include "Game/Boss/Core/BTSelector.h"
 #include "Game/Boss/Core/BTIsPlayerNear.h"
@@ -14,8 +27,15 @@
 #include "Game/Boss/Actions/BTSetSummonCircle.h"
 #include "Game/Boss/Actions/BTSummon.h"
 
+
+// クラスの宣言 ===========================================================
 class Boss;
 
+
+// クラスの定義 ===========================================================
+/**
+ * @brief ボスの「頭」。ビヘイビアツリーを組み立てて毎フレーム実行する（近ければ逃げる、遠ければ休んで技を出す）
+ */
 class BossAI
 {
 public:

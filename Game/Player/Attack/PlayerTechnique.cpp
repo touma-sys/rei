@@ -1,5 +1,26 @@
-﻿#include "pch.h"
+﻿/**
+ * @file   PlayerTechnique.cpp
+ *
+ * @brief  プレイヤーの技（霊力ダッシュ）に関するソースファイル
+ *
+ * @author 制作者名
+ *
+ * @date   2026/12/01
+ */
+
+// ヘッダファイルの読み込み ===============================================
+#include "pch.h"
 #include "PlayerTechnique.h"
+
+
+
+
+// メンバ関数の定義 =======================================================
+/**
+ * @brief デフォルトコンストラクタ
+ *
+ * @param なし
+ */
 PlayerTechnique::PlayerTechnique() 
 	:m_dashDirection{}
 	,m_dashTimer{0.0f}
@@ -8,12 +29,31 @@ PlayerTechnique::PlayerTechnique()
 {
 
 }
-// 初期化処理
+
+
+
+/**
+ * @brief 初期化処理
+ *
+ * @param なし
+ *
+ * @return なし
+ */
 void PlayerTechnique::Initialize() {
 
 }
 
-// 更新処理
+
+
+/**
+ * @brief 更新処理（ダッシュの開始と時間切れ）
+ *
+ * @param[in] key 現在のキー情報
+ * @param[in] oldKey 前回のキー情報
+ * @param[in] timeScale 前のフレームからの経過時間[秒]
+ *
+ * @return なし
+ */
 void PlayerTechnique::Update(int key, int oldKey, float timeScale) {
 	bool pressedNow = (key & PAD_INPUT_1) != 0;
 	bool pressedBefore = (oldKey & PAD_INPUT_1) != 0;
@@ -46,20 +86,67 @@ void PlayerTechnique::Update(int key, int oldKey, float timeScale) {
 	}
 }
 
-// 描画処理
+
+
+/**
+ * @brief 描画処理
+ *
+ * @param なし
+ *
+ * @return なし
+ */
 void PlayerTechnique::Render() {
 
 }
+
+
+
+/**
+ * @brief ダッシュ中かを取得する
+ *
+ * @param なし
+ *
+ * @return true：ダッシュ中 / false：ダッシュしていない
+ */
 bool PlayerTechnique::IsDashing() {
 	return m_isDashing;
 }
+
+
+
+/**
+ * @brief ダッシュの速度を取得する
+ *
+ * @param なし
+ *
+ * @return ダッシュの速度
+ */
 Vector2D PlayerTechnique::GetDashVelocity() {
 	return Vector2D{ m_dashDirection.x * DASH_SPEED, m_dashDirection.y * DASH_SPEED };
 }
-// 終了処理
+
+
+
+/**
+ * @brief 終了処理
+ *
+ * @param なし
+ *
+ * @return なし
+ */
 void PlayerTechnique::Finalize() {
 
 }
+
+
+
+/**
+ * @brief 何回目のダッシュかを取得する
+ *
+ * @param なし
+ *
+ * @return ダッシュの回数
+ */
 int PlayerTechnique::GetDashCount() {
 	return m_dashnumber;
 }

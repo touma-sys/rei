@@ -1,6 +1,28 @@
-﻿#include "pch.h"
+﻿/**
+ * @file   Minions.cpp
+ *
+ * @brief  ボスが召喚する雑魚の管理に関するソースファイル
+ *
+ * @author 制作者名
+ *
+ * @date   2026/12/01
+ */
+
+// ヘッダファイルの読み込み ===============================================
+#include "pch.h"
 #include "Minions.h"
 
+
+
+
+// メンバ関数の定義 =======================================================
+/**
+ * @brief 空いている枠に雑魚を1体召喚する
+ *
+ * @param[in] position 召喚する位置
+ *
+ * @return なし
+ */
 void Minions::Spawn(Vector2D position) {
 	// 空いている（倒されている）枠を探して呼ぶ
 	for (int i = 0; i < MAX_MINIONS; i++) {
@@ -11,12 +33,31 @@ void Minions::Spawn(Vector2D position) {
 	}
 }
 
+
+
+/**
+ * @brief 全部の雑魚を動かす
+ *
+ * @param[in] elapsedTime 前のフレームからの経過時間[秒]
+ * @param[in] playerPosition プレイヤーの位置
+ *
+ * @return なし
+ */
 void Minions::Update(float elapsedTime, Vector2D playerPosition) {
 	for (int i = 0; i < MAX_MINIONS; i++) {
 		m_minions[i].Update(elapsedTime, playerPosition);
 	}
 }
 
+
+
+/**
+ * @brief 生きている雑魚を描画する
+ *
+ * @param なし
+ *
+ * @return なし
+ */
 void Minions::Render() const {
 	for (int i = 0; i < MAX_MINIONS; i++) {
 		if (m_minions[i].IsAlive()) {
@@ -25,6 +66,15 @@ void Minions::Render() const {
 	}
 }
 
+
+
+/**
+ * @brief 1体でも生きている雑魚がいるかを取得する
+ *
+ * @param なし
+ *
+ * @return true：いる / false：いない
+ */
 bool Minions::HasAlive() const {
 	for (int i = 0; i < MAX_MINIONS; i++) {
 		if (m_minions[i].IsAlive()) {
@@ -34,6 +84,15 @@ bool Minions::HasAlive() const {
 	return false;
 }
 
+
+
+/**
+ * @brief 雑魚を1体取得する
+ *
+ * @param[in] index 何番目か
+ *
+ * @return 雑魚
+ */
 Enemy& Minions::Get(int index) {
 	return m_minions[index];
 }

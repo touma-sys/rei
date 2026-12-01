@@ -1,8 +1,31 @@
-﻿#include "pch.h"
+﻿/**
+ * @file   BTShoot.cpp
+ *
+ * @brief  ボスの行動：円形弾の発射に関するソースファイル
+ *
+ * @author 制作者名
+ *
+ * @date   2026/12/01
+ */
+
+// ヘッダファイルの読み込み ===============================================
+#include "pch.h"
 #include "BTShoot.h"
 #include "Game/Boss/Boss.h"
 #include <cmath>
 
+
+
+
+// メンバ関数の定義 =======================================================
+/**
+ * @brief コンストラクタ
+ *
+ * @param[in,out] boss 行動させるボス
+ * @param[in] count 1回に撃つ弾の数
+ * @param[in] speed 弾の速さ[1秒あたり]
+ * @param[in] angleOffset 角度のずらし[ラジアン]
+ */
 BTShoot::BTShoot(Boss& boss, int count, float speed, float angleOffset)
 	: m_boss{ boss }
 	, m_count{ count }
@@ -11,6 +34,15 @@ BTShoot::BTShoot(Boss& boss, int count, float speed, float angleOffset)
 {
 }
 
+
+
+/**
+ * @brief ボスの位置から円形に弾を撃つ
+ *
+ * @param[in] elapsedTime 前のフレームからの経過時間[秒]
+ *
+ * @return Success（すぐ終わる）
+ */
 Execution BTShoot::Run(float elapsedTime) {
 	Vector2D center = m_boss.GetPosition();
 

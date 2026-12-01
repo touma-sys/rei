@@ -1,5 +1,26 @@
-﻿#include "pch.h"
+﻿/**
+ * @file   SpecialAttack.cpp
+ *
+ * @brief  必殺技（ため演出・お札5枚発射）に関するソースファイル
+ *
+ * @author 制作者名
+ *
+ * @date   2026/12/01
+ */
+
+// ヘッダファイルの読み込み ===============================================
+#include "pch.h"
 #include "SpecialAttack.h"
+
+
+
+
+// メンバ関数の定義 =======================================================
+/**
+ * @brief デフォルトコンストラクタ
+ *
+ * @param なし
+ */
 SpecialAttack::SpecialAttack() 
 :m_directing{}
 ,m_ofudas{}
@@ -7,7 +28,20 @@ SpecialAttack::SpecialAttack()
 {
 
 }
-// 更新処理
+
+
+
+/**
+ * @brief 更新処理（入力でため開始、時間が来たらお札を5枚撃つ）
+ *
+ * @param[in] key 現在のキー情報
+ * @param[in] oldKey 前回のキー情報
+ * @param[in] timeScale 前のフレームからの経過時間[秒]
+ * @param[in] playerPosition プレイヤーの位置
+ * @param[in] facing 向き（右:1 / 左:-1）
+ *
+ * @return なし
+ */
 void SpecialAttack::Update(int key, int oldKey, float timeScale, Vector2D playerPosition, float facing) {
 	bool Newkey    = (key & PAD_INPUT_2)    != 0;
 	bool NewoldKey = (oldKey & PAD_INPUT_2) != 0;
@@ -31,7 +65,15 @@ void SpecialAttack::Update(int key, int oldKey, float timeScale, Vector2D player
 	}
 }
 
-// 描画処理
+
+
+/**
+ * @brief 描画処理
+ *
+ * @param なし
+ *
+ * @return なし
+ */
 void SpecialAttack::Render() {
 	for (int i = 0; i < OFUDA_COUNT; i++) {
 		m_ofudas[i].Render();
@@ -41,6 +83,16 @@ void SpecialAttack::Render() {
 	}
 }
 
+
+
+/**
+ * @brief 必殺技のお札と敵・ボスの当たり判定をする
+ *
+ * @param[in,out] enemy 当たり判定をする敵
+ * @param[in,out] boss 当たり判定をするボス
+ *
+ * @return なし
+ */
 void SpecialAttack::CheckHit(Enemy& enemy, Boss& boss) {
 	for (int i = 0; i < OFUDA_COUNT; i++) {
 		if (m_ofudas[i].IsActive() && IsOverlap(m_ofudas[i].GetRect(), enemy.GetRect()) && enemy.IsAlive()) {

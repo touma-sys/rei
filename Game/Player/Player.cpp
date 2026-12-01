@@ -1,5 +1,26 @@
-﻿#include "pch.h"
+﻿/**
+ * @file   Player.cpp
+ *
+ * @brief  プレイヤー（移動・ジャンプ・重力）に関するソースファイル
+ *
+ * @author 制作者名
+ *
+ * @date   2026/12/01
+ */
+
+// ヘッダファイルの読み込み ===============================================
+#include "pch.h"
 #include "Player.h"
+
+
+
+
+// メンバ関数の定義 =======================================================
+/**
+ * @brief デフォルトコンストラクタ
+ *
+ * @param なし
+ */
 Player::Player()
 :m_position{}
 ,m_velocity{}
@@ -8,12 +29,32 @@ Player::Player()
 {
 	
 }
-// 初期化処理
+
+
+
+/**
+ * @brief 初期化処理
+ *
+ * @param[in] startPosition 最初の位置
+ *
+ * @return なし
+ */
 void Player::Initialize(Vector2D startPosition) {
 	m_position= startPosition;
 }
 
-// 更新処理
+
+
+/**
+ * @brief 更新処理（移動・ジャンプ・ダッシュ・重力・着地）
+ *
+ * @param[in] key 現在のキー情報
+ * @param[in] oldKey 前回のキー情報
+ * @param[in] timeScale 前のフレームからの経過時間[秒]
+ * @param[in] groundY 地面の高さ
+ *
+ * @return なし
+ */
 void Player::Update(int key, int oldKey, float timeScale, float groundY){	
 	m_technique.Update(key,oldKey,timeScale);
 	float m_moveX = 0.0f;
@@ -56,29 +97,95 @@ void Player::Update(int key, int oldKey, float timeScale, float groundY){
 		
 }
 
-// 描画処理
+
+
+/**
+ * @brief 描画処理
+ *
+ * @param なし
+ *
+ * @return なし
+ */
 void Player::Render() {
 	DrawBox((int)m_position.x, (int)m_position.y, (int)m_position.x+50, (int)m_position.y+50, GetColor(123, 123, 123), TRUE);
 }
 
-// 終了処理
+
+
+/**
+ * @brief 終了処理
+ *
+ * @param なし
+ *
+ * @return なし
+ */
 void Player::Finalize() {
 
 }
+
+
+
+/**
+ * @brief 位置を取得する
+ *
+ * @param なし
+ *
+ * @return 位置
+ */
 Vector2D Player::GetPosition() {
 	return m_position;
 }
+
+
+
+/**
+ * @brief 当たり判定用の四角形を取得する
+ *
+ * @param なし
+ *
+ * @return 当たり判定用の四角形
+ */
 Rect Player::GetRect() {
 	return Rect{ m_position.x, m_position.y, RADIUS, RADIUS };
 
 }
+
+
+
+/**
+ * @brief ダッシュ中かを取得する
+ *
+ * @param なし
+ *
+ * @return true：ダッシュ中 / false：ダッシュしていない
+ */
 bool Player::IsDashing() {
 	return m_technique.IsDashing();
 
 }
+
+
+
+/**
+ * @brief 向き（右:1 / 左:-1）を取得する
+ *
+ * @param なし
+ *
+ * @return 向き（右:1 / 左:-1）
+ */
 float Player::GetFacing() {
 	return m_facing;
 }
+
+
+
+/**
+ * @brief 何回目のダッシュかを取得する
+ *
+ * @param なし
+ *
+ * @return ダッシュの回数
+ */
 int Player::GetDashCount() {
 	return m_technique.GetDashCount();
 }

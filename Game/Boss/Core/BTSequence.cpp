@@ -1,13 +1,54 @@
-﻿#include "pch.h"
+﻿/**
+ * @file   BTSequence.cpp
+ *
+ * @brief  ビヘイビアツリーのシーケンス（子を順番に実行）に関するソースファイル
+ *
+ * @author 制作者名
+ *
+ * @date   2026/12/01
+ */
+
+// ヘッダファイルの読み込み ===============================================
+#include "pch.h"
 #include "BTSequence.h"
+
+
+
+
+// メンバ関数の定義 =======================================================
+/**
+ * @brief デフォルトコンストラクタ
+ *
+ * @param なし
+ */
 BTSequence::BTSequence()
 	: m_currentIndex{ 0 }
 {
 }
+
+
+
+/**
+ * @brief 子ノードを追加する
+ *
+ * @param[in] child 追加する子ノード
+ *
+ * @return なし
+ */
 void BTSequence::AddChild(std::unique_ptr<BTNode> child)
 {
 	m_children.push_back(std::move(child));
 }
+
+
+
+/**
+ * @brief 子ノードを順番に実行する
+ *
+ * @param[in] elapsedTime 前のフレームからの経過時間[秒]
+ *
+ * @return Success：全部成功 / Running：実行中 / Failure：どれかが失敗
+ */
 Execution  BTSequence::Run(float elapsedTime) {
 	Execution result = m_children[m_currentIndex]->Run(elapsedTime);
 	if (result == Execution::Running) {
@@ -26,6 +67,16 @@ Execution  BTSequence::Run(float elapsedTime) {
 
 	return Execution::Running;                      // ③ まだ残っている
 }
+
+
+
+/**
+ * @brief 今、何番目の子を実行しているかを取得する
+ *
+ * @param なし
+ *
+ * @return 実行中の子の番号
+ */
 int BTSequence::GetCurrentIndex() const{
 	return m_currentIndex;
 }

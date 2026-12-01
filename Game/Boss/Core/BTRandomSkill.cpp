@@ -1,7 +1,27 @@
-﻿#include "pch.h"
+﻿/**
+ * @file   BTRandomSkill.cpp
+ *
+ * @brief  ビヘイビアツリーの技選択ノード（マルコフ連鎖で技を選んで実行）に関するソースファイル
+ *
+ * @author 制作者名
+ *
+ * @date   2026/12/01
+ */
+
+// ヘッダファイルの読み込み ===============================================
+#include "pch.h"
 #include "BTRandomSkill.h"
 #include "Game/Boss/Boss.h"
 
+
+
+
+// メンバ関数の定義 =======================================================
+/**
+ * @brief コンストラクタ
+ *
+ * @param[in,out] boss 行動させるボス
+ */
 BTRandomSkill::BTRandomSkill(Boss& boss)
 	: m_boss{ boss }
 	, m_currentSkill{ -1 }
@@ -10,10 +30,28 @@ BTRandomSkill::BTRandomSkill(Boss& boss)
 {
 }
 
+
+
+/**
+ * @brief 技（のシーケンス）を追加する
+ *
+ * @param[in] skill 追加する技
+ *
+ * @return なし
+ */
 void BTRandomSkill::AddSkill(std::unique_ptr<BTNode> skill) {
 	m_skills.push_back(std::move(skill));
 }
 
+
+
+/**
+ * @brief 技の途中でなければマルコフ連鎖で次の技を選び、その技を実行する
+ *
+ * @param[in] elapsedTime 前のフレームからの経過時間[秒]
+ *
+ * @return 選んだ技の実行結果
+ */
 Execution BTRandomSkill::Run(float elapsedTime) {
 	if (m_skills.empty()) {
 		return Execution::Failure;

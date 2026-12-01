@@ -1,5 +1,26 @@
-﻿#include "pch.h"
+﻿/**
+ * @file   Ofuda.cpp
+ *
+ * @brief  お札（投げる・ホーミング）に関するソースファイル
+ *
+ * @author 制作者名
+ *
+ * @date   2026/12/01
+ */
+
+// ヘッダファイルの読み込み ===============================================
+#include "pch.h"
 #include "Ofuda.h"
+
+
+
+
+// メンバ関数の定義 =======================================================
+/**
+ * @brief デフォルトコンストラクタ
+ *
+ * @param なし
+ */
 Ofuda::Ofuda()
 	: m_position{}
 	, m_velocity{}
@@ -7,11 +28,30 @@ Ofuda::Ofuda()
 {
 
 }
-// 初期化処理
+
+
+
+/**
+ * @brief 初期化処理
+ *
+ * @param なし
+ *
+ * @return なし
+ */
 void Ofuda::Initialize() {
 }
 
-// 更新処理
+
+
+/**
+ * @brief 更新処理（移動・画面外で消える・ホーミング）
+ *
+ * @param[in] timeScale 前のフレームからの経過時間[秒]
+ * @param[in] targetPosition ホーミングで追いかける相手の位置
+ * @param[in] toTarge ホーミングするか
+ *
+ * @return なし
+ */
 void Ofuda::Update(float timeScale ,Vector2D targetPosition,bool toTarge) {
 	if (m_isActive) {
 		
@@ -44,7 +84,14 @@ void Ofuda::Update(float timeScale ,Vector2D targetPosition,bool toTarge) {
 }
 
 
-// 描画処理
+
+/**
+ * @brief 描画処理
+ *
+ * @param なし
+ *
+ * @return なし
+ */
 void Ofuda::Render() {
 	if (m_isActive) {
 		DrawCircle((int)m_position.x, (int)m_position.y, (int)RADIUS, GetColor(255, 0, 255), TRUE);
@@ -52,25 +99,84 @@ void Ofuda::Render() {
 
 }
 
-// 終了処理
+
+
+/**
+ * @brief お札を投げる
+ *
+ * @param[in] startPosition 最初の位置
+ * @param[in] direction 投げる向き
+ *
+ * @return なし
+ */
 void Ofuda::Fire(Vector2D startPosition, Vector2D direction) {
 	m_position = startPosition;
 	m_velocity.x = direction.x *SPEED;   // 向き × 速さ
 	m_velocity.y = direction.y * SPEED;
 	m_isActive = true;
 }
+
+
+
+/**
+ * @brief 当たり判定用の四角形を取得する
+ *
+ * @param なし
+ *
+ * @return 当たり判定用の四角形
+ */
 Rect Ofuda::GetRect() {
 	return Rect{ m_position.x - RADIUS, m_position.y - RADIUS, RADIUS * 2, RADIUS * 2 };
 }
+
+
+
+/**
+ * @brief 飛んでいるかを取得する
+ *
+ * @param なし
+ *
+ * @return true：飛んでいる / false：飛んでいない
+ */
 bool Ofuda::IsActive() {
 	return m_isActive;
 }
+
+
+
+/**
+ * @brief お札を消す
+ *
+ * @param なし
+ *
+ * @return なし
+ */
 void Ofuda::Deactivate() {
 	m_isActive = false;
 }
+
+
+
+/**
+ * @brief 位置を取得する
+ *
+ * @param なし
+ *
+ * @return 位置
+ */
 Vector2D Ofuda::GetPosition() {
 	return m_position;
 }
+
+
+
+/**
+ * @brief 与えるダメージを取得する
+ *
+ * @param なし
+ *
+ * @return ダメージ
+ */
 int Ofuda::GetDamage() {
 	return DAMAGE;
 }

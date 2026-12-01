@@ -1,12 +1,42 @@
-﻿#include "pch.h"
+﻿/**
+ * @file   BossBullets.cpp
+ *
+ * @brief  ボスの弾の管理に関するソースファイル
+ *
+ * @author 制作者名
+ *
+ * @date   2026/12/01
+ */
+
+// ヘッダファイルの読み込み ===============================================
+#include "pch.h"
 #include "BossBullets.h"
 #include "Game/Game/Screen.h"
 
+
+
+
+// メンバ関数の定義 =======================================================
+/**
+ * @brief デフォルトコンストラクタ
+ *
+ * @param なし
+ */
 BossBullets::BossBullets()
 	: m_bullets{}
 {
 }
 
+
+
+/**
+ * @brief 使っていない弾を1発撃つ
+ *
+ * @param[in] position 撃つ位置
+ * @param[in] velocity 速度
+ *
+ * @return なし
+ */
 void BossBullets::Fire(Vector2D position, Vector2D velocity) {
 	// 使っていない弾を1つ探して撃つ
 	for (int i = 0; i < MAX_BULLETS; i++) {
@@ -19,6 +49,15 @@ void BossBullets::Fire(Vector2D position, Vector2D velocity) {
 	}
 }
 
+
+
+/**
+ * @brief 全部の弾を動かし、画面外の弾を消す
+ *
+ * @param[in] elapsedTime 前のフレームからの経過時間[秒]
+ *
+ * @return なし
+ */
 void BossBullets::Update(float elapsedTime) {
 	for (int i = 0; i < MAX_BULLETS; i++) {
 		if (!m_bullets[i].isActive) continue;
@@ -34,6 +73,15 @@ void BossBullets::Update(float elapsedTime) {
 	}
 }
 
+
+
+/**
+ * @brief 全部の弾を描画する
+ *
+ * @param なし
+ *
+ * @return なし
+ */
 void BossBullets::Render() const {
 	for (int i = 0; i < MAX_BULLETS; i++) {
 		if (!m_bullets[i].isActive) continue;
@@ -42,6 +90,15 @@ void BossBullets::Render() const {
 	}
 }
 
+
+
+/**
+ * @brief 弾が相手に当たったか調べる（当たった弾は消える）
+ *
+ * @param[in] target 当たり判定をする相手の四角形
+ *
+ * @return true：当たった / false：当たっていない
+ */
 bool BossBullets::CheckHit(Rect target) {
 	for (int i = 0; i < MAX_BULLETS; i++) {
 		if (!m_bullets[i].isActive) continue;

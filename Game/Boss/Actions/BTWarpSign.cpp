@@ -1,13 +1,42 @@
-﻿#include "pch.h"
+﻿/**
+ * @file   BTWarpSign.cpp
+ *
+ * @brief  ボスの行動：ワープの予兆に関するソースファイル
+ *
+ * @author 制作者名
+ *
+ * @date   2026/12/01
+ */
+
+// ヘッダファイルの読み込み ===============================================
+#include "pch.h"
 #include "BTWarpSign.h"
 #include "Game/Boss/Boss.h"
 #include <cmath>
 
+
+
+
+// メンバ関数の定義 =======================================================
+/**
+ * @brief コンストラクタ
+ *
+ * @param[in,out] boss 行動させるボス
+ */
 BTWarpSign::BTWarpSign(Boss& boss)
 	: m_boss{ boss }
 {
 }
 
+
+
+/**
+ * @brief プレイヤーから遠いワープ先を選んで予兆を出す
+ *
+ * @param[in] elapsedTime 前のフレームからの経過時間[秒]
+ *
+ * @return Success（すぐ終わる）
+ */
 Execution BTWarpSign::Run(float elapsedTime) {
 	Vector2D player = m_boss.GetPlayerPosition();
 
