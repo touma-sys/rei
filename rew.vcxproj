@@ -147,8 +147,11 @@
     <ClCompile Include="Game\BossAI.cpp" />
     <ClCompile Include="Game\BossBullets.cpp" />
     <ClCompile Include="Game\BTBackStep.cpp" />
+    <ClCompile Include="Game\BTIsPlayerNear.cpp" />
     <ClCompile Include="Game\BTNode.cpp" />
+    <ClCompile Include="Game\BTRandomSkill.cpp" />
     <ClCompile Include="Game\BTRush.cpp" />
+    <ClCompile Include="Game\BTSelector.cpp" />
     <ClCompile Include="Game\BTSequence.cpp" />
     <ClCompile Include="Game\BTSetCharge.cpp" />
     <ClCompile Include="Game\BTSetSummonCircle.cpp" />
@@ -175,8 +178,11 @@
     <ClInclude Include="Game\BossAI.h" />
     <ClInclude Include="Game\BossBullets.h" />
     <ClInclude Include="Game\BTBackStep.h" />
+    <ClInclude Include="Game\BTIsPlayerNear.h" />
     <ClInclude Include="Game\BTNode.h" />
+    <ClInclude Include="Game\BTRandomSkill.h" />
     <ClInclude Include="Game\BTRush.h" />
+    <ClInclude Include="Game\BTSelector.h" />
     <ClInclude Include="Game\BTSequence.h" />
     <ClInclude Include="Game\BTSetCharge.h" />
     <ClInclude Include="Game\BTSetSummonCircle.h" />

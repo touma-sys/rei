@@ -1,12 +1,18 @@
 #pragma once
-#include"BTSequence.h"
-#include"SkillSelector.h"
+#include "BTSelector.h"
+
+#include "GameMath.h"
+#include "BTSequence.h"
 #include "BTWait.h"
-#include "BTWarpSign.h" 
+#include "BTWarpSign.h"
 #include "BTWarp.h"
-#include "BTBackStep.h"
-#include"BTRush.h"
-#include<memory>
+#include "BTRush.h"
+#include "BTSetCharge.h"
+#include "BTShoot.h"
+#include "BTSetSummonCircle.h"
+#include "BTSummon.h"
+#include "BTIsPlayerNear.h"
+#include "BTRandomSkill.h"
 class Boss;
 
 class BossAI
@@ -17,11 +23,5 @@ public:
 	void Update(float elapsedTime);
 private:
 	Boss& m_boss;
-	BTSequence m_summonSequence;   // 召喚
-	BTSequence m_barrageSequence;   // 弾幕
-	BTSequence m_rushSequence;   // 突撃
-	SkillSelector m_skillSelector;   // 次の技を選ぶ係
-	int m_attackIndex;               // 今の技の番号
-	int m_previousAttack;            // 前の技の番号
+	BTSelector m_root;   // 一番上の判断（逃げる or 攻撃）
 };
-
