@@ -3,9 +3,6 @@
   <!-- フィルタ -->
   <ItemGroup>
     <!-- ゲーム -->
-    <Filter Include="Game">
-      <UniqueIdentifier>{2cb470d3-39da-4469-8d29-3b4c1fc1127b}</UniqueIdentifier>
-    </Filter>
     <!-- ライブラリ -->
     <Filter Include="Library">
       <UniqueIdentifier>{b3532405-f2dc-4ee1-af4d-61c8a636a7ae}</UniqueIdentifier>
@@ -27,35 +24,35 @@
     <Filter Include="Resources\Textures">
       <UniqueIdentifier>{48aa4fce-5282-4008-afd6-7bfddd934eb5}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Game">
+      <UniqueIdentifier>{cfe07c7a-acc2-4b8c-9484-607dead9a1ad}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Game\Boss">
-      <UniqueIdentifier>{70bcd40c-fa2d-42ad-b122-feb02d000f49}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Game\Boss\BehaviorTree">
-      <UniqueIdentifier>{3a7a1684-a26a-4438-b52a-1f6cc2468220}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Game\Boss\BehaviorTree\Core">
-      <UniqueIdentifier>{099a30c2-2bcf-4ea0-9bf2-ced27ab6c5df}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Game\Boss\BehaviorTree\Actions">
-      <UniqueIdentifier>{5145913f-3473-47ec-85a9-c76864cccb3f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Game\Game">
-      <UniqueIdentifier>{169de7b7-11da-4584-a4fb-ea62fb7d4bd0}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Game\Player">
-      <UniqueIdentifier>{ef160375-52e8-4620-aa5e-cfdc267a40c9}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Game\Attack">
-      <UniqueIdentifier>{b4c139e4-850f-4e66-92c7-c265eebe269a}</UniqueIdentifier>
+      <UniqueIdentifier>{b764bd18-b039-482e-b68f-26a47d48478c}</UniqueIdentifier>
     </Filter>
     <Filter Include="Game\Enemy">
-      <UniqueIdentifier>{8bd3d306-942e-48f0-8d1c-53331222224f}</UniqueIdentifier>
+      <UniqueIdentifier>{ae43264c-dfed-450b-a022-6432cdc5da9b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Player">
+      <UniqueIdentifier>{22fbcf5d-d2ff-4e0e-b4ec-d4a24754d763}</UniqueIdentifier>
     </Filter>
     <Filter Include="Game\Stage">
-      <UniqueIdentifier>{ffcfd7fc-454f-4262-9963-481312e27d3a}</UniqueIdentifier>
+      <UniqueIdentifier>{701e70d8-b2a0-4264-a52b-aeab68dfb275}</UniqueIdentifier>
     </Filter>
     <Filter Include="Game\System">
-      <UniqueIdentifier>{63e4addb-6e71-418a-839a-7787e3b81deb}</UniqueIdentifier>
+      <UniqueIdentifier>{8732e3c2-e61d-4832-91a1-c8ed86a9e114}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Player\Attack">
+      <UniqueIdentifier>{77ea4cc2-5edd-4d56-b17b-19253bdadc13}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Boss\Actions">
+      <UniqueIdentifier>{a603d35a-bd75-4c6d-a3b5-fe1f3bccbe1e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Boss\Core">
+      <UniqueIdentifier>{12dc56ae-9952-4f6a-ae34-26a5c972a23e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Game">
+      <UniqueIdentifier>{01c2af0a-e46e-4692-b1bb-ed3c3f86e784}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <!-- ファイル -->
@@ -97,198 +94,192 @@
     <Image Include="Resources\Textures\TridentLogo.png">
       <Filter>Resources\Textures</Filter>
     </Image>
-    <ClCompile Include="Game\Boss.cpp">
-      <Filter>Game\Boss</Filter>
-    </ClCompile>
-    <ClCompile Include="Game\BossAI.cpp">
-      <Filter>Game\Boss</Filter>
-    </ClCompile>
-    <ClCompile Include="Game\SkillSelector.cpp">
-      <Filter>Game\Boss</Filter>
-    </ClCompile>
-    <ClCompile Include="Game\BTBackStep.cpp">
-      <Filter>Game\Boss\BehaviorTree\Actions</Filter>
-    </ClCompile>
-    <ClCompile Include="Game\BTNode.cpp">
-      <Filter>Game\Boss\BehaviorTree\Core</Filter>
-    </ClCompile>
-    <ClCompile Include="Game\BTRush.cpp">
-      <Filter>Game\Boss\BehaviorTree\Actions</Filter>
-    </ClCompile>
-    <ClCompile Include="Game\BTSequence.cpp">
-      <Filter>Game\Boss\BehaviorTree\Core</Filter>
-    </ClCompile>
-    <ClCompile Include="Game\BTSetCharge.cpp">
-      <Filter>Game\Boss\BehaviorTree\Actions</Filter>
-    </ClCompile>
-    <ClCompile Include="Game\BTSetSummonCircle.cpp">
-      <Filter>Game\Boss\BehaviorTree\Actions</Filter>
-    </ClCompile>
-    <ClCompile Include="Game\BTShoot.cpp">
-      <Filter>Game\Boss\BehaviorTree\Actions</Filter>
-    </ClCompile>
-    <ClCompile Include="Game\BTSummon.cpp">
-      <Filter>Game\Boss\BehaviorTree\Actions</Filter>
-    </ClCompile>
-    <ClCompile Include="Game\BossBullets.cpp">
-      <Filter>Game\Boss</Filter>
-    </ClCompile>
-    <ClCompile Include="Game\BTWait.cpp">
-      <Filter>Game\Boss\BehaviorTree\Core</Filter>
-    </ClCompile>
-    <ClCompile Include="Game\BTWarp.cpp">
-      <Filter>Game\Boss\BehaviorTree\Actions</Filter>
-    </ClCompile>
-    <ClCompile Include="Game\Game.cpp">
-      <Filter>Game\Game</Filter>
-    </ClCompile>
-    <ClCompile Include="Game\PlayerTechnique.cpp">
+    <ClCompile Include="Game\Player\Player.cpp">
       <Filter>Game\Player</Filter>
     </ClCompile>
-    <ClCompile Include="Game\Player.cpp">
-      <Filter>Game\Player</Filter>
+    <ClCompile Include="Game\Player\Attack\Ofuda.cpp">
+      <Filter>Game\Player\Attack</Filter>
     </ClCompile>
-    <ClCompile Include="Game\Ofuda.cpp">
-      <Filter>Game\Attack</Filter>
+    <ClCompile Include="Game\Player\Attack\PlayerTechnique.cpp">
+      <Filter>Game\Player\Attack</Filter>
     </ClCompile>
-    <ClCompile Include="Game\SpecialAttack.cpp">
-      <Filter>Game\Attack</Filter>
+    <ClCompile Include="Game\Player\Attack\SpecialAttack.cpp">
+      <Filter>Game\Player\Attack</Filter>
     </ClCompile>
-    <ClCompile Include="Game\SpecialOfuda.cpp">
-      <Filter>Game\Attack</Filter>
+    <ClCompile Include="Game\Player\Attack\SpecialOfuda.cpp">
+      <Filter>Game\Player\Attack</Filter>
     </ClCompile>
-    <ClCompile Include="Game\Enemy.cpp">
-      <Filter>Game\Enemy</Filter>
-    </ClCompile>
-    <ClCompile Include="Game\Minions.cpp">
-      <Filter>Game\Enemy</Filter>
-    </ClCompile>
-    <ClCompile Include="Game\Stage.cpp">
-      <Filter>Game\Stage</Filter>
-    </ClCompile>
-    <ClCompile Include="Game\StageEditor.cpp">
-      <Filter>Game\Stage</Filter>
-    </ClCompile>
-    <ClCompile Include="Game\Hitstop.cpp">
+    <ClCompile Include="Game\System\Hitstop.cpp">
       <Filter>Game\System</Filter>
     </ClCompile>
-    <ClCompile Include="Game\BTWarpSign.cpp">
-      <Filter>Game\Boss\BehaviorTree\Actions</Filter>
-    </ClCompile>
-    <ClCompile Include="Game\BTSelector.cpp">
-      <Filter>Game</Filter>
-    </ClCompile>
-    <ClCompile Include="Game\BTIsPlayerNear.cpp">
-      <Filter>Game</Filter>
-    </ClCompile>
-    <ClCompile Include="Game\BTRandomSkill.cpp">
-      <Filter>Game</Filter>
-    </ClCompile>
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="Game\Boss.h">
-      <Filter>Game\Boss</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\BossAI.h">
-      <Filter>Game\Boss</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\BossBullets.h">
-      <Filter>Game\Boss</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\SkillSelector.h">
-      <Filter>Game\Boss</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\BTBackStep.h">
-      <Filter>Game\Boss\BehaviorTree\Actions</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\BTNode.h">
-      <Filter>Game\Boss\BehaviorTree\Core</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\BTRush.h">
-      <Filter>Game\Boss\BehaviorTree\Actions</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\BTSequence.h">
-      <Filter>Game\Boss\BehaviorTree\Core</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\BTSetCharge.h">
-      <Filter>Game\Boss\BehaviorTree\Actions</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\BTSetSummonCircle.h">
-      <Filter>Game\Boss\BehaviorTree\Actions</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\BTShoot.h">
-      <Filter>Game\Boss\BehaviorTree\Actions</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\BTSummon.h">
-      <Filter>Game\Boss\BehaviorTree\Actions</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\BTWait.h">
-      <Filter>Game\Boss\BehaviorTree\Core</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\BTWarp.h">
-      <Filter>Game\Boss\BehaviorTree\Actions</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\Game.h">
-      <Filter>Game\Game</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\Screen.h">
-      <Filter>Game\Game</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\GameMath.h">
-      <Filter>Game\Game</Filter>
-    </ClInclude>
-    <ClInclude Include="pch.h">
-      <Filter>Game\Game</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\PlayerTechnique.h">
-      <Filter>Game\Player</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\Player.h">
-      <Filter>Game\Player</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\Ofuda.h">
-      <Filter>Game\Attack</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\SpecialAttack.h">
-      <Filter>Game\Attack</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\SpecialOfuda.h">
-      <Filter>Game\Attack</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\Enemy.h">
-      <Filter>Game\Enemy</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\Minions.h">
-      <Filter>Game\Enemy</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\Stage.h">
+    <ClCompile Include="Game\Stage\Stage.cpp">
       <Filter>Game\Stage</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\StageEditor.h">
+    </ClCompile>
+    <ClCompile Include="Game\Stage\StageEditor.cpp">
       <Filter>Game\Stage</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\Hitstop.h">
-      <Filter>Game\System</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\BTWarpSign.h">
-      <Filter>Game\Boss\BehaviorTree\Actions</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\BTSelector.h">
-      <Filter>Game</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\BTIsPlayerNear.h">
-      <Filter>Game</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\BTRandomSkill.h">
-      <Filter>Game</Filter>
-    </ClInclude>
+    </ClCompile>
+    <ClCompile Include="Game\Enemy\Enemy.cpp">
+      <Filter>Game\Enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Enemy\Minions.cpp">
+      <Filter>Game\Enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Boss\Boss.cpp">
+      <Filter>Game\Boss</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Boss\BossAI.cpp">
+      <Filter>Game\Boss</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Boss\BossBullets.cpp">
+      <Filter>Game\Boss</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Boss\SkillSelector.cpp">
+      <Filter>Game\Boss</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Boss\Core\BTIsPlayerNear.cpp">
+      <Filter>Game\Boss\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Boss\Core\BTNode.cpp">
+      <Filter>Game\Boss\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Boss\Core\BTRandomSkill.cpp">
+      <Filter>Game\Boss\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Boss\Core\BTSelector.cpp">
+      <Filter>Game\Boss\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Boss\Core\BTSequence.cpp">
+      <Filter>Game\Boss\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Boss\Core\BTWait.cpp">
+      <Filter>Game\Boss\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Boss\Actions\BTBackStep.cpp">
+      <Filter>Game\Boss\Actions</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Boss\Actions\BTRush.cpp">
+      <Filter>Game\Boss\Actions</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Boss\Actions\BTSetCharge.cpp">
+      <Filter>Game\Boss\Actions</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Boss\Actions\BTSetSummonCircle.cpp">
+      <Filter>Game\Boss\Actions</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Boss\Actions\BTShoot.cpp">
+      <Filter>Game\Boss\Actions</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Boss\Actions\BTSummon.cpp">
+      <Filter>Game\Boss\Actions</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Boss\Actions\BTWarp.cpp">
+      <Filter>Game\Boss\Actions</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Boss\Actions\BTWarpSign.cpp">
+      <Filter>Game\Boss\Actions</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Game\Game.cpp">
+      <Filter>Game\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="pch.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="pch.cpp">
+    <ClInclude Include="Game\Player\Player.h">
+      <Filter>Game\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Player\Attack\Ofuda.h">
+      <Filter>Game\Player\Attack</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Player\Attack\PlayerTechnique.h">
+      <Filter>Game\Player\Attack</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Player\Attack\SpecialAttack.h">
+      <Filter>Game\Player\Attack</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Player\Attack\SpecialOfuda.h">
+      <Filter>Game\Player\Attack</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\System\Hitstop.h">
+      <Filter>Game\System</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Stage\Stage.h">
+      <Filter>Game\Stage</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Stage\StageEditor.h">
+      <Filter>Game\Stage</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Enemy\Enemy.h">
+      <Filter>Game\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Enemy\Minions.h">
+      <Filter>Game\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Boss\Boss.h">
+      <Filter>Game\Boss</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Boss\BossAI.h">
+      <Filter>Game\Boss</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Boss\BossBullets.h">
+      <Filter>Game\Boss</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Boss\SkillSelector.h">
+      <Filter>Game\Boss</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Boss\Core\BTIsPlayerNear.h">
+      <Filter>Game\Boss\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Boss\Core\BTNode.h">
+      <Filter>Game\Boss\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Boss\Core\BTRandomSkill.h">
+      <Filter>Game\Boss\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Boss\Core\BTSelector.h">
+      <Filter>Game\Boss\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Boss\Core\BTSequence.h">
+      <Filter>Game\Boss\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Boss\Core\BTWait.h">
+      <Filter>Game\Boss\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Boss\Actions\BTBackStep.h">
+      <Filter>Game\Boss\Actions</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Boss\Actions\BTRush.h">
+      <Filter>Game\Boss\Actions</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Boss\Actions\BTSetCharge.h">
+      <Filter>Game\Boss\Actions</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Boss\Actions\BTSetSummonCircle.h">
+      <Filter>Game\Boss\Actions</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Boss\Actions\BTShoot.h">
+      <Filter>Game\Boss\Actions</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Boss\Actions\BTSummon.h">
+      <Filter>Game\Boss\Actions</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Boss\Actions\BTWarp.h">
+      <Filter>Game\Boss\Actions</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Boss\Actions\BTWarpSign.h">
+      <Filter>Game\Boss\Actions</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Game\Game.h">
       <Filter>Game\Game</Filter>
-    </ClCompile>
+    </ClInclude>
+    <ClInclude Include="Game\Game\GameMath.h">
+      <Filter>Game\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Game\Screen.h">
+      <Filter>Game\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="pch.h" />
   </ItemGroup>
 </Project>

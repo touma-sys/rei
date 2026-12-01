@@ -10,8 +10,8 @@
 
 // ヘッダファイルの読み込み ===================================================
 #include "EmbeddedResources/Resource.h"
-#include "Game/Game.h"
-#include "Game/Screen.h"
+#include "Game/Game/Game.h"
+#include "Game/Game/Screen.h"
 
 
 
