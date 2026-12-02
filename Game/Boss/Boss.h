@@ -28,7 +28,7 @@ public:
 	void Initialize(Vector2D startPositio);
 
 	// 更新処理
-	void Update(float elapsedTime, Vector2D playerPosition);
+	void Update(float elapsedTime, Vector2D playerPosition, float groundY);
 
 	// 描画処理
 	void Render() const;

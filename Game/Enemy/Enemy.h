@@ -8,7 +8,7 @@
  * @date   2026/12/01
  */
 
-// 多重インクルードの防止 =================================================
+ // 多重インクルードの防止 =================================================
 #pragma once
 
 // ヘッダファイルの読み込み ===============================================
@@ -28,7 +28,7 @@ public:
 	void Initialize(Vector2D startPositio);
 
 	// 更新処理
-	void Update(float elapsedTime, Vector2D playerPosition);
+	void Update(float elapsedTime, Vector2D playerPosition, float groundY);
 
 	// 描画処理
 	void Render()const;
@@ -40,16 +40,23 @@ public:
 	bool IsAlive();
 	void Deactivate();
 	Vector2D GetPosition();
-	 void OnHitDash(int dashNumber);
-	 int GetLastHitDash();
-	 bool IsAlive() const;
-private:
-	static constexpr float RADIUS = 20.0f;//エネミーの大きさ
-	static constexpr float MOVE_SPEED =0.0f;   //敵の移動速度
+	void OnHitDash(int dashNumber);
+	int GetLastHitDash();
+	bool IsAlive() const;
+protected:
+	static constexpr float GRAVITY = 3600.0f;        // 重力加速度
+	static constexpr float MAX_FALL_SPEED = 720.0f;  // 落下速度の上限
+
+	float m_radius;      // 大きさ（当たり判定の半径）
+	float m_moveSpeed;   // 移動速度[1秒あたり]
+	int m_maxHP;         // 最初の体力
+	int m_colorR;        // 色（赤）
+	int m_colorG;        // 色（緑）
+	int m_colorB;        // 色（青）
+
 	int m_enemyHP;
 	Vector2D m_enemyposition;
 	Vector2D m_enemyvelocity;
 	bool m_isAlive;
 	int m_lastHitDash;   // 最後に当たったダッシュの番号
 };
-

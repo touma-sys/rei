@@ -40,12 +40,13 @@ void Minions::Spawn(Vector2D position) {
  *
  * @param[in] elapsedTime 前のフレームからの経過時間[秒]
  * @param[in] playerPosition プレイヤーの位置
+ * @param[in] groundY 地面の高さ
  *
  * @return なし
  */
-void Minions::Update(float elapsedTime, Vector2D playerPosition) {
+void Minions::Update(float elapsedTime, Vector2D playerPosition, float groundY) {
 	for (int i = 0; i < MAX_MINIONS; i++) {
-		m_minions[i].Update(elapsedTime, playerPosition);
+		m_minions[i].Update(elapsedTime, playerPosition, groundY);
 	}
 }
 
@@ -95,4 +96,10 @@ bool Minions::HasAlive() const {
  */
 Enemy& Minions::Get(int index) {
 	return m_minions[index];
+}
+void Minions::Clear() {
+	for (int i = 0; i < MAX_MINIONS; i++) {
+		// ← ここで、i 番目の雑魚の Deactivate() を呼ぶ
+		m_minions[i].Deactivate();
+	}
 }

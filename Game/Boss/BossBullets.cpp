@@ -68,7 +68,6 @@ void BossBullets::Update(float elapsedTime) {
 		// 画面の外に出たら消す
 		if (m_bullets[i].position.x < -50.0f || m_bullets[i].position.x > Screen::WIDTH + 50.0f ||
 			m_bullets[i].position.y < -50.0f || m_bullets[i].position.y > Screen::HEIGHT + 50.0f) {
-			m_bullets[i].isActive = false;
 		}
 	}
 }
@@ -111,4 +110,9 @@ bool BossBullets::CheckHit(Rect target) {
 		}
 	}
 	return false;
+}
+void BossBullets::Clear() {
+	for (int i = 0; i < MAX_BULLETS; i++) {
+		m_bullets[i].isActive = false;
+	}
 }

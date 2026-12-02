@@ -8,7 +8,7 @@
  * @date   2026/12/01
  */
 
-// ヘッダファイルの読み込み ===============================================
+ // ヘッダファイルの読み込み ===============================================
 #include "pch.h"
 #include "Enemy.h"
 
@@ -21,12 +21,18 @@
  *
  * @param なし
  */
-Enemy::Enemy() 
-	:m_enemyHP{}
-	,m_enemyposition{}
+Enemy::Enemy()
+	: m_radius{ 40.0f }
+	, m_moveSpeed{ 0.0f }
+	, m_maxHP{ 2 }
+	, m_colorR{ 255 }
+	, m_colorG{ 0 }
+	, m_colorB{ 0 }
+	, m_enemyHP{}
+	, m_enemyposition{}
 	, m_enemyvelocity{}
-	,m_isAlive{}
-	,m_lastHitDash{0}
+	, m_isAlive{}
+	, m_lastHitDash{ 0 }
 {
 
 }
@@ -42,34 +48,50 @@ Enemy::Enemy()
  */
 void Enemy::Initialize(Vector2D startPositio) {
 	m_enemyposition = startPositio;
-	m_enemyHP = 2;
+	m_enemyHP = m_maxHP;
+	m_enemyvelocity = Vector2D{ 0.0f, 0.0f };   // 前の動きを持ちこさない
 	m_isAlive = true;
 }
 
 
 
 /**
- * @brief 更新処理（プレイヤーを追いかける）
+ * @brief 更新処理（地面を歩いてプレイヤーを追いかける・重力・着地）
  *
  * @param[in] elapsedTime 前のフレームからの経過時間[秒]
  * @param[in] playerPosition プレイヤーの位置
+ * @param[in] groundY 地面の高さ
  *
  * @return なし
  */
-void Enemy::Update(float elapsedTime, Vector2D playerPosition) {
-	if (m_isAlive) {
-		Vector2D toPlayer;
-		toPlayer.x = playerPosition.x - m_enemyposition.x;
-		toPlayer.y = playerPosition.y - m_enemyposition.y;
-		float length = std::sqrt(toPlayer.x * toPlayer.x + toPlayer.y * toPlayer.y);
-		if (length > 0.0f) {
-			toPlayer.x = toPlayer.x / length;
-			toPlayer.y = toPlayer.y / length;
-		}
-	    m_enemyvelocity.x = toPlayer.x * MOVE_SPEED;
-		m_enemyvelocity.y = toPlayer.y * MOVE_SPEED;
-		m_enemyposition.x += m_enemyvelocity.x * elapsedTime;
-		m_enemyposition.y += m_enemyvelocity.y * elapsedTime;
+void Enemy::Update(float elapsedTime, Vector2D playerPosition, float groundY) {
+	if (!m_isAlive) return;
+
+	// 横：プレイヤーのいる方へ歩く（近すぎるときは止まって、ガタガタしないようにする）
+	float dx = playerPosition.x - m_enemyposition.x;
+	if (dx > 5.0f) {
+		m_enemyvelocity.x = m_moveSpeed;
+	}
+	else if (dx < -5.0f) {
+		m_enemyvelocity.x = -m_moveSpeed;
+	}
+	else {
+		m_enemyvelocity.x = 0.0f;
+	}
+
+	// 縦：重力で落ちる
+	m_enemyvelocity.y += GRAVITY * elapsedTime;
+	if (m_enemyvelocity.y > MAX_FALL_SPEED) {
+		m_enemyvelocity.y = MAX_FALL_SPEED;
+	}
+
+	m_enemyposition.x += m_enemyvelocity.x * elapsedTime;
+	m_enemyposition.y += m_enemyvelocity.y * elapsedTime;
+
+	// 地面との当たり判定（足元が地面より下に行ったら、地面の上に戻す）
+	if (m_enemyposition.y + m_radius > groundY) {
+		m_enemyposition.y = groundY - m_radius;
+		m_enemyvelocity.y = 0.0f;
 	}
 }
 
@@ -83,11 +105,11 @@ void Enemy::Update(float elapsedTime, Vector2D playerPosition) {
  * @return なし
  */
 void Enemy::Render()const {
-	DrawFormatString((int)m_enemyposition.x-50, (int)m_enemyposition.y - 50, GetColor(255, 255, 255), L"%d", m_enemyHP);
+	DrawFormatString((int)m_enemyposition.x - 50, (int)m_enemyposition.y - 50, GetColor(255, 255, 255), L"%d", m_enemyHP);
 
 	if (!m_isAlive)return;
 	{
-		DrawCircle((int)m_enemyposition.x, (int)m_enemyposition.y, (int)RADIUS+20, GetColor(255, 0, 0), TRUE);
+		DrawCircle((int)m_enemyposition.x, (int)m_enemyposition.y, (int)m_radius, GetColor(m_colorR, m_colorG, m_colorB), TRUE);
 	}
 }
 
@@ -115,8 +137,8 @@ void Enemy::Finalize() {
  */
 Rect Enemy::GetRect() {
 
-	return Rect{ m_enemyposition.x - RADIUS,m_enemyposition.y - RADIUS,
-		RADIUS * 2,RADIUS * 2 };
+	return Rect{ m_enemyposition.x - m_radius,m_enemyposition.y - m_radius,
+		m_radius * 2,m_radius * 2 };
 
 }
 
@@ -198,7 +220,7 @@ void Enemy::OnHitDash(int dashNumber) {
  *
  * @return 最後に当たったダッシュの番号
  */
-int Enemy::GetLastHitDash(){
+int Enemy::GetLastHitDash() {
 	return m_lastHitDash;
 }
 

@@ -26,7 +26,8 @@ public:
 	void Fire(Vector2D position, Vector2D velocity);  // 弾を1発撃つ
 	void Update(float elapsedTime);                   // 全部の弾を動かす
 	void Render() const;                              // 全部の弾を描く
-	bool CheckHit(Rect target);                       // 当たったら true（当たった弾は消える）
+	bool CheckHit(Rect target);  
+	void Clear();// 当たったら true（当たった弾は消える）
 private:
 	struct Bullet {
 		Vector2D position;

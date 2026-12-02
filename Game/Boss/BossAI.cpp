@@ -40,7 +40,7 @@ BossAI::BossAI(Boss& boss)
 void BossAI::Initialize() {
 	// ===== ① 逃げる：プレイヤーが近ければ、遠くへワープ =====
 	auto escape = std::make_unique<BTSequence>();
-	escape->AddChild(std::make_unique<BTIsPlayerNear>(m_boss, 250.0f));
+	escape->AddChild(std::make_unique<BTIsPlayerNear>(m_boss, 300.0f));
 	escape->AddChild(std::make_unique<BTWarpSign>(m_boss));
 	escape->AddChild(std::make_unique<BTWait>(0.8f));
 	escape->AddChild(std::make_unique<BTWarp>(m_boss));
@@ -71,14 +71,11 @@ void BossAI::Initialize() {
 	skills->AddSkill(std::move(barrage));
 
 	// 2：突撃
-	auto rush = std::make_unique<BTSequence>();
-	rush->AddChild(std::make_unique<BTWarpSign>(m_boss));
-	rush->AddChild(std::make_unique<BTWait>(1.0f));
-	rush->AddChild(std::make_unique<BTWarp>(m_boss));
-	rush->AddChild(std::make_unique<BTWait>(1.0f));
-	rush->AddChild(std::make_unique<BTRush>(m_boss));
-	rush->AddChild(std::make_unique<BTWait>(0.5f));
-	skills->AddSkill(std::move(rush));
+	    auto rush = std::make_unique<BTSequence>();
+		rush->AddChild(std::make_unique<BTWait>(1.0f));
+		rush->AddChild(std::make_unique<BTRush>(m_boss));       
+		rush->AddChild(std::make_unique<BTWait>(0.5f));         
+		skills->AddSkill(std::move(rush));                     
 
 	auto attack = std::make_unique<BTSequence>();
 	attack->AddChild(std::make_unique<BTWait>(1.0f));   // 休む

@@ -182,6 +182,9 @@
       <Filter>Game\Game</Filter>
     </ClCompile>
     <ClCompile Include="pch.cpp" />
+    <ClCompile Include="Game\Enemy\Minion.cpp">
+      <Filter>Game\Enemy</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
@@ -281,5 +284,8 @@
       <Filter>Game\Game</Filter>
     </ClInclude>
     <ClInclude Include="pch.h" />
+    <ClInclude Include="Game\Enemy\Minion.h">
+      <Filter>Game\Enemy</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

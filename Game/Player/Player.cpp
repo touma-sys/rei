@@ -26,6 +26,8 @@ Player::Player()
 ,m_velocity{}
 , m_facing{1}
 , m_isGrounded{false}
+, m_hp{ MAX_HP }
+, m_invincibleTimer{ 0.0f }
 {
 	
 }
@@ -56,6 +58,10 @@ void Player::Initialize(Vector2D startPosition) {
  * @return なし
  */
 void Player::Update(int key, int oldKey, float timeScale, float groundY){	
+	// 無敵時間を減らす
+	if (m_invincibleTimer > 0.0f) {
+		m_invincibleTimer -= timeScale;
+	}
 	m_technique.Update(key,oldKey,timeScale);
 	float m_moveX = 0.0f;
 	    if (key & PAD_INPUT_LEFT) {
@@ -107,6 +113,13 @@ void Player::Update(int key, int oldKey, float timeScale, float groundY){
  * @return なし
  */
 void Player::Render() {
+	// 体力の表示
+	DrawFormatString(10, 70, GetColor(255, 255, 255), L"HP:%d", m_hp);
+
+	// 無敵中は点滅させる（0.1秒ごとに表示／非表示）
+	if (m_invincibleTimer > 0.0f && (int)(m_invincibleTimer * 10.0f) % 2 == 0) {
+		return;
+	}
 	DrawBox((int)m_position.x, (int)m_position.y, (int)m_position.x+50, (int)m_position.y+50, GetColor(123, 123, 123), TRUE);
 }
 
@@ -188,4 +201,63 @@ float Player::GetFacing() {
  */
 int Player::GetDashCount() {
 	return m_technique.GetDashCount();
+}
+
+
+
+/**
+ * @brief ダメージを受ける（無敵中・倒れているときは受けない）
+ *
+ * @param[in] damage 受けるダメージ
+ *
+ * @return なし
+ */
+void Player::TakeDamage(int damage) {
+	if (m_invincibleTimer > 0.0f || m_hp <= 0) {
+		return;
+	}
+	m_hp -= damage;
+	if (m_hp < 0) {
+		m_hp = 0;
+	}
+	m_invincibleTimer = INVINCIBLE_TIME;   // しばらく無敵
+}
+
+
+
+/**
+ * @brief 生きているかを取得する
+ *
+ * @param なし
+ *
+ * @return true：生きている / false：倒れている
+ */
+bool Player::IsAlive() {
+	return m_hp > 0;
+}
+
+
+
+/**
+ * @brief 無敵中かを取得する
+ *
+ * @param なし
+ *
+ * @return true：無敵中 / false：無敵ではない
+ */
+bool Player::IsInvincible() {
+	return m_invincibleTimer > 0.0f;
+}
+
+
+
+/**
+ * @brief 今の体力を取得する
+ *
+ * @param なし
+ *
+ * @return 今の体力
+ */
+int Player::GetHP() {
+	return m_hp;
 }

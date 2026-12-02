@@ -45,7 +45,7 @@ void Boss::Initialize(Vector2D startPositio) {
 	m_Bossposition = startPositio;
 	m_isSign = false;
 	m_isAlive = true;
-	m_BossHP = 100;
+	m_BossHP = 10;
 	m_ai.Initialize();
 
 }
@@ -54,14 +54,17 @@ void Boss::Initialize(Vector2D startPositio) {
  *
  * @param[in] elapsedTime 前のフレームからの経過時間[秒]
  * @param[in] playerPosition プレイヤーの位置
+ * @param[in] groundY 地面の高さ（雑魚が使う）
  *
  * @return なし
  */
-void Boss::Update(float elapsedTime, Vector2D playerPosition) {
+void Boss::Update(float elapsedTime, Vector2D playerPosition, float groundY) {
 	m_playerPosition = playerPosition;
+	if(m_isAlive){
 	m_ai.Update(elapsedTime);
+}
 	m_bullets.Update(elapsedTime);
-	m_minions.Update(elapsedTime, m_playerPosition);
+	m_minions.Update(elapsedTime, m_playerPosition, groundY);
 }
 /**
  * @brief 描画処理（弾・雑魚・体力・召喚陣・本体・ワープの予兆）
@@ -120,6 +123,8 @@ void Boss::TakeDamage(int damage) {
 	m_BossHP -= damage;          // 体力を減らす
 	if (m_BossHP <= 0) {         // 体力が0以下になったら
 		m_isAlive = false;       // 祓われた
+		m_bullets.Clear();       // 弾を全部消す
+		m_minions.Clear();       // 雑魚を全部消す
 	}
 }
 /**
@@ -255,7 +260,7 @@ void Boss::SetSummonCircle(bool isShow) {
 	m_isSummonCircle = isShow;
 }
 /**
- * @brief 雑魚を1体召喚する
+ * @brief 雑魚を召喚する
  *
  * @param[in] position 召喚する位置
  *
