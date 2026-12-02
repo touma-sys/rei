@@ -34,8 +34,6 @@ Boss::Boss()
 {
 }
 
-
-
 /**
  * @brief 初期化処理（位置・体力の設定とAIの組み立て）
  *
@@ -51,9 +49,6 @@ void Boss::Initialize(Vector2D startPositio) {
 	m_ai.Initialize();
 
 }
-
-
-
 /**
  * @brief 更新処理（AI・弾・雑魚を動かす）
  *
@@ -68,9 +63,6 @@ void Boss::Update(float elapsedTime, Vector2D playerPosition) {
 	m_bullets.Update(elapsedTime);
 	m_minions.Update(elapsedTime, m_playerPosition);
 }
-
-
-
 /**
  * @brief 描画処理（弾・雑魚・体力・召喚陣・本体・ワープの予兆）
  *
@@ -106,9 +98,6 @@ void Boss::Render() const {
 		DrawCircle((int)m_warpTarget.x, (int)m_warpTarget.y, (int)RADIUS + 20, GetColor(255, 255, 0), TRUE);
 	}
 }
-
-
-
 /**
  * @brief 当たり判定用の四角形を取得する
  *
@@ -120,9 +109,6 @@ Rect Boss::GetRect() {
 	return Rect{ m_Bossposition.x - RADIUS, m_Bossposition.y - RADIUS,
 		RADIUS * 2, RADIUS * 2 };
 }
-
-
-
 /**
  * @brief ダメージを受ける（体力が0以下で倒れる）
  *
@@ -136,9 +122,6 @@ void Boss::TakeDamage(int damage) {
 		m_isAlive = false;       // 祓われた
 	}
 }
-
-
-
 /**
  * @brief 生きているかを取得する
  *
@@ -149,9 +132,6 @@ void Boss::TakeDamage(int damage) {
 bool Boss::IsAlive() {
 	return m_isAlive;
 }
-
-
-
 /**
  * @brief 倒れた状態（非アクティブ）にする
  *
@@ -162,9 +142,6 @@ bool Boss::IsAlive() {
 void Boss::Deactivate() {
 	m_isAlive = false;
 }
-
-
-
 /**
  * @brief 位置を取得する
  *
@@ -175,9 +152,6 @@ void Boss::Deactivate() {
 Vector2D Boss::GetPosition() {
 	return m_Bossposition;
 }
-
-
-
 /**
  * @brief 位置を変更する
  *
@@ -188,9 +162,6 @@ Vector2D Boss::GetPosition() {
 void Boss::SetPosition(Vector2D target) {
 	m_Bossposition = target;
 }
-
-
-
 /**
  * @brief ワープ先を覚える
  *
@@ -201,9 +172,6 @@ void Boss::SetPosition(Vector2D target) {
 void Boss::SetWarpTarget(Vector2D target) {
 	m_warpTarget = target;
 }
-
-
-
 /**
  * @brief 覚えているワープ先を取得する
  *
@@ -214,9 +182,6 @@ void Boss::SetWarpTarget(Vector2D target) {
 Vector2D Boss::GetWarpTarget() {
 	return m_warpTarget;
 }
-
-
-
 /**
  * @brief ワープの予兆を表示する
  *
@@ -227,9 +192,6 @@ Vector2D Boss::GetWarpTarget() {
 void Boss::ShowSign() {
 	m_isSign = true;
 }
-
-
-
 /**
  * @brief ワープの予兆を消す
  *
@@ -240,9 +202,6 @@ void Boss::ShowSign() {
 void Boss::HideSign() {
 	m_isSign = false;
 }
-
-
-
 /**
  * @brief 覚えているプレイヤーの位置を取得する
  *
@@ -254,9 +213,6 @@ Vector2D Boss::GetPlayerPosition() {
 	return m_playerPosition;
 
 }
-
-
-
 /**
  * @brief 弾幕の予兆（光る）を切りかえる
  *
@@ -267,9 +223,6 @@ Vector2D Boss::GetPlayerPosition() {
 void Boss::SetCharging(bool isCharging) {
 	m_isCharging = isCharging;
 }
-
-
-
 /**
  * @brief 弾を1発撃つ
  *
@@ -281,9 +234,6 @@ void Boss::SetCharging(bool isCharging) {
 void Boss::FireBullet(Vector2D position, Vector2D velocity) {
 	m_bullets.Fire(position, velocity);
 }
-
-
-
 /**
  * @brief ボスの弾が相手に当たったか調べる（当たった弾は消える）
  *
@@ -294,9 +244,6 @@ void Boss::FireBullet(Vector2D position, Vector2D velocity) {
 bool Boss::HitBullet(Rect target) {
 	return m_bullets.CheckHit(target);
 }
-
-
-
 /**
  * @brief 召喚陣の表示を切りかえる
  *
@@ -307,9 +254,6 @@ bool Boss::HitBullet(Rect target) {
 void Boss::SetSummonCircle(bool isShow) {
 	m_isSummonCircle = isShow;
 }
-
-
-
 /**
  * @brief 雑魚を1体召喚する
  *
@@ -320,9 +264,6 @@ void Boss::SetSummonCircle(bool isShow) {
 void Boss::SummonMinion(Vector2D position) {
 	m_minions.Spawn(position);
 }
-
-
-
 /**
  * @brief 生きている雑魚がいるかを取得する
  *
@@ -333,9 +274,6 @@ void Boss::SummonMinion(Vector2D position) {
 bool Boss::HasMinion() const {
 	return m_minions.HasAlive();
 }
-
-
-
 /**
  * @brief 雑魚を1体取得する（当たり判定用）
  *
