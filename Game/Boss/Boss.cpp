@@ -31,6 +31,7 @@ Boss::Boss()
 	, m_ai{ *this }
 	, m_isCharging{ false }
 	, m_isSummonCircle{ false }
+	, m_lastHitDash{ 0 }
 {
 }
 
@@ -288,4 +289,10 @@ bool Boss::HasMinion() const {
  */
 Enemy& Boss::GetMinion(int index) {
 	return m_minions.Get(index);
+}
+void Boss::OnHitDash(int dashNumber) {
+	m_lastHitDash = dashNumber;
+}
+int Boss::GetLastHitDash() {
+	return m_lastHitDash;
 }

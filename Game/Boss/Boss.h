@@ -39,7 +39,8 @@ public:
 	void Deactivate();
 	Vector2D GetPosition();
 	void SetPosition(Vector2D target);
-
+	void OnHitDash(int dashNumber);   // 当たったダッシュの番号を覚える
+	int GetLastHitDash();             // 最後に当たったダッシュの番号
 	// ワープ用の窓口
 	void SetWarpTarget(Vector2D target);
 	Vector2D GetWarpTarget();
@@ -63,7 +64,7 @@ private:
 	bool m_isCharging;       // 予兆で光っているか
 	bool m_isSign;           // 予兆を表示しているか
 	Vector2D m_warpTarget;   // ワープの行き先
-
+	int m_lastHitDash;   // 最後に当たったダッシュの番号
 	Vector2D m_playerPosition; // プレイヤーの位置（AIが使う）
 	BossAI m_ai;               // ボスの頭（ビヘイビアツリー）
 	Minions m_minions;       // 呼んだ雑魚

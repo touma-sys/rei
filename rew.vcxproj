@@ -166,6 +166,8 @@
     <ClCompile Include="Game\Enemy\Minion.cpp" />
     <ClCompile Include="Game\Enemy\Minions.cpp" />
     <ClCompile Include="Game\Game\Game.cpp" />
+    <ClCompile Include="Game\Game\ResultScreen.cpp" />
+    <ClCompile Include="Game\Game\TitleScene.cpp" />
     <ClCompile Include="Game\Player\Attack\Ofuda.cpp" />
     <ClCompile Include="Game\Player\Attack\PlayerTechnique.cpp" />
     <ClCompile Include="Game\Player\Attack\SpecialAttack.cpp" />
@@ -177,6 +179,7 @@
     <ClCompile Include="pch.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="WinMain.cpp" />
     <!-- ゲーム -->
@@ -204,7 +207,10 @@
     <ClInclude Include="Game\Enemy\Minions.h" />
     <ClInclude Include="Game\Game\Game.h" />
     <ClInclude Include="Game\Game\GameMath.h" />
+    <ClInclude Include="Game\Game\ResultScreen.h" />
+    <ClInclude Include="Game\Game\Scene.h" />
     <ClInclude Include="Game\Game\Screen.h" />
+    <ClInclude Include="Game\Game\TitleScene.h" />
     <ClInclude Include="Game\Player\Attack\Ofuda.h" />
     <ClInclude Include="Game\Player\Attack\PlayerTechnique.h" />
     <ClInclude Include="Game\Player\Attack\SpecialAttack.h" />
