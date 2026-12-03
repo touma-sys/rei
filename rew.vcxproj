@@ -166,7 +166,8 @@
     <ClCompile Include="Game\Enemy\Minion.cpp" />
     <ClCompile Include="Game\Enemy\Minions.cpp" />
     <ClCompile Include="Game\Game\Game.cpp" />
-    <ClCompile Include="Game\Game\ResultScreen.cpp" />
+    <ClCompile Include="Game\Game\ResultScene.cpp" />
+    <ClCompile Include="Game\Game\SceneManager.cpp" />
     <ClCompile Include="Game\Game\TitleScene.cpp" />
     <ClCompile Include="Game\Player\Attack\Ofuda.cpp" />
     <ClCompile Include="Game\Player\Attack\PlayerTechnique.cpp" />
@@ -207,8 +208,9 @@
     <ClInclude Include="Game\Enemy\Minions.h" />
     <ClInclude Include="Game\Game\Game.h" />
     <ClInclude Include="Game\Game\GameMath.h" />
-    <ClInclude Include="Game\Game\ResultScreen.h" />
+    <ClInclude Include="Game\Game\ResultScene.h" />
     <ClInclude Include="Game\Game\Scene.h" />
+    <ClInclude Include="Game\Game\SceneManager.h" />
     <ClInclude Include="Game\Game\Screen.h" />
     <ClInclude Include="Game\Game\TitleScene.h" />
     <ClInclude Include="Game\Player\Attack\Ofuda.h" />

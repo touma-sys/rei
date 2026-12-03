@@ -185,10 +185,13 @@
     <ClCompile Include="Game\Enemy\Minion.cpp">
       <Filter>Game\Enemy</Filter>
     </ClCompile>
-    <ClCompile Include="Game\Game\ResultScreen.cpp">
+    <ClCompile Include="Game\Game\ResultScene.cpp">
       <Filter>Game\Game</Filter>
     </ClCompile>
     <ClCompile Include="Game\Game\TitleScene.cpp">
+      <Filter>Game\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Game\SceneManager.cpp">
       <Filter>Game\Game</Filter>
     </ClCompile>
   </ItemGroup>
@@ -296,10 +299,13 @@
     <ClInclude Include="Game\Game\Scene.h">
       <Filter>Game\Game</Filter>
     </ClInclude>
-    <ClInclude Include="Game\Game\ResultScreen.h">
+    <ClInclude Include="Game\Game\ResultScene.h">
       <Filter>Game\Game</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game\TitleScene.h">
+      <Filter>Game\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Game\SceneManager.h">
       <Filter>Game\Game</Filter>
     </ClInclude>
   </ItemGroup>

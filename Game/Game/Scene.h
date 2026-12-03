@@ -1,25 +1,27 @@
-#pragma once
+﻿#pragma once
+
+// 場面の種類
 enum class SceneType
 {
-	None,     // 切りかえない（今の場面のまま）
-	Title,    // タイトル
-	Game,     // ゲーム
-	Result,   // リザルト
+	None,       // 切りかえない
+	Title,      // タイトル
+	Game,       // ゲーム
+	GameClear,  // リザルト（クリア）
+	GameOver,   // リザルト（負け）
 };
 class Scene
 {
 public:
-	virtual ~Scene() = default; 
+	virtual ~Scene() = default;
 
-	// 初期化処理
-	virtual void Initialize()=0;
+	virtual void Initialize() = 0;
+	virtual void Update(float elapsedTime) = 0;
+	virtual void Render() = 0;
+	virtual void Finalize() = 0;
 
-	// 更新処理
-	virtual void Update(float elapsedTime)=0;
+	// 次に行きたい場面を取得する（SceneManager が見る）
+	SceneType GetNextScene() const { return m_nextScene; }
 
-	// 描画処理
-	virtual void Render()=0;
-
-	// 終了処理
-	virtual void Finalize()=0;
+protected:
+	SceneType m_nextScene = SceneType::None;   // 次に行きたい場面のメモ
 };
