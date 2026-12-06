@@ -11,6 +11,9 @@ void SceneManager::ChangeScene(SceneType type) {
 	case SceneType::Title:
 		m_currentScene = std::make_unique<TitleScene>();
 		break;
+	case SceneType::Game:
+		m_currentScene = std::make_unique<GameScene>();
+		break;
 	case SceneType::GameClear:
 		m_currentScene = std::make_unique<ResultScreen>(true);
 		break;

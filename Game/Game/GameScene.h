@@ -1,6 +1,14 @@
-#pragma once
+﻿#pragma once
 #include "Scene.h"
-#include"Game.h"
+#include"Game/Player/Player.h"
+#include"Game/Stage/Stage.h"
+#include"Game/Enemy/Enemy.h"
+#include"Game/Player/Attack/Ofuda.h"
+#include"Game/Boss/Boss.h"
+#include"Game/System/Hitstop.h"
+#include"Game/Player/Attack/SpecialAttack.h"
+#include"Game/Player/Attack/SpecialOfuda.h"
+#include <Game/Enemy/Minions.h>
 
 class GameScene : public Scene
 {
@@ -27,4 +35,5 @@ private:
 	int m_key;       ///< 現在のキー情報
 	int m_oldKey;    ///< 前回のキー情報
 	bool m_isHit;
+	float m_endTimer;   ///< 終わってからの時間
 };

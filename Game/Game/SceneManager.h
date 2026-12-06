@@ -1,9 +1,9 @@
 ﻿#pragma once
 #include "Scene.h"
 #include <memory>
-#include "SceneManager.h"
 #include "TitleScene.h"
 #include "ResultScene.h"
+#include"GameScene.h"
 class SceneManager
 {
 public:
@@ -14,6 +14,5 @@ public:
 
 private:
 	void ChangeScene(SceneType type);   // 場面を切りかえる
-
 	std::unique_ptr<Scene> m_currentScene;   // 今の場面
 };

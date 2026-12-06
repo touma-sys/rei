@@ -13,16 +13,8 @@
 
 
 // ヘッダファイルの読み込み ===================================================
-#include"Game/Player/Player.h"
-#include"Game/Stage/Stage.h"
-#include"Game/Enemy/Enemy.h"
-#include"Game/Player/Attack/Ofuda.h"
-#include"Game/Boss/Boss.h"
-#include"Game/System/Hitstop.h"
-#include"Game/Player/Attack/SpecialAttack.h"
-#include"Game/Player/Attack/SpecialOfuda.h"
-
-
+#include "SceneManager.h"
+#include "pch.h"
 // クラスの宣言 ===============================================================
 
 
@@ -41,8 +33,6 @@ public:
 
 
 
-// データメンバの宣言 -----------------------------------------------
-private:
 	
 
 // メンバ関数の宣言 -------------------------------------------------
@@ -70,8 +60,6 @@ public:
 	void Finalize();
 
 
-// 取得/設定
-public:
-
-
+private:
+	SceneManager  m_sceneManager;
 };
