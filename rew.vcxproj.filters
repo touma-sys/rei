@@ -194,6 +194,9 @@
     <ClCompile Include="Game\Game\SceneManager.cpp">
       <Filter>Game\Game</Filter>
     </ClCompile>
+    <ClCompile Include="Game\Game\GameScene.cpp">
+      <Filter>Game\Game</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
@@ -306,6 +309,9 @@
       <Filter>Game\Game</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game\SceneManager.h">
+      <Filter>Game\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Game\GameScene.h">
       <Filter>Game\Game</Filter>
     </ClInclude>
   </ItemGroup>

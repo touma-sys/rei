@@ -43,10 +43,7 @@ public:
 
 // データメンバの宣言 -----------------------------------------------
 private:
-	// 入力関連
-	int m_key;       ///< 現在のキー情報
-	int m_oldKey;    ///< 前回のキー情報
-	bool m_isHit;
+	
 
 // メンバ関数の宣言 -------------------------------------------------
 // コンストラクタ/デストラクタ
@@ -76,14 +73,5 @@ public:
 // 取得/設定
 public:
 
-// 内部実装
-private:
-	Boss m_boss;
-	Ofuda m_ofuda;
-    Player m_player;
-	Stage m_stage;
-	Enemy m_enemy;
-	SpecialAttack m_specialsttack;
-	//SpecialOfuda m_specialOfuda;
-	Hitstop m_hitstop;
+
 };

@@ -22,3 +22,25 @@ void SceneManager::ChangeScene(SceneType type) {
 	// ③ 新しい場面の準備
 	m_currentScene->Initialize();
 }
+void SceneManager::Initialize() {
+	ChangeScene(SceneType::Title);   // 最初の場面
+}
+
+void SceneManager::Update(float elapsedTime) {
+	m_currentScene->Update(elapsedTime);   // 今の場面を動かす
+
+	SceneType next = m_currentScene->GetNextScene();   // メモを見る
+	if (next != SceneType::None) {
+		ChangeScene(next);                 // 切りかえる
+	}
+}
+
+void SceneManager::Render() {
+	m_currentScene->Render();
+}
+
+void SceneManager::Finalize() {
+	if (m_currentScene) {
+		m_currentScene->Finalize();
+	}
+}
