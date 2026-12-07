@@ -21,9 +21,6 @@
     <Filter Include="Resources\Sounds">
       <UniqueIdentifier>{67809dd6-2240-434e-816d-b3aac7016e22}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Resources\Textures">
-      <UniqueIdentifier>{48aa4fce-5282-4008-afd6-7bfddd934eb5}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Game">
       <UniqueIdentifier>{cfe07c7a-acc2-4b8c-9484-607dead9a1ad}</UniqueIdentifier>
     </Filter>
@@ -53,6 +50,9 @@
     </Filter>
     <Filter Include="Game\Game">
       <UniqueIdentifier>{01c2af0a-e46e-4692-b1bb-ed3c3f86e784}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Resources\Textures">
+      <UniqueIdentifier>{c6b76197-dffd-4a17-9adf-cfb71c6102ad}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <!-- ファイル -->
@@ -91,9 +91,6 @@
     <None Include="Resources\Sounds\SE00.ogg">
       <Filter>Resources\Sounds</Filter>
     </None>
-    <Image Include="Resources\Textures\TridentLogo.png">
-      <Filter>Resources\Textures</Filter>
-    </Image>
     <ClCompile Include="Game\Player\Player.cpp">
       <Filter>Game\Player</Filter>
     </ClCompile>
@@ -196,6 +193,15 @@
     </ClCompile>
     <ClCompile Include="Game\Game\GameScene.cpp">
       <Filter>Game\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\System\Pause.cpp">
+      <Filter>Game\System</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\System\ImageManager.cpp">
+      <Filter>Game\System</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Player\Attack\OfudaManager.cpp">
+      <Filter>Game\Player\Attack</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -314,5 +320,49 @@
     <ClInclude Include="Game\Game\GameScene.h">
       <Filter>Game\Game</Filter>
     </ClInclude>
+    <ClInclude Include="Game\System\Pause.h">
+      <Filter>Game\System</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\System\ImageManager.h">
+      <Filter>Game\System</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Player\Attack\OfudaManager.h">
+      <Filter>Game\Player\Attack</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="Resources\Textures\bg_shrine_town.png">
+      <Filter>Resources\Textures</Filter>
+    </Image>
+    <Image Include="Resources\Textures\boss.png">
+      <Filter>Resources\Textures</Filter>
+    </Image>
+    <Image Include="Resources\Textures\boss2.png">
+      <Filter>Resources\Textures</Filter>
+    </Image>
+    <Image Include="Resources\Textures\player.png">
+      <Filter>Resources\Textures</Filter>
+    </Image>
+    <Image Include="Resources\Textures\chara.png">
+      <Filter>Resources\Textures</Filter>
+    </Image>
+    <Image Include="Resources\Textures\chara2.png">
+      <Filter>Resources\Textures</Filter>
+    </Image>
+    <Image Include="Resources\Textures\effect.png">
+      <Filter>Resources\Textures</Filter>
+    </Image>
+    <Image Include="Resources\Textures\ofuda.png">
+      <Filter>Resources\Textures</Filter>
+    </Image>
+    <Image Include="Resources\Textures\ofuda_spe.png">
+      <Filter>Resources\Textures</Filter>
+    </Image>
+    <Image Include="Resources\Textures\summon.png">
+      <Filter>Resources\Textures</Filter>
+    </Image>
+    <Image Include="Resources\Textures\TridentLogo.png">
+      <Filter>Resources\Textures</Filter>
+    </Image>
   </ItemGroup>
 </Project>

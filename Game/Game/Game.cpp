@@ -12,6 +12,7 @@
 #include "pch.h"
 #include "Game.h"
 #include "Screen.h"
+#include "Game/System/ImageManager.h"
 
 
 
@@ -49,6 +50,9 @@ Game::~Game()
  */
 void Game::Initialize()
 {
+	// 画像を全部読み込む（どの場面でも使えるように、場面より先に）
+	ImageManager::GetInstance().LoadAll();
+
 	m_sceneManager.Initialize();
 
 }
@@ -94,4 +98,7 @@ void Game::Finalize()
 {
 	// ゲームの終了処理
 	m_sceneManager.Finalize();
+
+	// 画像を全部片づける（場面の片づけが終わってから）
+	ImageManager::GetInstance().Clear();
 }

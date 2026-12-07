@@ -171,6 +171,7 @@
     <ClCompile Include="Game\Game\SceneManager.cpp" />
     <ClCompile Include="Game\Game\TitleScene.cpp" />
     <ClCompile Include="Game\Player\Attack\Ofuda.cpp" />
+    <ClCompile Include="Game\Player\Attack\OfudaManager.cpp" />
     <ClCompile Include="Game\Player\Attack\PlayerTechnique.cpp" />
     <ClCompile Include="Game\Player\Attack\SpecialAttack.cpp" />
     <ClCompile Include="Game\Player\Attack\SpecialOfuda.cpp" />
@@ -178,6 +179,8 @@
     <ClCompile Include="Game\Stage\Stage.cpp" />
     <ClCompile Include="Game\Stage\StageEditor.cpp" />
     <ClCompile Include="Game\System\Hitstop.cpp" />
+    <ClCompile Include="Game\System\ImageManager.cpp" />
+    <ClCompile Include="Game\System\Pause.cpp" />
     <ClCompile Include="pch.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
@@ -216,6 +219,7 @@
     <ClInclude Include="Game\Game\Screen.h" />
     <ClInclude Include="Game\Game\TitleScene.h" />
     <ClInclude Include="Game\Player\Attack\Ofuda.h" />
+    <ClInclude Include="Game\Player\Attack\OfudaManager.h" />
     <ClInclude Include="Game\Player\Attack\PlayerTechnique.h" />
     <ClInclude Include="Game\Player\Attack\SpecialAttack.h" />
     <ClInclude Include="Game\Player\Attack\SpecialOfuda.h" />
@@ -223,6 +227,8 @@
     <ClInclude Include="Game\Stage\Stage.h" />
     <ClInclude Include="Game\Stage\StageEditor.h" />
     <ClInclude Include="Game\System\Hitstop.h" />
+    <ClInclude Include="Game\System\ImageManager.h" />
+    <ClInclude Include="Game\System\Pause.h" />
     <ClInclude Include="Library\DebugHelper.h" />
     <ClInclude Include="Library\GameLib.h" />
     <ClCompile Include="Library\GameLibTime.cpp" />
@@ -231,12 +237,22 @@
     <!-- 埋め込みリソース -->
     <ClInclude Include="EmbeddedResources\Resource.h" />
     <ClInclude Include="pch.h" />
+    <Image Include="Resources\Textures\bg_shrine_town.png" />
+    <Image Include="Resources\Textures\boss.png" />
+    <Image Include="Resources\Textures\boss2.png" />
+    <Image Include="Resources\Textures\chara.png" />
+    <Image Include="Resources\Textures\chara2.png" />
+    <Image Include="Resources\Textures\effect.png" />
+    <Image Include="Resources\Textures\ofuda.png" />
+    <Image Include="Resources\Textures\ofuda_spe.png" />
+    <Image Include="Resources\Textures\player.png" />
+    <Image Include="Resources\Textures\summon.png" />
+    <Image Include="Resources\Textures\TridentLogo.png" />
     <ResourceCompile Include="EmbeddedResources\Resource.rc" />
     <Image Include="EmbeddedResources\Icon\Game.ico" />
     <!-- リソースファイル -->
     <None Include="packages.config" />
     <None Include="Resources\Sounds\SE00.ogg" />
-    <Image Include="Resources\Textures\TridentLogo.png" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

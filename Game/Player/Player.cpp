@@ -11,6 +11,7 @@
 // ヘッダファイルの読み込み ===============================================
 #include "pch.h"
 #include "Player.h"
+#include "Game/System/ImageManager.h"
 
 
 
@@ -120,7 +121,27 @@ void Player::Render() {
 	if (m_invincibleTimer > 0.0f && (int)(m_invincibleTimer * 10.0f) % 2 == 0) {
 		return;
 	}
-	DrawBox((int)m_position.x, (int)m_position.y, (int)m_position.x+50, (int)m_position.y+50, GetColor(123, 123, 123), TRUE);
+	// ===== 画像の描画 =====
+	// player.png は横4コマ×縦5段。今は1段目の1コマ目（立ち）だけを使う
+	constexpr int   FRAME_W = 464;        // 1コマの幅
+	constexpr int   FRAME_H = 460;        // 1コマの高さ
+	constexpr float SCALE   = 0.25f;      // 縮小率（464px → 約116px）
+	constexpr float FOOT_Y  = 202.0f;     // コマの中心から足元までの距離（元の画像で）
+
+	int frameX = 0;   // 何コマ目か（横）
+	int frameY = 0;   // 何段目か（縦）
+
+	// 描く場所（画像の中心）：横は今までの四角の真ん中、縦は足元が地面に付くように
+	int drawX = (int)(m_position.x + 25.0f);
+	int drawY = (int)(m_position.y + 40.0f - FOOT_Y * SCALE);
+
+	// 元の絵は右向きなので、左を向いているときだけ左右反転する
+	int isTurn = (m_facing < 0) ? TRUE : FALSE;
+
+	int handle = ImageManager::GetInstance().Get(L"player");
+	DrawRectRotaGraph(drawX, drawY,
+		frameX * FRAME_W, frameY * FRAME_H, FRAME_W, FRAME_H,
+		SCALE, 0.0, handle, TRUE, isTurn);
 }
 
 

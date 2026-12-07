@@ -6,7 +6,8 @@ TitleScene::TitleScene()
 {
 }
 void TitleScene::Initialize() {
-
+	m_key = GetJoypadInputState(DX_INPUT_KEY_PAD1);
+	m_oldKey = m_key;
 }
 void TitleScene::Update(float elapsedTime) {
 	m_oldKey = m_key;

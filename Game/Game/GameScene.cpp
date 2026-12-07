@@ -65,7 +65,10 @@ void GameScene::Initialize()
  */
 void GameScene::Update(float elapsedTime)
 {
-
+	m_pause.Update();
+	if (m_pause.IsPaused()) {
+		return;
+	}
 	// ゲームオーバーなら止める
 	if (!m_player.IsAlive()) {
 		m_endTimer += elapsedTime;
@@ -111,24 +114,33 @@ void GameScene::Update(float elapsedTime)
 	bool shotNow = (m_key & PAD_INPUT_3) != 0;
 	bool shotBefore = (m_oldKey & PAD_INPUT_3) != 0;
 	if (shotNow && !shotBefore) {
-		m_ofuda.Fire(m_player.GetPosition(), Vector2D{ m_player.GetFacing(),0.0f });
+		m_OfudaManager.Fire(m_player.GetPosition(), Vector2D{ m_player.GetFacing(),0.0f });
 	}
-	m_ofuda.Update(gameTime, m_enemy.GetPosition(), m_enemy.IsAlive());
+	m_OfudaManager.Update(gameTime, m_enemy.GetPosition(), m_enemy.IsAlive());
 
-	if (m_ofuda.IsActive() && IsOverlap(m_ofuda.GetRect(), m_enemy.GetRect()) && m_enemy.IsAlive()) {
-		m_enemy.TakeDamage(m_ofuda.GetDamage());
-		m_ofuda.Deactivate();
-		//お札のヒットストップの秒数
-		m_hitstop.Start(0.05f);
+	// ===== お札の当たり判定（幽霊・ボス）=====
+	for (int i = 0; i < OfudaManager::MAX_OFUDA; i++) {
+		Ofuda& ofuda = m_OfudaManager.GetOfuda(i);   // i 番目のお札
+		if (!ofuda.IsActive()) continue;              // 飛んでいないお札はとばす
+
+		// 幽霊
+		if (m_enemy.IsAlive() && IsOverlap(ofuda.GetRect(), m_enemy.GetRect())) {
+			m_enemy.TakeDamage(ofuda.GetDamage());
+			ofuda.Deactivate();
+			//お札のヒットストップの秒数
+			m_hitstop.Start(0.05f);
+			continue;   // このお札は消えたので、ボスとは判定しない
+		}
+
+		// ボス
+		if (m_boss.IsAlive() && IsOverlap(ofuda.GetRect(), m_boss.GetRect())) {
+			m_boss.TakeDamage(ofuda.GetDamage());
+			ofuda.Deactivate();
+			m_hitstop.Start(0.05f);
+		}
 	}
 
 	// ===== ボスへの攻撃 =====
-	// お札
-	if (m_ofuda.IsActive() && IsOverlap(m_ofuda.GetRect(), m_boss.GetRect()) && m_boss.IsAlive()) {
-		m_boss.TakeDamage(m_ofuda.GetDamage());
-		m_ofuda.Deactivate();
-		m_hitstop.Start(0.05f);
-	}
 	// ダッシュ攻撃
 	if (m_boss.IsAlive() && IsOverlap(m_player.GetRect(), m_boss.GetRect()) && m_player.IsDashing()
 		&& m_player.GetDashCount() != m_boss.GetLastHitDash()) {
@@ -154,11 +166,14 @@ void GameScene::Update(float elapsedTime)
 			m_hitstop.Start(0.1f);
 		}
 
-		// お札
-		if (m_ofuda.IsActive() && IsOverlap(m_ofuda.GetRect(), minion.GetRect()) && minion.IsAlive()) {
-			minion.TakeDamage(m_ofuda.GetDamage());
-			m_ofuda.Deactivate();
-			m_hitstop.Start(0.05f);
+		// お札（10枚全部と判定する）
+		for (int j = 0; j < OfudaManager::MAX_OFUDA; j++) {
+			Ofuda& ofuda = m_OfudaManager.GetOfuda(j);
+			if (ofuda.IsActive() && minion.IsAlive() && IsOverlap(ofuda.GetRect(), minion.GetRect())) {
+				minion.TakeDamage(ofuda.GetDamage());
+				ofuda.Deactivate();
+				m_hitstop.Start(0.05f);
+			}
 		}
 
 		// 必殺技
@@ -212,7 +227,8 @@ void GameScene::Render()
 	m_stage.Render();
 	m_enemy.Render();
 	m_player.Render();
-	m_ofuda.Render();
+	m_OfudaManager.Render();
+	m_pause.Render();
 	m_specialsttack.Render();
 	if (m_isHit) {
 		DrawString(10, 40, L"HIT", GetColor(255, 255, 0));
