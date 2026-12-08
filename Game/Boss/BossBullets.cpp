@@ -83,9 +83,6 @@ void BossBullets::Update(float elapsedTime) {
  */
 void BossBullets::Render() const {
 	for (int i = 0; i < MAX_BULLETS; i++) {
-		if (!m_bullets[i].isActive) continue;
-		DrawCircle((int)m_bullets[i].position.x, (int)m_bullets[i].position.y,
-			(int)RADIUS, GetColor(150, 200, 255), TRUE);
 	}
 }
 
