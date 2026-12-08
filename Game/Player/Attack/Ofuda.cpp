@@ -94,9 +94,18 @@ void Ofuda::Update(float timeScale ,Vector2D targetPosition,bool toTarge) {
  */
 void Ofuda::Render() {
 	if (m_isActive) {
-		DrawCircle((int)m_position.x, (int)m_position.y, (int)RADIUS, GetColor(255, 0, 255), TRUE);
-}
+		// ===== 画像の描画 =====
+		// ofuda.png / ofuda_spe.png は 32×64 の1枚だけの画像なので、切り取らずにそのまま描く
+		constexpr float SCALE = 1.0f;   // 縮小率（画像がもう小さいので、そのまま）
 
+		// 描く場所（画像の中心）：お札の位置にそのまま合わせる
+		int drawX = (int)m_position.x;
+		int drawY = (int)m_position.y;
+
+		// m_imageName：普通のお札は "ofuda"、必殺技のお札は "ofuda_spe"
+		int handle = ImageManager::GetInstance().Get(m_imageName);
+		DrawRotaGraph(drawX, drawY, SCALE, DX_PI / 2, handle, TRUE);   // 90度回して横向きにする
+	}
 }
 
 
@@ -179,4 +188,9 @@ Vector2D Ofuda::GetPosition() {
  */
 int Ofuda::GetDamage() {
 	return DAMAGE;
+}
+// 使う画像を変える
+void Ofuda::SetImage(const std::wstring& imageName)
+{
+	m_imageName = imageName;
 }

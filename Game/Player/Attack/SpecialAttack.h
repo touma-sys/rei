@@ -41,4 +41,5 @@ private:
 	static constexpr int OFUDA_COUNT = 5;   // お札の枚数
 	SpecialOfuda m_ofudas[OFUDA_COUNT];   // 必殺技用のお札
 	float m_eventtimer;   // 演出の残り時間
+
 };

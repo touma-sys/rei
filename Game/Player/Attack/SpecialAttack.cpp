@@ -26,7 +26,10 @@ SpecialAttack::SpecialAttack()
 ,m_ofudas{}
 ,m_eventtimer{}
 {
-
+	// 必殺技のお札は、光るお札の画像にする
+	for (int i = 0; i < OFUDA_COUNT; i++) {
+		m_ofudas[i].SetImage(L"ofuda_spe");
+	}
 }
 
 
@@ -77,9 +80,11 @@ void SpecialAttack::Update(int key, int oldKey, float timeScale, Vector2D player
 void SpecialAttack::Render() {
 	for (int i = 0; i < OFUDA_COUNT; i++) {
 		m_ofudas[i].Render();
-		if (m_directing) {
-			DrawString(10, 100, L"SPECIAL", GetColor(255, 0, 255));
-		}
+	}
+
+	// ため中の表示（1回描けば十分なので for の外）
+	if (m_directing) {
+		DrawString(10, 100, L"SPECIAL", GetColor(255, 0, 255));
 	}
 }
 

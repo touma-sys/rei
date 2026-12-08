@@ -14,7 +14,6 @@
 
 
 
-
 // メンバ関数の定義 =======================================================
 /**
  * @brief デフォルトコンストラクタ
@@ -23,21 +22,6 @@
  */
  SpecialOfuda::SpecialOfuda() {
 
-}
-
-
-
-/**
- * @brief 描画処理（必殺技用の見た目）
- *
- * @param なし
- *
- * @return なし
- */
-void SpecialOfuda::Render()  {
-	if (m_isActive) {
-		DrawCircle((int)m_position.x, (int)m_position.y, (int)RADIUS, GetColor(255,255,255), TRUE);
-	}
 }
 
 

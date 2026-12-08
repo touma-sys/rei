@@ -11,7 +11,7 @@
  // ヘッダファイルの読み込み ===============================================
 #include "pch.h"
 #include "Enemy.h"
-
+#include "Game/System/ImageManager.h"
 
 
 
@@ -104,12 +104,32 @@ void Enemy::Update(float elapsedTime, Vector2D playerPosition, float groundY) {
  *
  * @return なし
  */
-void Enemy::Render()const {
+void Enemy::Render() {
 	DrawFormatString((int)m_enemyposition.x - 50, (int)m_enemyposition.y - 50, GetColor(255, 255, 255), L"%d", m_enemyHP);
 
 	if (!m_isAlive)return;
 	{
-		DrawCircle((int)m_enemyposition.x, (int)m_enemyposition.y, (int)m_radius, GetColor(m_colorR, m_colorG, m_colorB), TRUE);
+		// ===== 画像の描画 =====
+			// chara.png（ガイコツ）は横4コマ×縦3段。今は1段目の1コマ目（歩き）だけを使う
+		constexpr int   FRAME_W = 704;        // 1コマの幅
+		constexpr int   FRAME_H = 512;        // 1コマの高さ
+		constexpr float SCALE = 0.25f;      // 縮小率（ガイコツの背が約100pxになる）
+		constexpr float FOOT_Y = 228.0f;     // コマの中心から足元までの距離（元の画像で）
+
+		int frameX = 0;   // 何コマ目か（横）
+		int frameY = 0;   // 何段目か（縦）
+
+		// 描く場所（画像の中心）：横は今の丸の中心、縦は足元が地面に付くように
+		int drawX = (int)m_enemyposition.x;
+		int drawY = (int)(m_enemyposition.y + m_radius - FOOT_Y * SCALE);
+
+		// 元の絵は右向きなので、左に歩いているときだけ左右反転する
+		int isTurn = (m_enemyvelocity.x < 0.0f) ? TRUE : FALSE;
+
+		int handle = ImageManager::GetInstance().Get(L"chara");
+		DrawRectRotaGraph(drawX, drawY,
+			frameX * FRAME_W, frameY * FRAME_H, FRAME_W, FRAME_H,
+			SCALE, 0.0, handle, TRUE, isTurn);
 	}
 }
 

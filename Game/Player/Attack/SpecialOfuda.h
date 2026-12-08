@@ -26,8 +26,7 @@ public:
 	SpecialOfuda();
 	int GetDamage();
 
-	// 描画処理
-	void Render()override;
+	// 描画は親（Ofuda）の Render を使う（画像は SetImage で "ofuda_spe" にする）
 	static constexpr int DAMAGE = 10;
 
 	

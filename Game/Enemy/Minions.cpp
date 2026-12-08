@@ -59,7 +59,7 @@ void Minions::Update(float elapsedTime, Vector2D playerPosition, float groundY) 
  *
  * @return なし
  */
-void Minions::Render() const {
+void Minions::Render()  {
 	for (int i = 0; i < MAX_MINIONS; i++) {
 		if (m_minions[i].IsAlive()) {
 			m_minions[i].Render();

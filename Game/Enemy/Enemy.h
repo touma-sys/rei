@@ -31,7 +31,7 @@ public:
 	void Update(float elapsedTime, Vector2D playerPosition, float groundY);
 
 	// 描画処理
-	void Render()const;
+	void Render();
 
 	// 終了処理
 	void Finalize();

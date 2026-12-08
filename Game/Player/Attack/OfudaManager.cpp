@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "OfudaManager.h"
 
 // i 番目のお札を返す

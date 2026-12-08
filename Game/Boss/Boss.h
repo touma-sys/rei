@@ -14,6 +14,7 @@
 // ヘッダファイルの読み込み ===============================================
 #include "Game/Game/GameMath.h"
 #include "Game/Enemy/Minions.h"
+#include"Game/System/ImageManager.h"
 #include "BossBullets.h"
 #include "BossAI.h"
 
@@ -31,7 +32,7 @@ public:
 	void Update(float elapsedTime, Vector2D playerPosition, float groundY);
 
 	// 描画処理
-	void Render() const;
+	void Render() ;
 
 	Rect GetRect();
 	void TakeDamage(int damage);
@@ -69,4 +70,5 @@ private:
 	BossAI m_ai;               // ボスの頭（ビヘイビアツリー）
 	Minions m_minions;       // 呼んだ雑魚
 	bool m_isSummonCircle;   // 召喚陣を出しているか
+	int m_radius;
 };
