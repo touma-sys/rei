@@ -203,6 +203,9 @@
     <ClCompile Include="Game\Player\Attack\OfudaManager.cpp">
       <Filter>Game\Player\Attack</Filter>
     </ClCompile>
+    <ClCompile Include="Game\Boss\BossFlinching.cpp">
+      <Filter>Game\Boss</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
@@ -328,6 +331,9 @@
     </ClInclude>
     <ClInclude Include="Game\Player\Attack\OfudaManager.h">
       <Filter>Game\Player\Attack</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Boss\BossFlinching.h">
+      <Filter>Game\Boss</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
