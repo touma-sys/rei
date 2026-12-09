@@ -145,6 +145,7 @@
     <!-- プリコンパイル済みヘッダー -->
     <!-- メイン -->
     <ClCompile Include="Game\Boss\Actions\BTBackStep.cpp" />
+    <ClCompile Include="Game\Boss\Actions\BTReactiveSelector.cpp" />
     <ClCompile Include="Game\Boss\Actions\BTRush.cpp" />
     <ClCompile Include="Game\Boss\Actions\BTSetCharge.cpp" />
     <ClCompile Include="Game\Boss\Actions\BTSetSummonCircle.cpp" />
@@ -156,6 +157,7 @@
     <ClCompile Include="Game\Boss\BossAI.cpp" />
     <ClCompile Include="Game\Boss\BossBullets.cpp" />
     <ClCompile Include="Game\Boss\BossFlinching.cpp" />
+    <ClCompile Include="Game\Boss\BTFlinch.cpp" />
     <ClCompile Include="Game\Boss\Core\BTIsPlayerNear.cpp" />
     <ClCompile Include="Game\Boss\Core\BTNode.cpp" />
     <ClCompile Include="Game\Boss\Core\BTRandomSkill.cpp" />
@@ -191,6 +193,7 @@
     <!-- ゲーム -->
     <!-- ライブラリ -->
     <ClInclude Include="Game\Boss\Actions\BTBackStep.h" />
+    <ClInclude Include="Game\Boss\Actions\BTReactiveSelector.h" />
     <ClInclude Include="Game\Boss\Actions\BTRush.h" />
     <ClInclude Include="Game\Boss\Actions\BTSetCharge.h" />
     <ClInclude Include="Game\Boss\Actions\BTSetSummonCircle.h" />
@@ -202,6 +205,7 @@
     <ClInclude Include="Game\Boss\BossAI.h" />
     <ClInclude Include="Game\Boss\BossBullets.h" />
     <ClInclude Include="Game\Boss\BossFlinching.h" />
+    <ClInclude Include="Game\Boss\BTFlinch.h" />
     <ClInclude Include="Game\Boss\Core\BTIsPlayerNear.h" />
     <ClInclude Include="Game\Boss\Core\BTNode.h" />
     <ClInclude Include="Game\Boss\Core\BTRandomSkill.h" />

@@ -13,6 +13,7 @@
 #include "BossAI.h"
 #include "Boss.h"
 #include <memory>
+#include "BTFlinch.h"
 
 
 
@@ -38,6 +39,7 @@ BossAI::BossAI(Boss& boss)
  * @return なし
  */
 void BossAI::Initialize() {
+	m_root.AddChild(std::make_unique<BTFlinch>(m_boss));   // 1番目：怯み（一番優先）
 	// ===== ① 逃げる：プレイヤーが近ければ、遠くへワープ =====
 	auto escape = std::make_unique<BTSequence>();
 	escape->AddChild(std::make_unique<BTIsPlayerNear>(m_boss, 300.0f));
@@ -81,9 +83,14 @@ void BossAI::Initialize() {
 	attack->AddChild(std::make_unique<BTWait>(1.0f));   // 休む
 	attack->AddChild(std::move(skills));                // 技を選んで実行
 
-	// ===== 一番上：逃げる → ダメなら攻撃 =====
-	m_root.AddChild(std::move(escape));
-	m_root.AddChild(std::move(attack));
+	// ===== 通常の流れ：逃げる → ダメなら攻撃 =====
+	auto normal = std::make_unique<BTSelector>();
+	normal->AddChild(std::move(escape));
+	normal->AddChild(std::move(attack));
+
+	// ===== 一番上：怯み → 怯んでいなければ通常の流れ =====
+	m_root.AddChild(std::make_unique<BTFlinch>(m_boss));
+	m_root.AddChild(std::move(normal));
 }
 
 

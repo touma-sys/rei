@@ -26,6 +26,7 @@
 #include "Game/Boss/Actions/BTShoot.h"
 #include "Game/Boss/Actions/BTSetSummonCircle.h"
 #include "Game/Boss/Actions/BTSummon.h"
+#include "Actions/BTReactiveSelector.h"
 
 
 // クラスの宣言 ===========================================================
@@ -44,5 +45,5 @@ public:
 	void Update(float elapsedTime);
 private:
 	Boss& m_boss;
-	BTSelector m_root;   // 一番上の判断（逃げる or 攻撃）
+	BTReactiveSelector m_root;   // 一番上の判断（怯み or 通常の流れ）。毎フレーム上から調べ直す
 };

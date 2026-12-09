@@ -17,7 +17,7 @@
 #include"Game/System/ImageManager.h"
 #include "BossBullets.h"
 #include "BossAI.h"
-
+#include"BossFlinching.h"
 // クラスの定義 ===========================================================
 /**
  * @brief ボスの「体」。位置・体力・弾・雑魚・予兆の表示を持ち、行動クラスが使う窓口の関数を用意する
@@ -56,6 +56,7 @@ public:
 	// 弾幕用の窓口
 	void SetCharging(bool isCharging);
 	void FireBullet(Vector2D position, Vector2D velocity);
+	bool IsFlinching();   // 今怯んでいるか（ツリーのノードが聞く）
 	bool HitBullet(Rect target);
 private:
 	Vector2D m_Bossposition; // ボスの位置
@@ -71,4 +72,5 @@ private:
 	Minions m_minions;       // 呼んだ雑魚
 	bool m_isSummonCircle;   // 召喚陣を出しているか
 	int m_radius;
+	BossFlinching m_bssFlinching;
 };

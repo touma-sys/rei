@@ -65,6 +65,7 @@ void Boss::Update(float elapsedTime, Vector2D playerPosition, float groundY) {
 	if(m_isAlive){
 	m_ai.Update(elapsedTime);
 }
+	m_bssFlinching.Update(elapsedTime);
 	m_bullets.Update(elapsedTime);
 	m_minions.Update(elapsedTime, m_playerPosition, groundY);
 }
@@ -323,7 +324,11 @@ Enemy& Boss::GetMinion(int index) {
 }
 void Boss::OnHitDash(int dashNumber) {
 	m_lastHitDash = dashNumber;
+	m_bssFlinching.Start();   //ダッシュが当たったら怯ませる
 }
 int Boss::GetLastHitDash() {
 	return m_lastHitDash;
+}
+bool Boss::IsFlinching() {
+	return m_bssFlinching.IsStaggering();
 }
