@@ -127,6 +127,9 @@
     <ClCompile Include="Game\Boss\BossAI.cpp">
       <Filter>Game\Boss</Filter>
     </ClCompile>
+    <ClCompile Include="Game\Boss\BTFlinch.cpp">
+      <Filter>Game\Boss</Filter>
+    </ClCompile>
     <ClCompile Include="Game\Boss\BossBullets.cpp">
       <Filter>Game\Boss</Filter>
     </ClCompile>
@@ -203,13 +206,10 @@
     <ClCompile Include="Game\Player\Attack\OfudaManager.cpp">
       <Filter>Game\Player\Attack</Filter>
     </ClCompile>
-    <ClCompile Include="Game\Boss\BossFlinching.cpp">
-      <Filter>Game\Boss</Filter>
-    </ClCompile>
-    <ClCompile Include="Game\Boss\BTFlinch.cpp">
+    <ClCompile Include="Game\Boss\Actions\BTReactiveSelector.cpp">
       <Filter>Game\Boss\Actions</Filter>
     </ClCompile>
-    <ClCompile Include="Game\Boss\Actions\BTReactiveSelector.cpp">
+    <ClCompile Include="Game\Boss\Actions\BossFlinching.cpp">
       <Filter>Game\Boss\Actions</Filter>
     </ClCompile>
   </ItemGroup>
@@ -251,6 +251,9 @@
       <Filter>Game\Boss</Filter>
     </ClInclude>
     <ClInclude Include="Game\Boss\BossAI.h">
+      <Filter>Game\Boss</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Boss\BTFlinch.h">
       <Filter>Game\Boss</Filter>
     </ClInclude>
     <ClInclude Include="Game\Boss\BossBullets.h">
@@ -338,13 +341,10 @@
     <ClInclude Include="Game\Player\Attack\OfudaManager.h">
       <Filter>Game\Player\Attack</Filter>
     </ClInclude>
-    <ClInclude Include="Game\Boss\BossFlinching.h">
-      <Filter>Game\Boss</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\Boss\BTFlinch.h">
+    <ClInclude Include="Game\Boss\Actions\BTReactiveSelector.h">
       <Filter>Game\Boss\Actions</Filter>
     </ClInclude>
-    <ClInclude Include="Game\Boss\Actions\BTReactiveSelector.h">
+    <ClInclude Include="Game\Boss\Actions\BossFlinching.h">
       <Filter>Game\Boss\Actions</Filter>
     </ClInclude>
   </ItemGroup>

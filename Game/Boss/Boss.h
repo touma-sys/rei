@@ -17,7 +17,7 @@
 #include"Game/System/ImageManager.h"
 #include "BossBullets.h"
 #include "BossAI.h"
-#include"BossFlinching.h"
+#include "Actions/BossFlinching.h"
 // クラスの定義 ===========================================================
 /**
  * @brief ボスの「体」。位置・体力・弾・雑魚・予兆の表示を持ち、行動クラスが使う窓口の関数を用意する

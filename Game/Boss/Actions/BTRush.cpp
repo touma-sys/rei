@@ -78,3 +78,6 @@ Execution BTRush::Run(float elapsedTime) {
 	}
 	return Execution::Running; 
 }
+void BTRush::Reset() {
+	m_isStarted = false;   // 突撃をまだ始めていない状態に戻す
+}

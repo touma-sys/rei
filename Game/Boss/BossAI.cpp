@@ -13,6 +13,7 @@
 #include "BossAI.h"
 #include "Boss.h"
 #include <memory>
+#include "Game/Boss/Actions/BossFlinching.h"
 #include "BTFlinch.h"
 
 

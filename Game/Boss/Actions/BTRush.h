@@ -31,6 +31,7 @@
 	public:
 		BTRush(Boss& boss);
 		Execution  Run(float elapsedTime)override;
+		void Reset() override;   // 最初に戻す（突撃をまだ始めていない状態にする）
 	private:
 		Boss& m_boss;
 		static constexpr float BOSS_SPEED = 1000.0f;
