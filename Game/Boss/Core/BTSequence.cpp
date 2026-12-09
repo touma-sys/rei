@@ -80,3 +80,11 @@ Execution  BTSequence::Run(float elapsedTime) {
 int BTSequence::GetCurrentIndex() const{
 	return m_currentIndex;
 }
+void BTSequence::Reset() {
+	m_currentIndex = 0;   // 1番目の手順に戻す
+
+	// 子ども全員を最初に戻す
+	for (int i = 0; i < (int)m_children.size(); i++) {
+		m_children[i]->Reset();
+	}
+}

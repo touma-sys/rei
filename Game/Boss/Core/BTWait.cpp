@@ -44,3 +44,6 @@ Execution BTWait::Run(float elapsedTime) {
 	}
 	return Execution::Running;
 }
+void BTWait::Reset() {
+	m_remainingTime = m_waitTime;   // 残り時間を、最初の待ち時間（設定）に戻す
+}

@@ -32,6 +32,7 @@ class BTNode
 {
 public: 
 	virtual Execution  Run(float elapsedTime)=0;
-
+	virtual void Reset() {}                        // 最初に戻す。戻すものがあるノードだけ上書きする
+	virtual ~BTNode() = default;                   // 子クラスをちゃんと片づけるため
 };
 

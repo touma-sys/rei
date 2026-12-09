@@ -80,7 +80,9 @@ void Boss::Render() {
 	// 弾と雑魚（ボスが倒れても残るので、先に描く）
 	m_bullets.Render();
 	m_minions.Render();
-
+	if (IsFlinching()) {
+		DrawString((int)m_Bossposition.x - 70, (int)m_Bossposition.y - 90, L"怯み中", GetColor(255, 255, 0));
+	}
 	// 体力
 	DrawFormatString((int)m_Bossposition.x - 70, (int)m_Bossposition.y - 70, GetColor(255, 255, 255), L"%d", m_BossHP);
 

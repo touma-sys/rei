@@ -27,6 +27,7 @@ public:
 	Execution  Run(float elapsedTime) override;
 	void AddChild(std::unique_ptr<BTNode> child);
 	int GetCurrentIndex()const;
+	void Reset() override;   // 最初に戻す（子どもも全部）
 private:
 	int m_currentIndex;   // 今、何番目の子か
 std::vector<std::unique_ptr<BTNode>> m_children;   // 子たち

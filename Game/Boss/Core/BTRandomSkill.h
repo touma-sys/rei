@@ -32,6 +32,7 @@ public:
 	BTRandomSkill(Boss& boss);
 	void AddSkill(std::unique_ptr<BTNode> skill);   // 0:召喚 1:弾幕 2:突撃 の順で入れる
 	Execution Run(float elapsedTime) override;
+	void Reset() override;   // 最初に戻す（子どもも全部）
 private:
 	Boss& m_boss;
 	SkillSelector m_skillSelector;                  // マルコフ連鎖

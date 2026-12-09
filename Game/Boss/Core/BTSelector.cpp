@@ -71,3 +71,21 @@ Execution BTSelector::Run(float elapsedTime) {
 	}
 	return Execution::Running;
 }
+
+
+
+/**
+ * @brief 最初に戻す（子どもも全部）
+ *
+ * @param なし
+ *
+ * @return なし
+ */
+void BTSelector::Reset() {
+	m_currentIndex = 0;   // 1番目の子に戻す
+
+	// 子ども全員を最初に戻す
+	for (int i = 0; i < (int)m_children.size(); i++) {
+		m_children[i]->Reset();
+	}
+}

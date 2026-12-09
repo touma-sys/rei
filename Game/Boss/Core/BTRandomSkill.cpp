@@ -70,3 +70,10 @@ Execution BTRandomSkill::Run(float elapsedTime) {
 	}
 	return result;
 }
+void BTRandomSkill::Reset() {
+	m_isRunning = false;   // 技の途中じゃなくする → 次の Run() で技を選び直す
+
+	for (int i = 0; i < (int)m_skills.size(); i++) {
+		m_skills[i]->Reset();
+	}
+}
