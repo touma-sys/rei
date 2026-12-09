@@ -43,6 +43,7 @@ public:
 	void OnHitDash(int dashNumber);
 	int GetLastHitDash();
 	bool IsAlive() const;
+	void SetImage(const std::wstring& imageName);   // 使う画像を変える（"chara"＝ガイコツ、"chara2"＝ゾンビ）
 protected:
 	static constexpr float GRAVITY = 3600.0f;        // 重力加速度
 	static constexpr float MAX_FALL_SPEED = 720.0f;  // 落下速度の上限
@@ -59,4 +60,5 @@ protected:
 	Vector2D m_enemyvelocity;
 	bool m_isAlive;
 	int m_lastHitDash;   // 最後に当たったダッシュの番号
+	std::wstring m_imageName = L"chara";   // 使う画像の名前（最初はガイコツ）
 };

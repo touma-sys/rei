@@ -12,6 +12,7 @@
 #include "pch.h"
 #include "BossBullets.h"
 #include "Game/Game/Screen.h"
+#include "Game/System/ImageManager.h"
 
 
 
@@ -82,7 +83,20 @@ void BossBullets::Update(float elapsedTime) {
  * @return なし
  */
 void BossBullets::Render() const {
+	// effect.png（ボスの弾）は横4コマ×縦1段。今は1コマ目だけを使う
+	constexpr int   FRAME_W = 1032;   // 1コマの幅
+	constexpr int   FRAME_H = 1024;   // 1コマの高さ
+	constexpr float SCALE = 0.1f;     // 縮小率（光の輪が約30pxになる）
+
+	int handle = ImageManager::GetInstance().Get(L"effect");
+
 	for (int i = 0; i < MAX_BULLETS; i++) {
+		if (!m_bullets[i].isActive) continue;   // 撃っていない弾は描かない
+
+		// 弾の位置を中心にして、1コマ目を切り取って描く
+		DrawRectRotaGraph((int)m_bullets[i].position.x, (int)m_bullets[i].position.y,
+			0, 0, FRAME_W, FRAME_H,
+			SCALE, 0.0, handle, TRUE);
 	}
 }
 

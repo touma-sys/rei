@@ -34,7 +34,7 @@ void ImageManager::LoadAll()
 {
 	Load(L"bg", L"Resources/Textures/bg_shrine_town.png");   //void ImageManager::LoadAll()
 	{
-		Load(L"bg", L"Resources/Textures/bg_shrine_town.png");   // 背景
+		Load(L"bg", L"Resources/Textures/gb.jpeg");   // 背景
 		Load(L"player", L"Resources/Textures/player.png");           // プレイヤー（4x5）
 		Load(L"boss", L"Resources/Textures/boss.png");             // ボスの攻撃（4x4）
 		Load(L"boss2", L"Resources/Textures/boss2.png");            // ボスの状態（4x3）

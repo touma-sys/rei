@@ -243,6 +243,7 @@
     <Image Include="Resources\Textures\chara.png" />
     <Image Include="Resources\Textures\chara2.png" />
     <Image Include="Resources\Textures\effect.png" />
+    <Image Include="Resources\Textures\gb.jpeg" />
     <Image Include="Resources\Textures\ofuda.png" />
     <Image Include="Resources\Textures\ofuda_spe.png" />
     <Image Include="Resources\Textures\player.png" />

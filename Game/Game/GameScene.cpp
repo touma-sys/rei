@@ -13,6 +13,7 @@
 #include "GameScene.h"
 
 #include "Screen.h"
+#include "Game/System/ImageManager.h"
 
 
 
@@ -223,6 +224,10 @@ void GameScene::Update(float elapsedTime)
  */
 void GameScene::Render()
 {
+	// 背景（画像を画面いっぱいに引き伸ばして描く）※一番最初に描く
+	int bgImage = ImageManager::GetInstance().Get(L"bg");
+	DrawExtendGraph(0, 0, Screen::WIDTH, Screen::HEIGHT, bgImage, FALSE);
+
 	// ゲームの描画
 	m_stage.Render();
 	m_enemy.Render();

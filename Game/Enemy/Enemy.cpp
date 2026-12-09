@@ -110,7 +110,7 @@ void Enemy::Render() {
 	if (!m_isAlive)return;
 	{
 		// ===== 画像の描画 =====
-			// chara.png（ガイコツ）は横4コマ×縦3段。今は1段目の1コマ目（歩き）だけを使う
+			// chara.png（ガイコツ）/ chara2.png（ゾンビ）は横4コマ×縦3段。今は1段目の1コマ目（歩き）だけを使う
 		constexpr int   FRAME_W = 704;        // 1コマの幅
 		constexpr int   FRAME_H = 512;        // 1コマの高さ
 		constexpr float SCALE = 0.25f;      // 縮小率（ガイコツの背が約100pxになる）
@@ -126,7 +126,7 @@ void Enemy::Render() {
 		// 元の絵は右向きなので、左に歩いているときだけ左右反転する
 		int isTurn = (m_enemyvelocity.x < 0.0f) ? TRUE : FALSE;
 
-		int handle = ImageManager::GetInstance().Get(L"chara");
+		int handle = ImageManager::GetInstance().Get(m_imageName);
 		DrawRectRotaGraph(drawX, drawY,
 			frameX * FRAME_W, frameY * FRAME_H, FRAME_W, FRAME_H,
 			SCALE, 0.0, handle, TRUE, isTurn);
@@ -255,4 +255,17 @@ int Enemy::GetLastHitDash() {
  */
 bool Enemy::IsAlive() const {
 	return m_isAlive;
+}
+
+
+
+/**
+ * @brief 使う画像を変える
+ *
+ * @param[in] imageName ImageManagerに登録した画像の名前
+ *
+ * @return なし
+ */
+void Enemy::SetImage(const std::wstring& imageName) {
+	m_imageName = imageName;
 }

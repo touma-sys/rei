@@ -85,10 +85,12 @@ void Boss::Render() {
 
 	if (!m_isAlive) return;
 
-	// 召喚陣（本体の後ろに、紫の輪っか）
+	// 召喚陣（本体の後ろ、ボスの足元に描く）
 	if (m_isSummonCircle) {
-		DrawCircle((int)m_Bossposition.x, (int)m_Bossposition.y + 80, (int)RADIUS + 60,
-			GetColor(180, 80, 255), FALSE, 4);
+		constexpr double SUMMON_SCALE = 0.08;   // summon.png（2932x766）を横約235pxにする
+		int footY = (int)(m_Bossposition.y + m_radius);   // ボスの足元の高さ
+		int summonHandle = ImageManager::GetInstance().Get(L"summon");
+		DrawRotaGraph((int)m_Bossposition.x, footY, SUMMON_SCALE, 0.0, summonHandle, TRUE);
 	}
 
 	// 本体（弾幕の予兆中は青く光る）
@@ -97,25 +99,34 @@ void Boss::Render() {
 		bodyColor = GetColor(100, 180, 255);
 	}
 	// ===== 画像の描画 =====
-		// boss.png（ガイコツ）は横4コマ×縦3段。今は1段目の1コマ目（歩き）だけを使う
-	constexpr int   FRAME_W = 704;        // 1コマの幅
-	constexpr int   FRAME_H = 384;        // 1コマの高さ
-	constexpr float SCALE = 0.5f;      // 縮小率（ガイコツの背が約100pxになる）
-	constexpr float FOOT_Y = 138.0f;     // コマの中心から足元までの距離（元の画像で）
-	
-	int frameX = 0;   // 何コマ目か（横）
-	int frameY = 0;   // 何段目か（縦）
+	// 普段：boss.png（攻撃のシート）は横4コマ×縦4段。今は1段目の1コマ目（待機）だけを使う
+	// boss.png も boss2.png も、1コマ256x256・足元の位置もそろえてある
+	int   frameW = 256;        // 1コマの幅
+	int   frameH = 256;        // 1コマの高さ
+	float scale = 0.93f;       // 縮小率（コマの中のリッチの背は約166px → 約155pxにする）
+	float footY = 116.0f;      // コマの中心から足元までの距離（足元はコマの上から244px）
+	int   frameX = 0;          // 何コマ目か（横）
+	int   frameY = 0;          // 何段目か（縦）
+	const wchar_t* imageName = L"boss";
+
+	// ワープの予兆中：boss2.png（状態のシート）横4コマ×縦3段の、2段目（ワープ）の1コマ目
+	// 1段目＝怯み、2段目＝ワープ、3段目＝撃破
+	if (m_isSign) {
+		frameX = 0;
+		frameY = 1;
+		imageName = L"boss2";
+	}
 	// 描く場所（画像の中心）：横は今の丸の中心、縦は足元が地面に付くように
 	int drawX = (int)m_Bossposition.x;
-	int drawY = (int)(m_Bossposition.y + m_radius - FOOT_Y * SCALE);
+	int drawY = (int)(m_Bossposition.y + m_radius - footY * scale);
 
 	// 元の絵は右向きなので、左に歩いているときだけ左右反転する
 	int isTurn = (m_playerPosition.x <m_Bossposition.x) ? TRUE : FALSE;
 
-	int handle = ImageManager::GetInstance().Get(L"boss");
+	int handle = ImageManager::GetInstance().Get(imageName);
 	DrawRectRotaGraph(drawX, drawY,
-		frameX * FRAME_W, frameY * FRAME_H, FRAME_W, FRAME_H,
-		SCALE, 0.0, handle, TRUE, isTurn);
+		frameX * frameW, frameY * frameH, frameW, frameH,
+		scale, 0.0, handle, TRUE, isTurn);
 
 	// ワープの予兆
 	if (m_isSign) {

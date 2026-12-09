@@ -28,6 +28,7 @@ void Minions::Spawn(Vector2D position) {
 	for (int i = 0; i < MAX_MINIONS; i++) {
 		if (!m_minions[i].IsAlive()) {
 			m_minions[i].Initialize(position);
+			m_minions[i].SetImage(L"chara2");   // 召喚した雑魚はゾンビ
 			return;
 		}
 	}
