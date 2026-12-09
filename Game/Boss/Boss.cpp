@@ -62,12 +62,19 @@ void Boss::Initialize(Vector2D startPositio) {
  */
 void Boss::Update(float elapsedTime, Vector2D playerPosition, float groundY) {
 	m_playerPosition = playerPosition;
-	if(m_isAlive){
-	m_ai.Update(elapsedTime);
-}
+	if (m_isAlive) {
+		m_ai.Update(elapsedTime);
+	}
 	m_bssFlinching.Update(elapsedTime);
 	m_bullets.Update(elapsedTime);
 	m_minions.Update(elapsedTime, m_playerPosition, groundY);
+
+	// 怯み中は、技の途中で出していた表示を全部消す
+	if (IsFlinching()) {
+		HideSign();               // ワープの予兆（黄色い丸）
+		SetCharging(false);       // 弾幕の予兆（青く光る）
+		SetSummonCircle(false);   // 召喚陣
+	}
 }
 /**
  * @brief 描画処理（弾・雑魚・体力・召喚陣・本体・ワープの予兆）
@@ -327,6 +334,7 @@ Enemy& Boss::GetMinion(int index) {
 void Boss::OnHitDash(int dashNumber) {
 	m_lastHitDash = dashNumber;
 	m_bssFlinching.Start();   //ダッシュが当たったら怯ませる
+    
 }
 int Boss::GetLastHitDash() {
 	return m_lastHitDash;

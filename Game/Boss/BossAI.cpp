@@ -89,7 +89,6 @@ void BossAI::Initialize() {
 	normal->AddChild(std::move(attack));
 
 	// ===== 一番上：怯み → 怯んでいなければ通常の流れ =====
-	m_root.AddChild(std::make_unique<BTFlinch>(m_boss));
 	m_root.AddChild(std::move(normal));
 }
 
