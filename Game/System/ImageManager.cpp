@@ -44,5 +44,6 @@ void ImageManager::LoadAll()
 		Load(L"ofuda", L"Resources/Textures/ofuda.png");            // お札
 		Load(L"ofuda_spe", L"Resources/Textures/ofuda_spe.png");        // 必殺技のお札
 		Load(L"summon", L"Resources/Textures/summon.png");           // 召喚の魔法陣
+		Load(L"ground", L"Resources/Textures/ground_100x50.png");    // 地面ブロック（100x50）
 	}
 }
