@@ -189,7 +189,14 @@ Vector2D Ofuda::GetPosition() {
 int Ofuda::GetDamage() {
 	return DAMAGE;
 }
-// 使う画像を変える
+
+/**
+ * @brief 使う画像を変える
+ *
+ * @param[in] imageName ImageManager に登録した画像の名前
+ *
+ * @return なし
+ */
 void Ofuda::SetImage(const std::wstring& imageName)
 {
 	m_imageName = imageName;

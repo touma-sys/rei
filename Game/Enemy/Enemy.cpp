@@ -51,6 +51,8 @@ void Enemy::Initialize(Vector2D startPositio) {
 	m_enemyHP = m_maxHP;
 	m_enemyvelocity = Vector2D{ 0.0f, 0.0f };   // 前の動きを持ちこさない
 	m_isAlive = true;
+	m_deathTimer = 0.0f;
+	m_animation.Play(0, 4, 0.15f, true);   // 1段目：歩き（くり返す）
 }
 
 
@@ -65,7 +67,14 @@ void Enemy::Initialize(Vector2D startPositio) {
  * @return なし
  */
 void Enemy::Update(float elapsedTime, Vector2D playerPosition, float groundY) {
-	if (!m_isAlive) return;
+	// 祓われたあと：祓われる絵を出している間だけ、アニメーションを進める
+	if (!m_isAlive) {
+		if (m_deathTimer > 0.0f) {
+			m_deathTimer -= elapsedTime;
+			m_animation.Update(elapsedTime);
+		}
+		return;
+	}
 
 	// 横：プレイヤーのいる方へ歩く（近すぎるときは止まって、ガタガタしないようにする）
 	float dx = playerPosition.x - m_enemyposition.x;
@@ -93,6 +102,11 @@ void Enemy::Update(float elapsedTime, Vector2D playerPosition, float groundY) {
 		m_enemyposition.y = groundY - m_radius;
 		m_enemyvelocity.y = 0.0f;
 	}
+
+	// 歩いているときだけ、歩きのアニメーションを進める（止まっているときは足も止める）
+	if (m_enemyvelocity.x != 0.0f) {
+		m_animation.Update(elapsedTime);
+	}
 }
 
 
@@ -105,19 +119,23 @@ void Enemy::Update(float elapsedTime, Vector2D playerPosition, float groundY) {
  * @return なし
  */
 void Enemy::Render() {
-	DrawFormatString((int)m_enemyposition.x - 50, (int)m_enemyposition.y - 50, GetColor(255, 255, 255), L"%d", m_enemyHP);
+	// 倒れていて、祓われる絵も出し終わったら、何も描かない
+	if (!m_isAlive && m_deathTimer <= 0.0f) return;
 
-	if (!m_isAlive)return;
+	// 体力（生きている間だけ）
+	if (m_isAlive) {
+		DrawFormatString((int)m_enemyposition.x - 50, (int)m_enemyposition.y - 50, GetColor(255, 255, 255), L"%d", m_enemyHP);
+	}
 	{
 		// ===== 画像の描画 =====
-			// chara.png（ガイコツ）/ chara2.png（ゾンビ）は横4コマ×縦3段。今は1段目の1コマ目（歩き）だけを使う
+		// chara.png（ガイコツ）/ chara2.png（ゾンビ）は横4コマ×縦3段（1段目＝歩き、3段目＝祓われる）
 		constexpr int   FRAME_W = 704;        // 1コマの幅
 		constexpr int   FRAME_H = 512;        // 1コマの高さ
 		constexpr float SCALE = 0.25f;      // 縮小率（ガイコツの背が約100pxになる）
 		constexpr float FOOT_Y = 228.0f;     // コマの中心から足元までの距離（元の画像で）
 
-		int frameX = 0;   // 何コマ目か（横）
-		int frameY = 0;   // 何段目か（縦）
+		int frameX = m_animation.GetFrame();   // 何コマ目か（横）
+		int frameY = m_animation.GetRow();     // 何段目か（縦）
 
 		// 描く場所（画像の中心）：横は今の丸の中心、縦は足元が地面に付くように
 		int drawX = (int)m_enemyposition.x;
@@ -172,10 +190,13 @@ Rect Enemy::GetRect() {
  * @return なし
  */
 void Enemy::TakeDamage(int damage) {
-	m_enemyHP -= damage;          // 体力を減らす
+	if (!m_isAlive) return;       // もう祓われていたら何もしない
 
+	m_enemyHP -= damage;          // 体力を減らす
 	if (m_enemyHP <= 0) {         // 体力が0以下になったら
 		m_isAlive = false;       // 祓われた
+		m_deathTimer = DEATH_TIME;                         // しばらく祓われる絵を出す
+		m_animation.Play(2, 4, DEATH_FRAME_TIME, false);   // 3段目：祓われる（1回だけ）
 	}
 }
 
@@ -203,6 +224,7 @@ bool Enemy::IsAlive() {
  */
 void Enemy::Deactivate() {
 	m_isAlive = false;
+	m_deathTimer = 0.0f;   // 祓われる絵も出さずに、すぐ消す（ボスが倒れたときなど）
 }
 
 

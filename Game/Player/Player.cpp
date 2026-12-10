@@ -63,6 +63,25 @@ void Player::Update(int key, int oldKey, float timeScale, float groundY){
 	if (m_invincibleTimer > 0.0f) {
 		m_invincibleTimer -= timeScale;
 	}
+	// 怯み（ノックバック）中は、キー入力を受け付けない（何も押していないことにする）
+	bool isFlinching = m_flinching.IsFlinching();
+	m_flinching.Update(timeScale);
+	if (isFlinching) {
+		key = 0;
+		oldKey = 0;
+	}
+
+	// お札を投げた瞬間（GameScene と同じキー）→ しばらくお札投げの絵にする
+	if ((key & PAD_INPUT_3) && !(oldKey & PAD_INPUT_3)) {
+		m_throwTimer = THROW_ANIM_TIME;
+	}
+	if (m_throwTimer > 0.0f) {
+		m_throwTimer -= timeScale;
+	}
+
+	// 左右のどちらかを押していたら「動いている」
+	m_isMoving = ((key & PAD_INPUT_LEFT) != 0) || ((key & PAD_INPUT_RIGHT) != 0);
+
 	m_technique.Update(key,oldKey,timeScale);
 	float m_moveX = 0.0f;
 	    if (key & PAD_INPUT_LEFT) {
@@ -81,6 +100,11 @@ void Player::Update(int key, int oldKey, float timeScale, float groundY){
 			m_position.y += MOVE_SPEED;
 		}*/
 		m_position.x += m_moveX;
+
+		// 怯み中：後ろ側（向いている方向と反対）に下がる。最初が一番強く、だんだん弱くなる
+		if (isFlinching) {
+			m_position.x += m_flinching.GetKnockbackSpeed() * timeScale;
+		}
 		if (m_technique.IsDashing()) {
 			// ダッシュ中：ダッシュの速度で動く（重力なし）
 			Vector2D dashVelocity = m_technique.GetDashVelocity();
@@ -101,7 +125,10 @@ void Player::Update(int key, int oldKey, float timeScale, float groundY){
 			m_isGrounded = true;
 		 m_velocity.y = 0.0f;
 		}
-		
+
+	// アニメーション
+	UpdateAnimationState();
+	m_animation.Update(timeScale);
 }
 
 
@@ -122,14 +149,14 @@ void Player::Render() {
 		return;
 	}
 	// ===== 画像の描画 =====
-	// player.png は横4コマ×縦5段。今は1段目の1コマ目（立ち）だけを使う
+	// player.png は横4コマ×縦5段（1段目＝待機、2段目＝走り、3段目＝ダッシュ、4段目＝お札投げ、5段目＝被ダメージ）
 	constexpr int   FRAME_W = 464;        // 1コマの幅
 	constexpr int   FRAME_H = 460;        // 1コマの高さ
 	constexpr float SCALE   = 0.25f;      // 縮小率（464px → 約116px）
 	constexpr float FOOT_Y  = 202.0f;     // コマの中心から足元までの距離（元の画像で）
 
-	int frameX = 0;   // 何コマ目か（横）
-	int frameY = 0;   // 何段目か（縦）
+	int frameX = m_animation.GetFrame();   // 何コマ目か（横）
+	int frameY = m_animation.GetRow();     // 何段目か（縦）
 
 	// 描く場所（画像の中心）：横は今までの四角の真ん中、縦は足元が地面に付くように
 	int drawX = (int)(m_position.x + 25.0f);
@@ -242,6 +269,24 @@ void Player::TakeDamage(int damage) {
 		m_hp = 0;
 	}
 	m_invincibleTimer = INVINCIBLE_TIME;   // しばらく無敵
+
+	// 怯み：向いている方向と反対（後ろ側）に下がる
+	m_flinching.Start(m_facing);
+	m_velocity.y = -PlayerFlinching::KNOCKBACK_JUMP;   // 少し浮く
+	m_isGrounded = false;
+}
+
+
+
+/**
+ * @brief 怯み中かを取得する（ノックバックで後ろに下がっている間）
+ *
+ * @param なし
+ *
+ * @return true：怯み中 / false：怯んでいない
+ */
+bool Player::IsFlinching() {
+	return m_flinching.IsFlinching();
 }
 
 
@@ -281,4 +326,45 @@ bool Player::IsInvincible() {
  */
 int Player::GetHP() {
 	return m_hp;
+}
+
+
+
+/**
+ * @brief 今の状態を調べて、変わったらアニメーションを再生し直す
+ *
+ * @param なし
+ *
+ * @return なし
+ */
+void Player::UpdateAnimationState() {
+	// 今の状態を決める（上ほど優先）
+	int state = ANIM_IDLE;
+	if (m_invincibleTimer > INVINCIBLE_TIME - DAMAGE_ANIM_TIME) {
+		state = ANIM_DAMAGE;   // ダメージを受けた直後
+	}
+	else if (m_technique.IsDashing()) {
+		state = ANIM_DASH;
+	}
+	else if (m_throwTimer > 0.0f) {
+		state = ANIM_THROW;
+	}
+	else if (m_isMoving) {
+		state = ANIM_RUN;
+	}
+
+	// 状態が変わったときだけ、最初から再生する
+	// （毎フレーム Play() すると、ずっと1コマ目から進まなくなる）
+	if (state == m_animState) {
+		return;
+	}
+	m_animState = state;
+
+	switch (state) {
+	case ANIM_IDLE:   m_animation.Play(ANIM_IDLE,   4, 0.20f,  true);  break;   // 待機：ゆっくりくり返す
+	case ANIM_RUN:    m_animation.Play(ANIM_RUN,    4, 0.10f,  true);  break;   // 走り：くり返す
+	case ANIM_DASH:   m_animation.Play(ANIM_DASH,   4, 0.05f,  true);  break;   // ダッシュ：速くくり返す
+	case ANIM_THROW:  m_animation.Play(ANIM_THROW,  4, 0.075f, false); break;   // お札投げ：1回だけ
+	case ANIM_DAMAGE: m_animation.Play(ANIM_DAMAGE, 4, 0.10f,  false); break;   // 被ダメージ：1回だけ
+	}
 }

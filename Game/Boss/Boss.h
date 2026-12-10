@@ -15,6 +15,7 @@
 #include "Game/Game/GameMath.h"
 #include "Game/Enemy/Minions.h"
 #include"Game/System/ImageManager.h"
+#include"Game/System/Animation.h"
 #include "BossBullets.h"
 #include "BossAI.h"
 #include "Actions/BossFlinching.h"
@@ -57,6 +58,8 @@ public:
 	void SetCharging(bool isCharging);
 	void FireBullet(Vector2D position, Vector2D velocity);
 	bool IsFlinching();   // 今怯んでいるか（ツリーのノードが聞く）
+	// 突撃用の窓口
+	void SetRushing(bool isRushing);   // 突撃中かを切りかえる（BTRush が呼ぶ）
 	bool HitBullet(Rect target);
 private:
 	Vector2D m_Bossposition; // ボスの位置
@@ -73,4 +76,19 @@ private:
 	bool m_isSummonCircle;   // 召喚陣を出しているか
 	int m_radius;
 	BossFlinching m_bssFlinching;
+	Animation m_Animation;
+
+	// ===== アニメーション =====
+	static constexpr int ANIM_IDLE    = 0;   // 待機（boss.png 1段目）
+	static constexpr int ANIM_SUMMON  = 1;   // 召喚（boss.png 2段目）
+	static constexpr int ANIM_BARRAGE = 2;   // 弾幕（boss.png 3段目）
+	static constexpr int ANIM_RUSH    = 3;   // 突撃（boss.png 4段目）
+	static constexpr int ANIM_FLINCH  = 4;   // 怯み（boss2.png 1段目）
+	static constexpr int ANIM_WARP    = 5;   // ワープ（boss2.png 2段目）
+	static constexpr int ANIM_DEFEAT  = 6;   // 撃破（boss2.png 3段目）
+
+	void UpdateAnimationState();   // 今の状態を調べて、変わったらアニメーションを再生し直す
+
+	int  m_animState = -1;       // 今のアニメーションの状態（-1＝まだ何も再生していない）
+	bool m_isRushing = false;    // 突撃中か
 };

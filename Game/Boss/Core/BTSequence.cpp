@@ -80,6 +80,14 @@ Execution  BTSequence::Run(float elapsedTime) {
 int BTSequence::GetCurrentIndex() const{
 	return m_currentIndex;
 }
+
+/**
+ * @brief 最初に戻す（子どもも全部）
+ *
+ * @param なし
+ *
+ * @return なし
+ */
 void BTSequence::Reset() {
 	m_currentIndex = 0;   // 1番目の手順に戻す
 

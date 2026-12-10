@@ -48,6 +48,8 @@ void Boss::Initialize(Vector2D startPositio) {
 	m_isSign = false;
 	m_isAlive = true;
 	m_BossHP = 10;
+	m_isRushing = false;
+	m_animState = -1;   // 次の Update() で待機のアニメーションから始まる
 	m_ai.Initialize();
 
 }
@@ -69,12 +71,17 @@ void Boss::Update(float elapsedTime, Vector2D playerPosition, float groundY) {
 	m_bullets.Update(elapsedTime);
 	m_minions.Update(elapsedTime, m_playerPosition, groundY);
 
-	// 怯み中は、技の途中で出していた表示を全部消す
-	if (IsFlinching()) {
+	// 怯み中・倒れたあとは、技の途中で出していた表示を全部消す
+	if (IsFlinching() || !m_isAlive) {
 		HideSign();               // ワープの予兆（黄色い丸）
 		SetCharging(false);       // 弾幕の予兆（青く光る）
 		SetSummonCircle(false);   // 召喚陣
+		SetRushing(false);        // 突撃
 	}
+
+	// アニメーション：今の状態を調べて、変わったら再生し直す → 時間を進める
+	UpdateAnimationState();
+	m_Animation.Update(elapsedTime);
 }
 /**
  * @brief 描画処理（弾・雑魚・体力・召喚陣・本体・ワープの予兆）
@@ -87,58 +94,54 @@ void Boss::Render() {
 	// 弾と雑魚（ボスが倒れても残るので、先に描く）
 	m_bullets.Render();
 	m_minions.Render();
-	if (IsFlinching()) {
-		DrawString((int)m_Bossposition.x - 70, (int)m_Bossposition.y - 90, L"怯み中", GetColor(255, 255, 0));
-	}
-	// 体力
-	DrawFormatString((int)m_Bossposition.x - 70, (int)m_Bossposition.y - 70, GetColor(255, 255, 255), L"%d", m_BossHP);
 
-	if (!m_isAlive) return;
+	// 体力とデバッグ表示（生きている間だけ）
+	if (m_isAlive) {
+		if (IsFlinching()) {
+			DrawString((int)m_Bossposition.x - 70, (int)m_Bossposition.y - 90, L"怯み中", GetColor(255, 255, 0));
+		}
+		DrawFormatString((int)m_Bossposition.x - 70, (int)m_Bossposition.y - 70, GetColor(255, 255, 255), L"%d", m_BossHP);
+	}
 
 	// 召喚陣（本体の後ろ、ボスの足元に描く）
 	if (m_isSummonCircle) {
-		constexpr double SUMMON_SCALE = 0.08;   // summon.png（2932x766）を横約235pxにする
-		int footY = (int)(m_Bossposition.y + m_radius);   // ボスの足元の高さ
+		constexpr double SUMMON_SCALE = 0.07;   // summon.png（2932x766）を横約235pxにする
+		//int footY = (int)(m_Bossposition.y + m_radius);   // ボスの足元の高さ
 		int summonHandle = ImageManager::GetInstance().Get(L"summon");
-		DrawRotaGraph((int)m_Bossposition.x, footY, SUMMON_SCALE, 0.0, summonHandle, TRUE);
+		DrawRotaGraph((int)m_Bossposition.x, 600, SUMMON_SCALE, 0.0, summonHandle, TRUE);
 	}
 
-	// 本体（弾幕の予兆中は青く光る）
-	unsigned int bodyColor = GetColor(255, 255, 255);
-	if (m_isCharging) {
-		bodyColor = GetColor(100, 180, 255);
-	}
 	// ===== 画像の描画 =====
-	// 普段：boss.png（攻撃のシート）は横4コマ×縦4段。今は1段目の1コマ目（待機）だけを使う
+	// boss.png（攻撃のシート）横4コマ×縦4段：1段目＝待機、2段目＝召喚、3段目＝弾幕、4段目＝突撃
+	// boss2.png（状態のシート）横4コマ×縦3段：1段目＝怯み、2段目＝ワープ、3段目＝撃破
 	// boss.png も boss2.png も、1コマ256x256・足元の位置もそろえてある
-	int   frameW = 256;        // 1コマの幅
-	int   frameH = 256;        // 1コマの高さ
-	float scale = 0.93f;       // 縮小率（コマの中のリッチの背は約166px → 約155pxにする）
-	float footY = 116.0f;      // コマの中心から足元までの距離（足元はコマの上から244px）
-	int   frameX = 0;          // 何コマ目か（横）
-	int   frameY = 0;          // 何段目か（縦）
-	const wchar_t* imageName = L"boss";
+	const int   frameW = 256;        // 1コマの幅
+	const int   frameH = 256;        // 1コマの高さ
+	const float scale = 0.93f;       // 縮小率（コマの中のリッチの背は約166px → 約155pxにする）
+	const float footY = 130.0f;      // コマの中心から足元までの距離（足元はコマの上から244px）
 
-	// ワープの予兆中：boss2.png（状態のシート）横4コマ×縦3段の、2段目（ワープ）の1コマ目
-	// 1段目＝怯み、2段目＝ワープ、3段目＝撃破
-	if (m_isSign) {
-		frameX = 0;
-		frameY = 1;
+	// 怯み・ワープ・撃破は boss2.png、それ以外は boss.png
+	const wchar_t* imageName = L"boss";
+	if (m_animState == ANIM_FLINCH || m_animState == ANIM_WARP || m_animState == ANIM_DEFEAT) {
 		imageName = L"boss2";
 	}
+	int frameX = m_Animation.GetFrame();   // 何コマ目か（横）
+	int frameY = m_Animation.GetRow();     // 何段目か（縦）
+
 	// 描く場所（画像の中心）：横は今の丸の中心、縦は足元が地面に付くように
 	int drawX = (int)m_Bossposition.x;
 	int drawY = (int)(m_Bossposition.y + m_radius - footY * scale);
 
-	// 元の絵は右向きなので、左に歩いているときだけ左右反転する
-	int isTurn = (m_playerPosition.x <m_Bossposition.x) ? TRUE : FALSE;
+	// 元の絵は右向きなので、プレイヤーが左にいるときだけ左右反転する
+	int isTurn = (m_playerPosition.x < m_Bossposition.x) ? TRUE : FALSE;
 
 	int handle = ImageManager::GetInstance().Get(imageName);
 	DrawRectRotaGraph(drawX, drawY,
 		frameX * frameW, frameY * frameH, frameW, frameH,
 		scale, 0.0, handle, TRUE, isTurn);
-
-	// ワープの予兆
+	// デバッグ表示：当たり判定の枠
+	Rect hit = GetRect();
+	DrawBox((int)hit.x, (int)hit.y, (int)(hit.x + hit.width), (int)(hit.y + hit.height), GetColor(255, 0, 0), FALSE);	// ワープの予兆
 	if (m_isSign) {
 		DrawCircle((int)m_warpTarget.x, (int)m_warpTarget.y, (int)RADIUS + 20, GetColor(255, 255, 0), TRUE);
 	}
@@ -151,8 +154,9 @@ void Boss::Render() {
  * @return 当たり判定用の四角形
  */
 Rect Boss::GetRect() {
-	return Rect{ m_Bossposition.x - RADIUS, m_Bossposition.y - RADIUS,
-		RADIUS * 2, RADIUS * 2 };
+	//ボスの当たり判定
+	return Rect{ m_Bossposition.x - RADIUS, m_Bossposition.y - RADIUS*2,
+		RADIUS * 3, RADIUS * 4 };
 }
 /**
  * @brief ダメージを受ける（体力が0以下で倒れる）
@@ -331,14 +335,99 @@ bool Boss::HasMinion() const {
 Enemy& Boss::GetMinion(int index) {
 	return m_minions.Get(index);
 }
+
+/**
+ * @brief ダッシュが当たったときの処理（ダッシュの番号を覚えて、怯ませる）
+ *
+ * @param[in] dashNumber 当たったダッシュの番号
+ *
+ * @return なし
+ */
 void Boss::OnHitDash(int dashNumber) {
 	m_lastHitDash = dashNumber;
-	m_bssFlinching.Start();   //ダッシュが当たったら怯ませる
-    
+	m_bssFlinching.Start();   // ダッシュが当たったら怯ませる（怯みのアニメーションは UpdateAnimationState() が始める）
 }
+
+/**
+ * @brief 最後に当たったダッシュの番号を取得する
+ *
+ * @param なし
+ *
+ * @return ダッシュの番号
+ */
 int Boss::GetLastHitDash() {
 	return m_lastHitDash;
 }
+
+/**
+ * @brief 今怯んでいるかを取得する（ツリーのノードが聞く窓口）
+ *
+ * @param なし
+ *
+ * @return true：怯み中 / false：怯んでいない
+ */
 bool Boss::IsFlinching() {
 	return m_bssFlinching.IsStaggering();
+}
+
+
+
+/**
+ * @brief 突撃中かを切りかえる（BTRush が呼ぶ）
+ *
+ * @param[in] isRushing true：突撃中 / false：突撃していない
+ *
+ * @return なし
+ */
+void Boss::SetRushing(bool isRushing) {
+	m_isRushing = isRushing;
+}
+
+
+
+/**
+ * @brief 今の状態を調べて、変わったらアニメーションを再生し直す
+ *
+ * @param なし
+ *
+ * @return なし
+ */
+void Boss::UpdateAnimationState() {
+	// 今の状態を決める（上ほど優先）
+	int state = ANIM_IDLE;
+	if (!m_isAlive) {
+		state = ANIM_DEFEAT;
+	}
+	else if (IsFlinching()) {
+		state = ANIM_FLINCH;
+	}
+	else if (m_isSign) {
+		state = ANIM_WARP;
+	}
+	else if (m_isSummonCircle) {
+		state = ANIM_SUMMON;
+	}
+	else if (m_isCharging) {
+		state = ANIM_BARRAGE;
+	}
+	else if (m_isRushing) {
+		state = ANIM_RUSH;
+	}
+
+	// 状態が変わったときだけ、最初から再生する
+	// （毎フレーム Play() すると、ずっと1コマ目から進まなくなる）
+	if (state == m_animState) {
+		return;
+	}
+	m_animState = state;
+
+	switch (state) {
+	case ANIM_IDLE:    m_Animation.Play(0, 4, 0.20f, true);  break;   // boss.png  1段目：待機（くり返す）
+	case ANIM_SUMMON:  m_Animation.Play(1, 4, 0.25f, false); break;   // boss.png  2段目：召喚（1回だけ・約1秒）
+	case ANIM_BARRAGE: m_Animation.Play(2, 4, 0.25f, false); break;   // boss.png  3段目：弾幕（1回だけ・予兆の1秒）
+	case ANIM_RUSH:    m_Animation.Play(3, 4, 0.10f, true);  break;   // boss.png  4段目：突撃（くり返す）
+	case ANIM_FLINCH:  m_Animation.Play(0, 4, 0.15f, false); break;   // boss2.png 1段目：怯み（1回だけ）
+	case ANIM_WARP:    m_Animation.Play(1, 4, 0.20f, false); break;   // boss2.png 2段目：ワープ（1回だけ・予兆の0.8秒）
+	case ANIM_DEFEAT:  m_Animation.Play(2, 4, 0.20f, false); break;   // boss2.png 3段目：撃破（1回だけ）
+	}
 }

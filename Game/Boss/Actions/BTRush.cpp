@@ -63,6 +63,7 @@ Execution BTRush::Run(float elapsedTime) {
 		}
 
 		m_isStarted = true;
+		m_boss.SetRushing(true);   // 突撃の絵にする
 	}
 
 	Vector2D pos = m_boss.GetPosition();
@@ -74,10 +75,20 @@ Execution BTRush::Run(float elapsedTime) {
 	m_boss.SetPosition(pos);
 	if (m_boss.GetPosition().x < 100.0f || m_boss.GetPosition().x > Screen::WIDTH - 100.0f) {
 		m_isStarted = false;
+		m_boss.SetRushing(false);   // 突撃の絵をやめる
 		return Execution::Success;
 	}
 	return Execution::Running; 
 }
+
+/**
+ * @brief 最初に戻す（突撃をまだ始めていない状態にして、突撃の絵もやめる）
+ *
+ * @param なし
+ *
+ * @return なし
+ */
 void BTRush::Reset() {
 	m_isStarted = false;   // 突撃をまだ始めていない状態に戻す
+	m_boss.SetRushing(false);   // 突撃の絵もやめる
 }

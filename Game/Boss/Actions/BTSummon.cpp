@@ -44,7 +44,7 @@ Execution BTSummon::Run(float elapsedTime) {
 	// ボスの下に、横一列に並べて呼ぶ
 	for (int i = 0; i < m_count; i++) {
 		float offsetX = (i - (m_count - 1) / 2.0f) * 80.0f;
-		m_boss.SummonMinion(Vector2D{ center.x + offsetX, center.y + 80.0f });
+		m_boss.SummonMinion(Vector2D{ center.x + offsetX, 550.0f });
 	}
 	return Execution::Success;
 }

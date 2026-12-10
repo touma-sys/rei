@@ -70,6 +70,14 @@ Execution BTRandomSkill::Run(float elapsedTime) {
 	}
 	return result;
 }
+
+/**
+ * @brief 最初に戻す（次の Run() で技を選び直す。技も全部最初に戻す）
+ *
+ * @param なし
+ *
+ * @return なし
+ */
 void BTRandomSkill::Reset() {
 	m_isRunning = false;   // 技の途中じゃなくする → 次の Run() で技を選び直す
 

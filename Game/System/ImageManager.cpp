@@ -1,19 +1,57 @@
-﻿#include "pch.h"
+﻿/**
+ * @file   ImageManager.cpp
+ *
+ * @brief  画像の読み込みと管理に関するソースファイル
+ *
+ * @author 制作者名
+ *
+ * @date   2026/12/10
+ */
+
+#include "pch.h"
 #include "ImageManager.h"
+
+
+/**
+ * @brief デフォルトコンストラクタ
+ *
+ * @param なし
+ */
 ImageManager::ImageManager() {
 
 }
+
+/**
+ * @brief 画像を読み込んで、呼び名で覚える
+ *
+ * @param[in] name 呼び名（Get() で使う）
+ * @param[in] filePath 画像ファイルの場所
+ *
+ * @return なし
+ */
 void ImageManager::Load(const std::wstring& name, const std::wstring& filePath) {
 	int handle = LoadGraph(filePath.c_str());   // 画像を読み込む
 	m_images[name] = handle;        // 名前で覚える
 }
 
-// 名前から番号（ハンドル）を返す
+/**
+ * @brief 呼び名から、画像の番号（ハンドル）を取得する
+ *
+ * @param[in] name Load() で付けた呼び名
+ *
+ * @return 画像のハンドル
+ */
 int ImageManager::Get(const std::wstring& name) {
 	return m_images[name];
 }
 
-// 覚えている画像を全部片づける
+/**
+ * @brief 覚えている画像を全部片づける
+ *
+ * @param なし
+ *
+ * @return なし
+ */
 void ImageManager::Clear()
 {
 	// 1. 全部の画像を消す
@@ -24,15 +62,30 @@ void ImageManager::Clear()
 	// 2. 入れ物を空にする
 	m_images.clear();
 }
+
+/**
+ * @brief ImageManager を取得する（ゲーム全体でいつも同じ1つを使う）
+ *
+ * @param なし
+ *
+ * @return ImageManager
+ */
 ImageManager& ImageManager::GetInstance()
 {
 	static ImageManager instance;   // 最初に呼ばれたときに1回だけ作られる
 	return instance;                // いつも同じ1つを返す
 }
-// ゲームで使う画像を全部読み込む
+
+/**
+ * @brief ゲームで使う画像を全部読み込む
+ *
+ * @param なし
+ *
+ * @return なし
+ */
 void ImageManager::LoadAll()
 {
-	Load(L"bg", L"Resources/Textures/bg_shrine_town.png");   //void ImageManager::LoadAll()
+	Load(L"bg", L"Resources/Textures/gb.jpeg");   //void ImageManager::LoadAll()
 	{
 		Load(L"bg", L"Resources/Textures/gb.jpeg");   // 背景
 		Load(L"player", L"Resources/Textures/player.png");           // プレイヤー（4x5）

@@ -1,4 +1,14 @@
-﻿#pragma once
+﻿/**
+ * @file   OfudaManager.h
+ *
+ * @brief  お札をまとめて管理するに関するヘッダファイル
+ *
+ * @author 制作者名
+ *
+ * @date   2026/12/10
+ */
+
+#pragma once
 #include "Ofuda.h"
 
 class OfudaManager

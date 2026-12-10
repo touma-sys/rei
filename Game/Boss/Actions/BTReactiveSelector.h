@@ -1,4 +1,14 @@
-﻿#pragma once
+﻿/**
+ * @file   BTReactiveSelector.h
+ *
+ * @brief  毎フレーム上から調べ直すセレクター（上の子が割り込める）に関するヘッダファイル
+ *
+ * @author 制作者名
+ *
+ * @date   2026/12/10
+ */
+
+#pragma once
 #include "Game/Boss/Core/BTNode.h"
 #include <vector>
 #include <memory>

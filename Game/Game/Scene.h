@@ -1,4 +1,14 @@
-﻿#pragma once
+﻿/**
+ * @file   Scene.h
+ *
+ * @brief  場面の種類と、場面の親クラスに関するヘッダファイル
+ *
+ * @author 制作者名
+ *
+ * @date   2026/12/10
+ */
+
+#pragma once
 
 // 場面の種類
 enum class SceneType

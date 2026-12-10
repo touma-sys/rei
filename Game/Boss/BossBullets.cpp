@@ -122,6 +122,14 @@ bool BossBullets::CheckHit(Rect target) {
 	}
 	return false;
 }
+
+/**
+ * @brief 弾を全部消す
+ *
+ * @param なし
+ *
+ * @return なし
+ */
 void BossBullets::Clear() {
 	for (int i = 0; i < MAX_BULLETS; i++) {
 		m_bullets[i].isActive = false;

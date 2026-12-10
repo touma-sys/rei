@@ -1,4 +1,14 @@
-﻿#pragma once
+﻿/**
+ * @file   SceneManager.h
+ *
+ * @brief  場面の切りかえに関するヘッダファイル
+ *
+ * @author 制作者名
+ *
+ * @date   2026/12/10
+ */
+
+#pragma once
 #include "Scene.h"
 #include <memory>
 #include "TitleScene.h"

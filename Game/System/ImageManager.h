@@ -1,4 +1,14 @@
-﻿#pragma once
+﻿/**
+ * @file   ImageManager.h
+ *
+ * @brief  画像の読み込みと管理に関するヘッダファイル
+ *
+ * @author 制作者名
+ *
+ * @date   2026/12/10
+ */
+
+#pragma once
 #include <unordered_map>
 #include <string>
 

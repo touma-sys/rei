@@ -179,8 +179,10 @@
     <ClCompile Include="Game\Player\Attack\SpecialAttack.cpp" />
     <ClCompile Include="Game\Player\Attack\SpecialOfuda.cpp" />
     <ClCompile Include="Game\Player\Player.cpp" />
+    <ClCompile Include="Game\Player\PlayerFlinching.cpp" />
     <ClCompile Include="Game\Stage\Stage.cpp" />
     <ClCompile Include="Game\Stage\StageEditor.cpp" />
+    <ClCompile Include="Game\System\Animation.cpp" />
     <ClCompile Include="Game\System\Hitstop.cpp" />
     <ClCompile Include="Game\System\ImageManager.cpp" />
     <ClCompile Include="Game\System\Pause.cpp" />
@@ -230,8 +232,10 @@
     <ClInclude Include="Game\Player\Attack\SpecialAttack.h" />
     <ClInclude Include="Game\Player\Attack\SpecialOfuda.h" />
     <ClInclude Include="Game\Player\Player.h" />
+    <ClInclude Include="Game\Player\PlayerFlinching.h" />
     <ClInclude Include="Game\Stage\Stage.h" />
     <ClInclude Include="Game\Stage\StageEditor.h" />
+    <ClInclude Include="Game\System\Animation.h" />
     <ClInclude Include="Game\System\Hitstop.h" />
     <ClInclude Include="Game\System\ImageManager.h" />
     <ClInclude Include="Game\System\Pause.h" />

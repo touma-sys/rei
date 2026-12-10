@@ -1,4 +1,14 @@
-﻿#pragma once
+﻿/**
+ * @file   BTFlinch.h
+ *
+ * @brief  怯み中のボスを止めておくノードに関するヘッダファイル
+ *
+ * @author 制作者名
+ *
+ * @date   2026/12/10
+ */
+
+#pragma once
 #include "Core/BTNode.h"
 
 class Boss;   // Boss というクラスがあることだけ伝える（Boss.h は .cpp で読み込む）

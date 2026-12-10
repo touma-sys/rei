@@ -80,6 +80,7 @@ void GameScene::Update(float elapsedTime)
 		return;
 	}
 	if (!m_boss.IsAlive()) {
+		m_boss.Update(elapsedTime, m_player.GetPosition(), m_stage.GetGroundY());   // 撃破のアニメーションを進める
 		m_endTimer += elapsedTime;
 		if (m_endTimer >= 2.0f) {          // 2秒こえたら
 			m_nextScene = SceneType::GameClear;   // メモを書く

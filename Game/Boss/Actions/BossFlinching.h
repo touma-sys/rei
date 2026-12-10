@@ -1,4 +1,14 @@
-﻿#pragma once
+﻿/**
+ * @file   BossFlinching.h
+ *
+ * @brief  ボスの怯み（怯みの時間と、怯みが効かない時間）に関するヘッダファイル
+ *
+ * @author 制作者名
+ *
+ * @date   2026/12/10
+ */
+
+#pragma once
 class Boss;
 class BossFlinching
 

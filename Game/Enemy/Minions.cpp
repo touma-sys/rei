@@ -62,9 +62,8 @@ void Minions::Update(float elapsedTime, Vector2D playerPosition, float groundY) 
  */
 void Minions::Render()  {
 	for (int i = 0; i < MAX_MINIONS; i++) {
-		if (m_minions[i].IsAlive()) {
-			m_minions[i].Render();
-		}
+		// 祓われている途中の雑魚も描く（描くかどうかは Enemy::Render() が決める）
+		m_minions[i].Render();
 	}
 }
 
@@ -98,6 +97,14 @@ bool Minions::HasAlive() const {
 Enemy& Minions::Get(int index) {
 	return m_minions[index];
 }
+
+/**
+ * @brief 雑魚を全部消す
+ *
+ * @param なし
+ *
+ * @return なし
+ */
 void Minions::Clear() {
 	for (int i = 0; i < MAX_MINIONS; i++) {
 		// ← ここで、i 番目の雑魚の Deactivate() を呼ぶ

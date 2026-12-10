@@ -1,4 +1,14 @@
-﻿#pragma once
+﻿/**
+ * @file   TitleScene.h
+ *
+ * @brief  タイトルの場面に関するヘッダファイル
+ *
+ * @author 制作者名
+ *
+ * @date   2026/12/10
+ */
+
+#pragma once
 #include "Scene.h"
 #include"Screen.h"
 class TitleScene : public Scene

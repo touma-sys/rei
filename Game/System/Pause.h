@@ -1,4 +1,14 @@
-﻿#pragma once
+﻿/**
+ * @file   Pause.h
+ *
+ * @brief  ポーズに関するヘッダファイル
+ *
+ * @author 制作者名
+ *
+ * @date   2026/12/10
+ */
+
+#pragma once
 
 class Pause
 {

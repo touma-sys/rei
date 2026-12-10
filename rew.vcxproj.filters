@@ -94,6 +94,9 @@
     <ClCompile Include="Game\Player\Player.cpp">
       <Filter>Game\Player</Filter>
     </ClCompile>
+    <ClCompile Include="Game\Player\PlayerFlinching.cpp">
+      <Filter>Game\Player</Filter>
+    </ClCompile>
     <ClCompile Include="Game\Player\Attack\Ofuda.cpp">
       <Filter>Game\Player\Attack</Filter>
     </ClCompile>
@@ -212,12 +215,18 @@
     <ClCompile Include="Game\Boss\Actions\BossFlinching.cpp">
       <Filter>Game\Boss\Actions</Filter>
     </ClCompile>
+    <ClCompile Include="Game\System\Animation.cpp">
+      <Filter>Game\System</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Game\Player\Player.h">
+      <Filter>Game\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Player\PlayerFlinching.h">
       <Filter>Game\Player</Filter>
     </ClInclude>
     <ClInclude Include="Game\Player\Attack\Ofuda.h">
@@ -346,6 +355,9 @@
     </ClInclude>
     <ClInclude Include="Game\Boss\Actions\BossFlinching.h">
       <Filter>Game\Boss\Actions</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\System\Animation.h">
+      <Filter>Game\System</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

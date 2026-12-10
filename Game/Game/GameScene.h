@@ -1,4 +1,14 @@
-﻿#pragma once
+﻿/**
+ * @file   GameScene.h
+ *
+ * @brief  ゲームの場面に関するヘッダファイル
+ *
+ * @author 制作者名
+ *
+ * @date   2026/12/10
+ */
+
+#pragma once
 #include "Scene.h"
 #include"Game/System/Pause.h"
 #include"Game/Player/Player.h"

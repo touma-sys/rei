@@ -14,6 +14,7 @@
 // ヘッダファイルの読み込み ===============================================
 #include"Game/Game/GameMath.h"
 #include"Game/Player/Player.h"
+#include"Game/System/Animation.h"
 
 // クラスの定義 ===========================================================
 /**
@@ -61,4 +62,11 @@ protected:
 	bool m_isAlive;
 	int m_lastHitDash;   // 最後に当たったダッシュの番号
 	std::wstring m_imageName = L"chara";   // 使う画像の名前（最初はガイコツ）
+
+	// ===== アニメーション =====
+	// chara.png / chara2.png：1段目＝歩き、2段目＝攻撃、3段目＝祓われる
+	static constexpr float DEATH_FRAME_TIME = 0.12f;   // 祓われる絵の1コマの時間[秒]
+	static constexpr float DEATH_TIME = 0.7f;          // 祓われてから消えるまでの時間[秒]
+	Animation m_animation;        // アニメーション
+	float m_deathTimer = 0.0f;    // 祓われる絵を出す残り時間（0より大きい間は、倒れていても描く）
 };

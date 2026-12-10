@@ -16,6 +16,8 @@
 #include"pch.h"
 #include"Game/Stage/Stage.h"
 #include"Game/Player/Attack/PlayerTechnique.h"
+#include"Game/System/Animation.h"
+#include"Game/Player/PlayerFlinching.h"
 
 // クラスの定義 ===========================================================
 /**
@@ -46,6 +48,7 @@ public:
 	void TakeDamage(int damage);   // ダメージを受ける（無敵中は受けない）
 	bool IsAlive();                // 生きているか
 	bool IsInvincible();           // 無敵中か
+	bool IsFlinching();            // 怯み中か（ノックバックで後ろに下がっている間）
 	int  GetHP();                  // 今の体力
 private:
 	static constexpr float RADIUS = 14.0f;//プレイヤーの大きさ
@@ -64,5 +67,23 @@ private:
 	float m_facing;   // 向き（右なら1、左なら-1）
 	int m_hp;                 // 今の体力
 	float m_invincibleTimer;  // 無敵の残り時間[秒]
+	PlayerFlinching m_flinching;   // 怯み（ノックバック）
+
+	// ===== アニメーション =====
+	// 状態の番号は、player.png の段の番号と同じにしてある
+	static constexpr int ANIM_IDLE   = 0;   // 待機（1段目）
+	static constexpr int ANIM_RUN    = 1;   // 走り（2段目）
+	static constexpr int ANIM_DASH   = 2;   // 霊力ダッシュ（3段目）
+	static constexpr int ANIM_THROW  = 3;   // お札投げ（4段目）
+	static constexpr int ANIM_DAMAGE = 4;   // 被ダメージ（5段目）
+	static constexpr float THROW_ANIM_TIME  = 0.3f;   // お札投げの絵を出す時間[秒]
+	static constexpr float DAMAGE_ANIM_TIME = 0.4f;   // 被ダメージの絵を出す時間[秒]
+
+	void UpdateAnimationState();   // 今の状態を調べて、変わったらアニメーションを再生し直す
+
+	Animation m_animation;        // アニメーション
+	int   m_animState = -1;       // 今のアニメーションの状態（-1＝まだ何も再生していない）
+	float m_throwTimer = 0.0f;    // お札投げの絵を出す残り時間[秒]
+	bool  m_isMoving = false;     // 左右に動いているか
 };
 
