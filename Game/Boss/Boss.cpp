@@ -146,7 +146,7 @@ void Boss::Render() {
 		DrawCircle((int)m_warpTarget.x, (int)m_warpTarget.y, (int)RADIUS + 20, GetColor(255, 255, 0), TRUE);
 	}
 }
-/**
+/**　
  * @brief 当たり判定用の四角形を取得する
  *
  * @param なし
