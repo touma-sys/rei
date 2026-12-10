@@ -218,6 +218,9 @@
     <ClCompile Include="Game\System\Animation.cpp">
       <Filter>Game\System</Filter>
     </ClCompile>
+    <ClCompile Include="Game\Boss\BossPhase.cpp">
+      <Filter>Game\Boss</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
@@ -359,6 +362,9 @@
     <ClInclude Include="Game\System\Animation.h">
       <Filter>Game\System</Filter>
     </ClInclude>
+    <ClInclude Include="Game\Boss\BossPhase.h">
+      <Filter>Game\Boss</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Resources\Textures\bg_shrine_town.png">
@@ -395,6 +401,9 @@
       <Filter>Resources\Textures</Filter>
     </Image>
     <Image Include="Resources\Textures\gb.jpeg">
+      <Filter>Resources\Textures</Filter>
+    </Image>
+    <Image Include="Resources\Textures\boss3.jpeg">
       <Filter>Resources\Textures</Filter>
     </Image>
   </ItemGroup>

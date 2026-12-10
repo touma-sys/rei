@@ -82,6 +82,11 @@ void Boss::Update(float elapsedTime, Vector2D playerPosition, float groundY) {
 	// アニメーション：今の状態を調べて、変わったら再生し直す → 時間を進める
 	UpdateAnimationState();
 	m_Animation.Update(elapsedTime);
+	m_phase.Update(elapsedTime);   // 形態のタイマーを進める
+
+	if (m_phase.IsJustChanged()) {                // 今ちょうど次の形態になったら
+		m_BossHP = MAX_HP;         // 体力を戻す
+	}
 }
 /**
  * @brief 描画処理（弾・雑魚・体力・召喚陣・本体・ワープの予兆）
@@ -166,11 +171,23 @@ Rect Boss::GetRect() {
  * @return なし
  */
 void Boss::TakeDamage(int damage) {
+	// 形態の切りかわり中（崩れて復活する間・変身する間）は、ダメージを受けない
+	if (m_phase.IsChanging()) {
+		return;
+	}
+
 	m_BossHP -= damage;          // 体力を減らす
 	if (m_BossHP <= 0) {         // 体力が0以下になったら
-		m_isAlive = false;       // 祓われた
+		m_BossHP = 0;
 		m_bullets.Clear();       // 弾を全部消す
 		m_minions.Clear();       // 雑魚を全部消す
+
+		if (m_phase.IsLastPhase()) {
+			m_isAlive = false;   // 最後の形態 → 本当に祓われた
+		}
+		else {
+			m_phase.OnHPZero();  // まだ次の形態がある → 切りかわりを始める
+		}
 	}
 }
 /**
@@ -395,8 +412,8 @@ void Boss::SetRushing(bool isRushing) {
 void Boss::UpdateAnimationState() {
 	// 今の状態を決める（上ほど優先）
 	int state = ANIM_IDLE;
-	if (!m_isAlive) {
-		state = ANIM_DEFEAT;
+	if (!m_isAlive || m_phase.IsChanging()) {
+		state = ANIM_DEFEAT;   // 倒れた・形態の切りかわり中（崩れる）
 	}
 	else if (IsFlinching()) {
 		state = ANIM_FLINCH;

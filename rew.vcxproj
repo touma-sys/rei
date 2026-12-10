@@ -156,6 +156,7 @@
     <ClCompile Include="Game\Boss\Actions\BTWarpSign.cpp" />
     <ClCompile Include="Game\Boss\Boss.cpp" />
     <ClCompile Include="Game\Boss\BossAI.cpp" />
+    <ClCompile Include="Game\Boss\BossPhase.cpp" />
     <ClCompile Include="Game\Boss\BTFlinch.cpp" />
     <ClCompile Include="Game\Boss\BossBullets.cpp" />
     <ClCompile Include="Game\Boss\Core\BTIsPlayerNear.cpp" />
@@ -206,6 +207,7 @@
     <ClInclude Include="Game\Boss\Actions\BTWarpSign.h" />
     <ClInclude Include="Game\Boss\Boss.h" />
     <ClInclude Include="Game\Boss\BossAI.h" />
+    <ClInclude Include="Game\Boss\BossPhase.h" />
     <ClInclude Include="Game\Boss\BTFlinch.h" />
     <ClInclude Include="Game\Boss\BossBullets.h" />
     <ClInclude Include="Game\Boss\Core\BTIsPlayerNear.h" />
@@ -250,6 +252,7 @@
     <Image Include="Resources\Textures\bg_shrine_town.png" />
     <Image Include="Resources\Textures\boss.png" />
     <Image Include="Resources\Textures\boss2.png" />
+    <Image Include="Resources\Textures\boss3.jpeg" />
     <Image Include="Resources\Textures\chara.png" />
     <Image Include="Resources\Textures\chara2.png" />
     <Image Include="Resources\Textures\effect.png" />
