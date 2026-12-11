@@ -35,7 +35,7 @@ public:
 
 	// 描画処理
 	void Render() ;
-
+	int GetPhase();   // 今何形態目か（1〜3）（ツリーのノードが聞く）
 	Rect GetRect();
 	void TakeDamage(int damage);
 	bool IsAlive();
@@ -62,6 +62,7 @@ public:
 	// 突撃用の窓口
 	void SetRushing(bool isRushing);   // 突撃中かを切りかえる（BTRush が呼ぶ）
 	bool HitBullet(Rect target);
+	bool IsChangingPhase();   // 今、形態が切りかわっている途中か（ツリーのノードが聞く）  ← 追加
 private:
 	Vector2D m_Bossposition; // ボスの位置
 	bool m_isAlive;          // 生きているか
@@ -92,4 +93,13 @@ private:
 
 	int  m_animState = -1;       // 今のアニメーションの状態（-1＝まだ何も再生していない）
 	bool m_isRushing = false;    // 突撃中か
+	// ===== 倒れたときに落ちる・復活して浮き上がる =====
+	static constexpr float FALL_GRAVITY = 2000.0f;   // 落ちるときの重力
+	static constexpr float RISE_SPEED = 300.0f;      // 浮き上がる速さ[1秒あたり]
+
+	void UpdateFallAndRise(float elapsedTime, float groundY);   // 落ちる・浮き上がる処理
+
+	float m_fallSpeed = 0.0f;   // 今の落ちる速さ
+	float m_floatY = 0.0f;      // 浮き上がって戻る高さ（崩れ始めたときの高さ）
+	bool  m_isRising = false;   // 元の高さまで浮き上がっている途中か
 };

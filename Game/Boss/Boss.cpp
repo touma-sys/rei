@@ -51,7 +51,8 @@ void Boss::Initialize(Vector2D startPositio) {
 	m_isRushing = false;
 	m_animState = -1;   // 次の Update() で待機のアニメーションから始まる
 	m_ai.Initialize();
-
+	m_fallSpeed = 0.0f;
+	m_isRising = false;
 }
 /**
  * @brief 更新処理（AI・弾・雑魚を動かす）
@@ -71,22 +72,27 @@ void Boss::Update(float elapsedTime, Vector2D playerPosition, float groundY) {
 	m_bullets.Update(elapsedTime);
 	m_minions.Update(elapsedTime, m_playerPosition, groundY);
 
-	// 怯み中・倒れたあとは、技の途中で出していた表示を全部消す
-	if (IsFlinching() || !m_isAlive) {
+	// 怯み中・倒れたあと・形態の切りかわり中は、技の途中で出していた表示を全部消す
+	if (IsFlinching() || !m_isAlive || IsChangingPhase()) {
 		HideSign();               // ワープの予兆（黄色い丸）
 		SetCharging(false);       // 弾幕の予兆（青く光る）
 		SetSummonCircle(false);   // 召喚陣
 		SetRushing(false);        // 突撃
 	}
 
+	// 形態のタイマーを進める
+	m_phase.Update(elapsedTime);
+	if (m_phase.IsJustChanged()) {   // 今ちょうど次の形態になったら
+		m_BossHP = MAX_HP;           // 体力を戻す
+		m_isRising = true;           // 元の高さまで浮き上がり始める
+	}
+
+	// 倒れた・崩れている間は地面に落ちる／復活したら元の高さまで浮き上がる
+	UpdateFallAndRise(elapsedTime, groundY);
+
 	// アニメーション：今の状態を調べて、変わったら再生し直す → 時間を進める
 	UpdateAnimationState();
 	m_Animation.Update(elapsedTime);
-	m_phase.Update(elapsedTime);   // 形態のタイマーを進める
-
-	if (m_phase.IsJustChanged()) {                // 今ちょうど次の形態になったら
-		m_BossHP = MAX_HP;         // 体力を戻す
-	}
 }
 /**
  * @brief 描画処理（弾・雑魚・体力・召喚陣・本体・ワープの予兆）
@@ -172,7 +178,7 @@ Rect Boss::GetRect() {
  */
 void Boss::TakeDamage(int damage) {
 	// 形態の切りかわり中（崩れて復活する間・変身する間）は、ダメージを受けない
-	if (m_phase.IsChanging()) {
+	if (IsChangingPhase()) {   // 切りかわり中・浮き上がっている途中は、ダメージを受けない
 		return;
 	}
 
@@ -186,6 +192,7 @@ void Boss::TakeDamage(int damage) {
 			m_isAlive = false;   // 最後の形態 → 本当に祓われた
 		}
 		else {
+			m_floatY = m_Bossposition.y;   // 浮き上がって戻る高さをメモしておく
 			m_phase.OnHPZero();  // まだ次の形態がある → 切りかわりを始める
 		}
 	}
@@ -446,5 +453,56 @@ void Boss::UpdateAnimationState() {
 	case ANIM_FLINCH:  m_Animation.Play(0, 4, 0.15f, false); break;   // boss2.png 1段目：怯み（1回だけ）
 	case ANIM_WARP:    m_Animation.Play(1, 4, 0.20f, false); break;   // boss2.png 2段目：ワープ（1回だけ・予兆の0.8秒）
 	case ANIM_DEFEAT:  m_Animation.Play(2, 4, 0.20f, false); break;   // boss2.png 3段目：撃破（1回だけ）
+	}
+}
+/**
+ * @brief 今、形態が切りかわっている途中かを取得する（ツリーのノードが聞く窓口）
+ *
+ * @param なし
+ *
+ * @return true：切りかわり中 / false：切りかわり中ではない
+ */
+bool Boss::IsChangingPhase() {
+	return m_phase.IsChanging()||m_isRising;
+}
+/**
+ * @brief 今何形態目かを取得する（ツリーのノードが聞く窓口）
+ *
+ * @param なし
+ *
+ * @return 形態の番号（1〜3）
+ */
+int Boss::GetPhase() {
+	return m_phase.GetPhase();
+}
+/**
+ * @brief 倒れた・崩れている間は地面まで落ちる／復活したら元の高さまで浮き上がる
+ *
+ * @param[in] elapsedTime 前のフレームからの経過時間[秒]
+ * @param[in] groundY     地面の高さ
+ *
+ * @return なし
+ */
+void Boss::UpdateFallAndRise(float elapsedTime, float groundY) {
+	// 倒れた・崩れている間：重力で地面まで落ちる
+	if (!m_isAlive || m_phase.IsChanging()) {
+		m_fallSpeed += FALL_GRAVITY * elapsedTime;       // だんだん速くなる
+		m_Bossposition.y += m_fallSpeed * elapsedTime;
+
+		float footY = m_Bossposition.y + m_radius;       // 足元の高さ
+		if (footY > groundY) {                           // 地面より下に行ったら
+			m_Bossposition.y = groundY - m_radius;       // 地面の上に止める
+			m_fallSpeed = 0.0f;
+		}
+		return;
+	}
+
+	// 復活したあと：元の高さまで浮き上がる
+	if (m_isRising) {
+		m_Bossposition.y -= RISE_SPEED * elapsedTime;
+		if (m_Bossposition.y <= m_floatY) {              // 元の高さに着いたら
+			m_Bossposition.y = m_floatY;
+			m_isRising = false;
+		}
 	}
 }

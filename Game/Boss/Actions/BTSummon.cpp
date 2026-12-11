@@ -23,9 +23,10 @@
  * @param[in,out] boss 行動させるボス
  * @param[in] count 召喚する雑魚の数
  */
-BTSummon::BTSummon(Boss& boss, int count)
+BTSummon::BTSummon(Boss& boss, int count,int laterCount)
 	: m_boss{ boss }
 	, m_count{ count }
+	, m_laterCount{laterCount}
 {
 }
 
@@ -40,10 +41,10 @@ BTSummon::BTSummon(Boss& boss, int count)
  */
 Execution BTSummon::Run(float elapsedTime) {
 	Vector2D center = m_boss.GetPosition();
-
+	int count = (m_boss.GetPhase() >= 2) ? m_laterCount : m_count;
 	// ボスの下に、横一列に並べて呼ぶ
-	for (int i = 0; i < m_count; i++) {
-		float offsetX = (i - (m_count - 1) / 2.0f) * 80.0f;
+	for (int i = 0; i < count; i++) {
+		float offsetX = (i - (count - 1) / 2.0f) * 80.0f;
 		m_boss.SummonMinion(Vector2D{ center.x + offsetX, 550.0f });
 	}
 	return Execution::Success;

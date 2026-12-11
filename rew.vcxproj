@@ -146,6 +146,7 @@
     <!-- メイン -->
     <ClCompile Include="Game\Boss\Actions\BossFlinching.cpp" />
     <ClCompile Include="Game\Boss\Actions\BTBackStep.cpp" />
+    <ClCompile Include="Game\Boss\Actions\BTPhaseChange.cpp" />
     <ClCompile Include="Game\Boss\Actions\BTReactiveSelector.cpp" />
     <ClCompile Include="Game\Boss\Actions\BTRush.cpp" />
     <ClCompile Include="Game\Boss\Actions\BTSetCharge.cpp" />
@@ -197,6 +198,7 @@
     <!-- ライブラリ -->
     <ClInclude Include="Game\Boss\Actions\BossFlinching.h" />
     <ClInclude Include="Game\Boss\Actions\BTBackStep.h" />
+    <ClInclude Include="Game\Boss\Actions\BTPhaseChange.h" />
     <ClInclude Include="Game\Boss\Actions\BTReactiveSelector.h" />
     <ClInclude Include="Game\Boss\Actions\BTRush.h" />
     <ClInclude Include="Game\Boss\Actions\BTSetCharge.h" />

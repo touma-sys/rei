@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 // ボスの形態（第1〜第3）と、形態が切りかわるまでの時間を管理するクラス
 class BossPhase

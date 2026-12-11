@@ -207,7 +207,7 @@ Vector2D Player::GetPosition() {
  * @return 当たり判定用の四角形
  */
 Rect Player::GetRect() {
-	return Rect{ m_position.x, m_position.y, RADIUS, RADIUS };
+	return Rect{ m_position.x- RADIUS, m_position.y- RADIUS, RADIUS*2, RADIUS*3 };
 
 }
 

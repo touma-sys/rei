@@ -221,6 +221,9 @@
     <ClCompile Include="Game\Boss\BossPhase.cpp">
       <Filter>Game\Boss</Filter>
     </ClCompile>
+    <ClCompile Include="Game\Boss\Actions\BTPhaseChange.cpp">
+      <Filter>Game\Boss\Actions</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
@@ -364,6 +367,9 @@
     </ClInclude>
     <ClInclude Include="Game\Boss\BossPhase.h">
       <Filter>Game\Boss</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Boss\Actions\BTPhaseChange.h">
+      <Filter>Game\Boss\Actions</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

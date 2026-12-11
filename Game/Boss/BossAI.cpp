@@ -14,6 +14,8 @@
 #include "Boss.h"
 #include <memory>
 #include "Game/Boss/Actions/BossFlinching.h"
+#include "Game/Boss/Actions/BTPhaseChange.h"
+
 #include "BTFlinch.h"
 
 
@@ -40,6 +42,7 @@ BossAI::BossAI(Boss& boss)
  * @return なし
  */
 void BossAI::Initialize() {
+	m_root.AddChild(std::make_unique<BTPhaseChange>(m_boss));   // 0番目：形態の切りかわり（一番優先）
 	m_root.AddChild(std::make_unique<BTFlinch>(m_boss));   // 1番目：怯み（一番優先）
 	// ===== ① 逃げる：プレイヤーが近ければ、遠くへワープ =====
 	auto escape = std::make_unique<BTSequence>();
@@ -55,7 +58,7 @@ void BossAI::Initialize() {
 	auto summon = std::make_unique<BTSequence>();
 	summon->AddChild(std::make_unique<BTSetSummonCircle>(m_boss, true));
 	summon->AddChild(std::make_unique<BTWait>(1.0f));
-	summon->AddChild(std::make_unique<BTSummon>(m_boss, 3));
+	summon->AddChild(std::make_unique<BTSummon>(m_boss, 3,5));
 	summon->AddChild(std::make_unique<BTSetSummonCircle>(m_boss, false));
 	summon->AddChild(std::make_unique<BTWait>(0.5f));
 	skills->AddSkill(std::move(summon));

@@ -25,9 +25,10 @@ class Boss;
 class BTSummon : public BTNode
 {
 public:
-	BTSummon(Boss& boss, int count);
+	BTSummon(Boss& boss, int count,int laterCount);
 	Execution Run(float elapsedTime) override;
 private:
 	Boss& m_boss;
 	int m_count;   // 何体呼ぶか
+	int m_laterCount;   // 第2形態から何体呼ぶか
 };
