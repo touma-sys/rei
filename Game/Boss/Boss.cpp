@@ -447,3 +447,17 @@ bool Boss::IsFlinching() {
 void Boss::SetRushing(bool isRushing) {
 	m_isRushing = isRushing;
 }
+
+
+
+/**
+ * @brief 弾（偽物の弾も）を全部消す（プレイヤーの必殺技の演出中に GameScene が呼ぶ）
+ *
+ * @param なし
+ *
+ * @return なし
+ */
+void Boss::ClearBullets() {
+	m_bullets.Clear();
+	m_fakeBullets.Clear();
+}

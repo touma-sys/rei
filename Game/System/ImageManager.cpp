@@ -88,7 +88,9 @@ void ImageManager::LoadAll()
 	Load(L"bg", L"Resources/Textures/gb.jpeg");   //void ImageManager::LoadAll()
 	{
 		Load(L"bg", L"Resources/Textures/gb.jpeg");   // 背景
+		Load(L"player", L"Resources/Textures/player.png");// プレイヤー（4x5）
 		Load(L"player", L"Resources/Textures/player.png");           // プレイヤー（4x5）
+		Load(L"player2", L"Resources/Textures/player_waza.jpeg");
 		Load(L"boss", L"Resources/Textures/boss.png");             // ボスの攻撃（4x4）
 		Load(L"boss2", L"Resources/Textures/boss2.png");            // ボスの状態（4x3）
 		Load(L"chara", L"Resources/Textures/chara.png");            // ガイコツ（4x3）
@@ -96,6 +98,7 @@ void ImageManager::LoadAll()
 		Load(L"effect", L"Resources/Textures/effect.png");           // ボスの弾（4x1）
 		Load(L"ofuda", L"Resources/Textures/ofuda.png");            // お札
 		Load(L"ofuda_spe", L"Resources/Textures/ofuda_spe.png");        // 必殺技のお札
+		Load(L"player_waza", L"Resources/Textures/player_waza.png");    // 必殺技のカットイン（背景は透明）
 		Load(L"summon", L"Resources/Textures/summon.png");           // 召喚の魔法陣
 		Load(L"ground", L"Resources/Textures/ground_100x50.png");    // 地面ブロック（100x50）
 	}

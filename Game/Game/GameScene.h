@@ -17,6 +17,7 @@
 #include"Game/Player/Attack/OfudaManager.h"
 #include"Game/Boss/Boss.h"
 #include"Game/System/Hitstop.h"
+#include"Game/System/SlowMotion.h"
 #include"Game/Player/Attack/SpecialAttack.h"
 #include"Game/Player/Attack/SpecialOfuda.h"
 #include <Game/Enemy/Minions.h>
@@ -42,6 +43,11 @@ private:
 	SpecialAttack m_specialsttack;
 	//SpecialOfuda m_specialOfuda;
 	Hitstop m_hitstop;
+	SlowMotion m_slowMotion;   ///< 必殺技がボスに当たったときのスロー
+	static constexpr float SLOW_TIME  = 0.6f;   ///< スローの時間[秒]
+	static constexpr float SLOW_SCALE = 0.3f;   ///< スロー中の時間の速さ
+
+	bool FindSpecialTarget(Vector2D from, Vector2D& target);   // 必殺技のお札が追いかける、一番近い敵を探す
 	Pause m_pause;
 	// 入力関連
 	int m_key;       ///< 現在のキー情報

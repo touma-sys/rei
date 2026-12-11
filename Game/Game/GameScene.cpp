@@ -94,6 +94,16 @@ void GameScene::Update(float elapsedTime)
 		gameTime = 0.0f;
 	}
 
+	// 必殺技がボスに当たったあとのスロー（本当の時間で減らす）
+	m_slowMotion.Update(elapsedTime);
+	gameTime *= m_slowMotion.GetScale();
+
+	// 必殺技のカットイン中は、必殺技の演出だけ進めて、ほかは全部止める
+	if (m_specialsttack.IsFreezing()) {
+		m_specialsttack.UpdateFreeze(elapsedTime);
+		return;
+	}
+
 	// キー入力の取得
 	m_oldKey = m_key;
 	m_key = GetJoypadInputState(DX_INPUT_KEY_PAD1);
@@ -151,8 +161,22 @@ void GameScene::Update(float elapsedTime)
 		m_boss.OnHitDash(m_player.GetDashCount());
 	}
 
-	m_specialsttack.Update(m_key, m_oldKey, gameTime, m_player.GetPosition(), m_player.GetFacing());
-	m_specialsttack.CheckHit(m_enemy, m_boss);
+	// ===== 必殺技 =====
+	Rect playerRect = m_player.GetRect();
+	Vector2D playerCenter{ playerRect.x + playerRect.width / 2.0f, playerRect.y + playerRect.height / 2.0f };
+	Vector2D specialTarget{};
+	bool hasSpecialTarget = FindSpecialTarget(playerCenter, specialTarget);   // 一番近い敵（ボスは本物だけ）
+	m_specialsttack.Update(m_key, m_oldKey, gameTime, playerCenter, specialTarget, hasSpecialTarget);
+	if (m_specialsttack.CheckHitEnemy(m_enemy)) {
+		m_hitstop.Start(0.05f);
+	}
+	if (m_specialsttack.CheckHitBoss(m_boss)) {
+		m_slowMotion.Start(SLOW_TIME, SLOW_SCALE);   // ボスに当たったらスロー
+	}
+	// 演出中は、ボスの弾を全部消す
+	if (m_specialsttack.IsProtecting()) {
+		m_boss.ClearBullets();
+	}
 	m_boss.Update(gameTime, m_player.GetPosition(), m_stage.GetGroundY());
 
 	// ===== 召喚された雑魚への攻撃 =====
@@ -179,7 +203,9 @@ void GameScene::Update(float elapsedTime)
 		}
 
 		// 必殺技
-		m_specialsttack.CheckHit(minion, m_boss);
+		if (m_specialsttack.CheckHitEnemy(minion)) {
+			m_hitstop.Start(0.05f);
+		}
 	}
 
 	// ===== プレイヤーが敵にぶつかったらダメージ（ダッシュ中は攻撃なので受けない） =====
@@ -203,13 +229,13 @@ void GameScene::Update(float elapsedTime)
 			isTouched = true;
 		}
 
-		if (isTouched) {
+		if (isTouched && !m_specialsttack.IsProtecting()) {   // 必殺技の演出中は無敵
 			m_player.TakeDamage(1);
 		}
 	}
 
 	// ===== ボスの弾に当たったらダメージ =====
-	if (m_boss.HitBullet(m_player.GetRect())) {
+	if (m_boss.HitBullet(m_player.GetRect()) && !m_specialsttack.IsProtecting()) {   // 必殺技の演出中は無敵
 		m_player.TakeDamage(1);
 	}
 
@@ -244,11 +270,11 @@ void GameScene::Render()
 	m_player.Render();
 	m_OfudaManager.Render();
 	m_pause.Render();
-	m_specialsttack.Render();
 	if (m_isHit) {
 		DrawString(10, 40, L"HIT", GetColor(255, 255, 0));
 	}
 	m_boss.Render();
+	m_specialsttack.Render();   // 必殺技はボスより手前に描く（カットインが一番上）
 
 	// ゲームオーバー
 	if (!m_player.IsAlive()) {
@@ -272,4 +298,50 @@ void GameScene::Finalize()
 {
 	// ゲームの終了処理
 
+}
+
+
+
+/**
+ * @brief 必殺技のお札が追いかける、一番近い敵を探す（幽霊・雑魚・ボス。ボスは本物だけ）
+ *
+ * @param[in]  from   ここから一番近い敵を探す（プレイヤーの中心）
+ * @param[out] target 見つかった敵の中心
+ *
+ * @return true：見つかった / false：敵がいない
+ */
+bool GameScene::FindSpecialTarget(Vector2D from, Vector2D& target) {
+	bool  isFound = false;
+	float nearest = 0.0f;   // 今まで見つけた中で一番近い距離（の2乗）
+
+	// 四角の中心までの距離を調べて、一番近ければ覚える
+	auto check = [&](Rect rect) {
+		Vector2D center{ rect.x + rect.width / 2.0f, rect.y + rect.height / 2.0f };
+		float dx = center.x - from.x;
+		float dy = center.y - from.y;
+		float distance = dx * dx + dy * dy;   // 比べるだけなので、ルートはいらない
+		if (!isFound || distance < nearest) {
+			isFound = true;
+			nearest = distance;
+			target = center;
+		}
+	};
+
+	// 幽霊
+	if (m_enemy.IsAlive()) {
+		check(m_enemy.GetRect());
+	}
+	// 召喚された雑魚
+	for (int i = 0; i < Minions::MAX_MINIONS; i++) {
+		Enemy& minion = m_boss.GetMinion(i);
+		if (minion.IsAlive()) {
+			check(minion.GetRect());
+		}
+	}
+	// ボス（本物だけ。形態の切りかわり中は狙わない）
+	if (m_boss.IsAlive() && !m_boss.IsChangingPhase()) {
+		check(m_boss.GetRect());
+	}
+
+	return isFound;
 }

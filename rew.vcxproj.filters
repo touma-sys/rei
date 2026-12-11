@@ -112,6 +112,9 @@
     <ClCompile Include="Game\System\Hitstop.cpp">
       <Filter>Game\System</Filter>
     </ClCompile>
+    <ClCompile Include="Game\System\SlowMotion.cpp">
+      <Filter>Game\System</Filter>
+    </ClCompile>
     <ClCompile Include="Game\Stage\Stage.cpp">
       <Filter>Game\Stage</Filter>
     </ClCompile>
@@ -263,6 +266,9 @@
       <Filter>Game\Player\Attack</Filter>
     </ClInclude>
     <ClInclude Include="Game\System\Hitstop.h">
+      <Filter>Game\System</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\System\SlowMotion.h">
       <Filter>Game\System</Filter>
     </ClInclude>
     <ClInclude Include="Game\Stage\Stage.h">
@@ -437,6 +443,9 @@
       <Filter>Resources\Textures</Filter>
     </Image>
     <Image Include="Resources\Textures\boss3.jpeg">
+      <Filter>Resources\Textures</Filter>
+    </Image>
+    <Image Include="Resources\Textures\player_waza.jpeg">
       <Filter>Resources\Textures</Filter>
     </Image>
   </ItemGroup>

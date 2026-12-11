@@ -67,6 +67,7 @@ public:
 
 	// ===== 分身（第2形態から） =====
 	void SpawnClones();   // 偽物を出す（第2形態からだけ。BTSpawnClones が呼ぶ）
+	void ClearBullets();  // 弾（偽物の弾も）を全部消す（プレイヤーの必殺技の演出中）
 
 	// ===== 大技（第3形態） =====
 	static constexpr int ULT_NONE = 0, ULT_CHARGE = 1, ULT_FLASH = 2, ULT_TIRED = 3;   // 大技の段階
