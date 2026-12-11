@@ -34,7 +34,7 @@ private:
 		Vector2D velocity;
 		bool isActive;
 	};
-	static constexpr int MAX_BULLETS = 200;   // 同時に出せる弾の数
+	static constexpr int MAX_BULLETS = 400;   // 同時に出せる弾の数（第3形態は弾が倍になるので多め）
 	static constexpr float RADIUS = 10.0f;     // 弾の大きさ
 	Bullet m_bullets[MAX_BULLETS];
 };

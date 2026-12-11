@@ -49,6 +49,7 @@ public:
 	bool IsAlive();                // 生きているか
 	bool IsInvincible();           // 無敵中か
 	bool IsFlinching();            // 怯み中か（ノックバックで後ろに下がっている間）
+	void TakeUltimateDamage();     // 大技を受ける（体力2以上なら1に、体力1ならやられる。無敵中でも受ける）
 	int  GetHP();                  // 今の体力
 private:
 	static constexpr float RADIUS = 14.0f;//プレイヤーの大きさ

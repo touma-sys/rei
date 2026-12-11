@@ -368,3 +368,30 @@ void Player::UpdateAnimationState() {
 	case ANIM_DAMAGE: m_animation.Play(ANIM_DAMAGE, 4, 0.10f,  false); break;   // 被ダメージ：1回だけ
 	}
 }
+
+
+
+/**
+ * @brief 大技を受ける（体力2以上なら1に、体力1なら0にする。無敵中でも受ける）
+ *
+ * @param なし
+ *
+ * @return なし
+ */
+void Player::TakeUltimateDamage() {
+	if (m_hp <= 0) {
+		return;
+	}
+
+	if (m_hp > 1) {
+		m_hp = 1;   // ミリで耐える
+	}
+	else {
+		m_hp = 0;   // 体力1ならやられる
+	}
+
+	m_invincibleTimer = INVINCIBLE_TIME;              // しばらく無敵
+	m_flinching.Start(m_facing);                      // 後ろに下がる
+	m_velocity.y = -PlayerFlinching::KNOCKBACK_JUMP;  // 少し浮く
+	m_isGrounded = false;
+}

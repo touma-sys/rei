@@ -20,6 +20,7 @@
 #include "BossAI.h"
 #include "Actions/BossFlinching.h"
 #include "BossPhase.h"
+#include "BossClones.h"
 // クラスの定義 ===========================================================
 /**
  * @brief ボスの「体」。位置・体力・弾・雑魚・予兆の表示を持ち、行動クラスが使う窓口の関数を用意する
@@ -62,7 +63,26 @@ public:
 	// 突撃用の窓口
 	void SetRushing(bool isRushing);   // 突撃中かを切りかえる（BTRush が呼ぶ）
 	bool HitBullet(Rect target);
-	bool IsChangingPhase();   // 今、形態が切りかわっている途中か（ツリーのノードが聞く）  ← 追加
+	bool IsChangingPhase();   // 今、形態が切りかわっている途中か（ツリーのノードが聞く）
+
+	// ===== 分身（第2形態から） =====
+	void SpawnClones();   // 偽物を出す（第2形態からだけ。BTSpawnClones が呼ぶ）
+
+	// ===== 大技（第3形態） =====
+	static constexpr int ULT_NONE = 0, ULT_CHARGE = 1, ULT_FLASH = 2, ULT_TIRED = 3;   // 大技の段階
+	static constexpr float ULT_CHARGE_TIME = 3.0f;   // 溜めの時間[秒]
+	static constexpr float ULT_FLASH_TIME  = 0.3f;   // 全画面攻撃の光の時間[秒]
+	static constexpr float ULT_TIRED_TIME  = 2.0f;   // 大技のあと疲れて止まる時間[秒]
+	static constexpr int   ULT_HP = 3;               // 体力がこれ以下になったら大技
+	static constexpr float SAFE_X = 200.0f;          // 安全地帯の中心X（遊びながら調整）
+	static constexpr float SAFE_Y = 560.0f;          // 安全地帯の中心Y（地面の近く）
+	static constexpr float SAFE_RADIUS = 90.0f;      // 安全地帯の半径
+
+	bool CanUseUltimate();                  // 大技を使えるか（BTUltimate が聞く）
+	void SetUltimateState(int state);       // 大技の段階を切りかえる（BTUltimate が呼ぶ）
+	void FireUltimate();                    // 全画面攻撃を出す（BTUltimate が呼ぶ）
+	bool ConsumeUltimateHit();              // 全画面攻撃が出たか（GameScene が受け取る。1回受け取ったら消える）
+	bool IsInSafeZone(Vector2D position);   // その位置が安全地帯の中か
 private:
 	Vector2D m_Bossposition; // ボスの位置
 	bool m_isAlive;          // 生きているか
@@ -102,4 +122,13 @@ private:
 	float m_fallSpeed = 0.0f;   // 今の落ちる速さ
 	float m_floatY = 0.0f;      // 浮き上がって戻る高さ（崩れ始めたときの高さ）
 	bool  m_isRising = false;   // 元の高さまで浮き上がっている途中か
+
+	// ===== 分身 =====
+	BossClones  m_clones;        // 偽物
+	BossBullets m_fakeBullets;   // 偽物の弾（当たり判定なし）
+
+	// ===== 大技 =====
+	int   m_ultState = ULT_NONE;     // 大技の段階
+	float m_ultTime = 0.0f;          // 今の段階になってからの時間（演出用）
+	bool  m_ultHitPending = false;   // 全画面攻撃が出たか（GameScene に知らせる）
 };

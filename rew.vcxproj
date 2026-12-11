@@ -156,8 +156,13 @@
     <ClCompile Include="Game\Boss\Actions\BTWarp.cpp" />
     <ClCompile Include="Game\Boss\Actions\BTWarpSign.cpp" />
     <ClCompile Include="Game\Boss\Boss.cpp" />
+    <ClCompile Include="Game\Boss\BossPhaseAndRender.cpp" />
     <ClCompile Include="Game\Boss\BossAI.cpp" />
     <ClCompile Include="Game\Boss\BossPhase.cpp" />
+    <ClCompile Include="Game\Boss\BossClones.cpp" />
+    <ClCompile Include="Game\Boss\Actions\BTSpawnClones.cpp" />
+    <ClCompile Include="Game\Boss\Actions\BTWaitByPhase.cpp" />
+    <ClCompile Include="Game\Boss\Actions\BTUltimate.cpp" />
     <ClCompile Include="Game\Boss\BTFlinch.cpp" />
     <ClCompile Include="Game\Boss\BossBullets.cpp" />
     <ClCompile Include="Game\Boss\Core\BTIsPlayerNear.cpp" />
@@ -210,6 +215,10 @@
     <ClInclude Include="Game\Boss\Boss.h" />
     <ClInclude Include="Game\Boss\BossAI.h" />
     <ClInclude Include="Game\Boss\BossPhase.h" />
+    <ClInclude Include="Game\Boss\BossClones.h" />
+    <ClInclude Include="Game\Boss\Actions\BTSpawnClones.h" />
+    <ClInclude Include="Game\Boss\Actions\BTWaitByPhase.h" />
+    <ClInclude Include="Game\Boss\Actions\BTUltimate.h" />
     <ClInclude Include="Game\Boss\BTFlinch.h" />
     <ClInclude Include="Game\Boss\BossBullets.h" />
     <ClInclude Include="Game\Boss\Core\BTIsPlayerNear.h" />

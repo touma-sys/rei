@@ -127,6 +127,9 @@
     <ClCompile Include="Game\Boss\Boss.cpp">
       <Filter>Game\Boss</Filter>
     </ClCompile>
+    <ClCompile Include="Game\Boss\BossPhaseAndRender.cpp">
+      <Filter>Game\Boss</Filter>
+    </ClCompile>
     <ClCompile Include="Game\Boss\BossAI.cpp">
       <Filter>Game\Boss</Filter>
     </ClCompile>
@@ -220,6 +223,18 @@
     </ClCompile>
     <ClCompile Include="Game\Boss\BossPhase.cpp">
       <Filter>Game\Boss</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Boss\BossClones.cpp">
+      <Filter>Game\Boss</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Boss\Actions\BTSpawnClones.cpp">
+      <Filter>Game\Boss\Actions</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Boss\Actions\BTWaitByPhase.cpp">
+      <Filter>Game\Boss\Actions</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Boss\Actions\BTUltimate.cpp">
+      <Filter>Game\Boss\Actions</Filter>
     </ClCompile>
     <ClCompile Include="Game\Boss\Actions\BTPhaseChange.cpp">
       <Filter>Game\Boss\Actions</Filter>
@@ -367,6 +382,18 @@
     </ClInclude>
     <ClInclude Include="Game\Boss\BossPhase.h">
       <Filter>Game\Boss</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Boss\BossClones.h">
+      <Filter>Game\Boss</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Boss\Actions\BTSpawnClones.h">
+      <Filter>Game\Boss\Actions</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Boss\Actions\BTWaitByPhase.h">
+      <Filter>Game\Boss\Actions</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Boss\Actions\BTUltimate.h">
+      <Filter>Game\Boss\Actions</Filter>
     </ClInclude>
     <ClInclude Include="Game\Boss\Actions\BTPhaseChange.h">
       <Filter>Game\Boss\Actions</Filter>

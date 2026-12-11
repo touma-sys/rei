@@ -15,6 +15,9 @@
 #include <memory>
 #include "Game/Boss/Actions/BossFlinching.h"
 #include "Game/Boss/Actions/BTPhaseChange.h"
+#include "Game/Boss/Actions/BTSpawnClones.h"
+#include "Game/Boss/Actions/BTWaitByPhase.h"
+#include "Game/Boss/Actions/BTUltimate.h"
 
 #include "BTFlinch.h"
 
@@ -42,14 +45,13 @@ BossAI::BossAI(Boss& boss)
  * @return なし
  */
 void BossAI::Initialize() {
-	m_root.AddChild(std::make_unique<BTPhaseChange>(m_boss));   // 0番目：形態の切りかわり（一番優先）
-	m_root.AddChild(std::make_unique<BTFlinch>(m_boss));   // 1番目：怯み（一番優先）
 	// ===== ① 逃げる：プレイヤーが近ければ、遠くへワープ =====
 	auto escape = std::make_unique<BTSequence>();
 	escape->AddChild(std::make_unique<BTIsPlayerNear>(m_boss, 300.0f));
 	escape->AddChild(std::make_unique<BTWarpSign>(m_boss));
 	escape->AddChild(std::make_unique<BTWait>(0.8f));
 	escape->AddChild(std::make_unique<BTWarp>(m_boss));
+	escape->AddChild(std::make_unique<BTSpawnClones>(m_boss));   // 第2形態から：ワープしたら偽物を出す
 
 	// ===== ② 攻撃：3つの技（0:召喚 1:弾幕 2:突撃 の順で入れる） =====
 	auto skills = std::make_unique<BTRandomSkill>(m_boss);
@@ -84,7 +86,7 @@ void BossAI::Initialize() {
 		skills->AddSkill(std::move(rush));                     
 
 	auto attack = std::make_unique<BTSequence>();
-	attack->AddChild(std::make_unique<BTWait>(1.0f));   // 休む
+	attack->AddChild(std::make_unique<BTWaitByPhase>(m_boss, 1.0f, 0.4f));   // 休む（第3形態は0.4秒）
 	attack->AddChild(std::move(skills));                // 技を選んで実行
 
 	// ===== 通常の流れ：逃げる → ダメなら攻撃 =====
@@ -92,8 +94,11 @@ void BossAI::Initialize() {
 	normal->AddChild(std::move(escape));
 	normal->AddChild(std::move(attack));
 
-	// ===== 一番上：怯み → 怯んでいなければ通常の流れ =====
-	m_root.AddChild(std::move(normal));
+	// ===== 一番上：切りかわり → 大技 → 怯み → 通常の流れ（上ほど優先） =====
+	m_root.AddChild(std::make_unique<BTPhaseChange>(m_boss));   // 形態の切りかわり中は止める
+	m_root.AddChild(std::make_unique<BTUltimate>(m_boss));      // 第3形態で体力が少なくなったら大技
+	m_root.AddChild(std::make_unique<BTFlinch>(m_boss));        // 怯み中は止める
+	m_root.AddChild(std::move(normal));                         // 通常の流れ
 }
 
 

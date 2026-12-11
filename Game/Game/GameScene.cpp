@@ -212,6 +212,15 @@ void GameScene::Update(float elapsedTime)
 	if (m_boss.HitBullet(m_player.GetRect())) {
 		m_player.TakeDamage(1);
 	}
+
+	// ===== ボスの大技：安全地帯にいなければ、体力を1に（体力1ならやられる） =====
+	if (m_boss.ConsumeUltimateHit()) {
+		Rect playerRect = m_player.GetRect();
+		Vector2D playerCenter{ playerRect.x + playerRect.width / 2.0f, playerRect.y + playerRect.height / 2.0f };
+		if (!m_boss.IsInSafeZone(playerCenter)) {
+			m_player.TakeUltimateDamage();
+		}
+	}
 }
 
 
