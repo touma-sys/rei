@@ -13,6 +13,7 @@
 #include "Game.h"
 #include "Screen.h"
 #include "Game/System/ImageManager.h"
+#include "Game/System/FontManager.h"
 
 
 
@@ -101,4 +102,6 @@ void Game::Finalize()
 
 	// 画像を全部片づける（場面の片づけが終わってから）
 	ImageManager::GetInstance().Clear();
+	// フォントも全部片づける
+	FontManager::GetInstance().Clear();
 }

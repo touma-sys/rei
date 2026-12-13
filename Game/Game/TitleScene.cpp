@@ -8,23 +8,50 @@
  * @date   2026/12/10
  */
 
+// ヘッダファイルの読み込み ===============================================
 #include "pch.h"
 #include "TitleScene.h"
+#include "Game/System/ImageManager.h"
+#include "Game/System/FontManager.h"
+#include <cmath>
+#include <cwchar>
 
 
+
+
+// 定数の定義 =============================================================
+namespace
+{
+	const wchar_t* const GAME_TITLE = L"タイトル名";              // ゲームの名前（決まったらここを変える）
+	const wchar_t* const SUB_TITLE  = L"― 霊力で祓う2Dアクション ―";
+	const wchar_t* const MENU_TEXT[] = { L"ボス戦", L"チュートリアル" };
+}
+
+
+
+
+// メンバ関数の定義 =======================================================
 /**
  * @brief デフォルトコンストラクタ
  *
  * @param なし
  */
-TitleScene::TitleScene() 
-: m_key{ 0 }
-, m_oldKey{ 0 }
+TitleScene::TitleScene()
+	: m_spirits{}
+	, m_key{ 0 }
+	, m_oldKey{ 0 }
+	, m_select{ MENU_BOSS }
+	, m_time{ 0.0f }
+	, m_isDecided{ false }
+	, m_fadeOut{ 0.0f }
+	, m_decided{ SceneType::None }
 {
 }
 
+
+
 /**
- * @brief 初期化処理（今のキーの状態を覚えておく）
+ * @brief 初期化処理（今のキーの状態を覚えて、光の粒をばらまく）
  *
  * @param なし
  *
@@ -33,37 +60,179 @@ TitleScene::TitleScene()
 void TitleScene::Initialize() {
 	m_key = GetJoypadInputState(DX_INPUT_KEY_PAD1);
 	m_oldKey = m_key;
+
+	for (Spirit& spirit : m_spirits) {
+		spirit.x = (float)GetRand(Screen::WIDTH);
+		spirit.y = (float)GetRand(Screen::HEIGHT);
+		spirit.speed = 20.0f + GetRand(40);
+		spirit.size = 2.0f + GetRand(30) / 10.0f;
+		spirit.phase = GetRand(628) / 100.0f;
+	}
 }
 
+
+
 /**
- * @brief 更新処理（スペースキーを押した瞬間にゲームへ）
+ * @brief 更新処理（↑↓でメニューを選んで、スペースキーで決定）
  *
  * @param[in] elapsedTime 前のフレームからの経過時間[秒]
  *
  * @return なし
  */
 void TitleScene::Update(float elapsedTime) {
+	m_time += elapsedTime;
+
+	// 光の粒：ゆっくり上がっていき、上まで行ったら下から出直す
+	for (Spirit& spirit : m_spirits) {
+		spirit.y -= spirit.speed * elapsedTime;
+		if (spirit.y < -10.0f) {
+			spirit.y = Screen::HEIGHT + 10.0f;
+			spirit.x = (float)GetRand(Screen::WIDTH);
+		}
+	}
+
+	// 決定したあと：暗くなりきったら、次の場面へ
+	if (m_isDecided) {
+		m_fadeOut += elapsedTime;
+		if (m_fadeOut >= FADE_OUT_TIME) {
+			m_nextScene = m_decided;
+		}
+		return;
+	}
+
 	m_oldKey = m_key;
 	m_key = GetJoypadInputState(DX_INPUT_KEY_PAD1);
 
-	bool pressNow = (m_key & PAD_INPUT_10) != 0;      // スペースキー
+	// ↑↓：選ぶメニューを変える（端まで行ったら反対の端へ）
+	if ((m_key & PAD_INPUT_UP) && !(m_oldKey & PAD_INPUT_UP)) {
+		m_select = (m_select + MENU_COUNT - 1) % MENU_COUNT;
+	}
+	if ((m_key & PAD_INPUT_DOWN) && !(m_oldKey & PAD_INPUT_DOWN)) {
+		m_select = (m_select + 1) % MENU_COUNT;
+	}
+
+	// スペースキー：決定（明るくなりきってから受けつける）
+	bool pressNow = (m_key & PAD_INPUT_10) != 0;
 	bool pressBefore = (m_oldKey & PAD_INPUT_10) != 0;
-	if (pressNow && !pressBefore) {
-		m_nextScene = SceneType::Game;   // 次はゲームへ
+	if (pressNow && !pressBefore && m_time >= FADE_IN_TIME) {
+		m_isDecided = true;
+		m_decided = (m_select == MENU_BOSS) ? SceneType::Game : SceneType::Tutorial;
 	}
 }
 
+
+
 /**
- * @brief 描画処理（タイトルと操作の説明を表示する）
+ * @brief 描画処理（背景・光の粒・巫女の絵・ゲーム名・メニュー・フェード）
  *
  * @param なし
  *
  * @return なし
  */
 void TitleScene::Render() {
-	DrawString(Screen::CENTER_X - 100, Screen::CENTER_Y - 50, L"タイトル名", GetColor(123, 123, 123));
-	DrawString(Screen::CENTER_X - 120, Screen::CENTER_Y + 50, L"スペースキーでスタート", GetColor(123, 123, 123));
+	// 背景（少し暗くする）
+	int bgImage = ImageManager::GetInstance().Get(L"bg");
+	DrawExtendGraph(0, 0, Screen::WIDTH, Screen::HEIGHT, bgImage, FALSE);
+	SetDrawBlendMode(DX_BLENDMODE_ALPHA, 110);
+	DrawBox(0, 0, Screen::WIDTH, Screen::HEIGHT, GetColor(10, 0, 30), TRUE);
+	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+
+	RenderSpirits();
+
+	// 巫女の絵（右側。ゆっくり上下にゆれる）
+	int artHandle = ImageManager::GetInstance().Get(L"player_waza");
+	int artY = 390 + (int)(8.0f * std::sin(m_time * 1.5f));
+	DrawRotaGraph(960, artY, 0.92, 0.0, artHandle, TRUE);
+
+	// ゲーム名（影 → 金色）
+	int titleFont = FontManager::GetInstance().Get(88, 8);
+	DrawStringToHandle(106, 156, GAME_TITLE, GetColor(0, 0, 0), titleFont);
+	DrawStringToHandle(100, 150, GAME_TITLE, GetColor(255, 225, 140), titleFont);
+	DrawStringToHandle(110, 260, SUB_TITLE, GetColor(220, 210, 255), FontManager::GetInstance().Get(26, 4));
+
+	RenderMenu();
+
+	// 黒からふわっと明るくなる・決定したら暗くなる
+	float black = 0.0f;
+	if (m_time < FADE_IN_TIME) {
+		black = 1.0f - m_time / FADE_IN_TIME;
+	}
+	if (m_isDecided) {
+		black = m_fadeOut / FADE_OUT_TIME;
+	}
+	if (black > 0.0f) {
+		if (black > 1.0f) {
+			black = 1.0f;
+		}
+		SetDrawBlendMode(DX_BLENDMODE_ALPHA, (int)(255.0f * black));
+		DrawBox(0, 0, Screen::WIDTH, Screen::HEIGHT, GetColor(0, 0, 0), TRUE);
+		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+	}
 }
+
+
+
+/**
+ * @brief 背景で浮かんでいく光の粒を描く（加算合成でぼんやり光らせる）
+ *
+ * @param なし
+ *
+ * @return なし
+ */
+void TitleScene::RenderSpirits() {
+	SetDrawBlendMode(DX_BLENDMODE_ADD, 120);
+	for (const Spirit& spirit : m_spirits) {
+		float x = spirit.x + 12.0f * std::sin(m_time * 1.2f + spirit.phase);   // 左右にゆらゆら
+		DrawCircleAA(x, spirit.y, spirit.size * 3.0f, 16, GetColor(60, 90, 160), TRUE);   // まわりのぼんやりした光
+		DrawCircleAA(x, spirit.y, spirit.size, 16, GetColor(180, 220, 255), TRUE);        // 真ん中
+	}
+	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+}
+
+
+
+/**
+ * @brief メニューを描く（選んでいるものは黄色の帯と ▶ で目立たせる）
+ *
+ * @param なし
+ *
+ * @return なし
+ */
+void TitleScene::RenderMenu() {
+	constexpr int MENU_X = 150;
+	constexpr int MENU_Y = 400;
+	constexpr int MENU_SPACE = 64;
+	int font = FontManager::GetInstance().Get(34, 5);
+	unsigned int yellow = GetColor(255, 230, 80);
+
+	for (int i = 0; i < MENU_COUNT; i++) {
+		int y = MENU_Y + i * MENU_SPACE;
+		if (i == m_select) {
+			// 帯（左から右へだんだん透明になる）
+			for (int k = 0; k < 10; k++) {
+				SetDrawBlendMode(DX_BLENDMODE_ALPHA, 90 - k * 9);
+				DrawBox(MENU_X - 30 + k * 34, y - 8, MENU_X + 4 + k * 34, y + 44, yellow, TRUE);
+			}
+			SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+			// ▶ は少しだけ左右に動く
+			int arrowX = MENU_X - 30 + (int)(4.0f * std::sin(m_time * 6.0f));
+			DrawStringToHandle(arrowX, y, L"▶", yellow, font);
+			DrawStringToHandle(MENU_X + 14, y, MENU_TEXT[i], yellow, font);
+		}
+		else {
+			DrawStringToHandle(MENU_X + 14, y, MENU_TEXT[i], GetColor(170, 170, 190), font);
+		}
+	}
+
+	// 操作のヒント（ゆっくり点滅）
+	int alpha = 140 + (int)(100.0f * std::sin(m_time * 3.0f));
+	SetDrawBlendMode(DX_BLENDMODE_ALPHA, alpha);
+	DrawStringToHandle(MENU_X, MENU_Y + MENU_COUNT * MENU_SPACE + 40, L"↑↓：選ぶ　スペース：決定",
+		GetColor(255, 255, 255), FontManager::GetInstance().Get(22, 3));
+	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+}
+
+
 
 /**
  * @brief 終了処理
@@ -73,5 +242,4 @@ void TitleScene::Render() {
  * @return なし
  */
 void TitleScene::Finalize() {
-
 }

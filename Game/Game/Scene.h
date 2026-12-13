@@ -16,6 +16,7 @@ enum class SceneType
 	None,       // 切りかえない
 	Title,      // タイトル
 	Game,       // ゲーム
+	Tutorial,   // チュートリアル
 	GameClear,  // リザルト（クリア）
 	GameOver,   // リザルト（負け）
 };

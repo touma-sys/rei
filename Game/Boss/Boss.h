@@ -37,6 +37,8 @@ public:
 	// 描画処理
 	void Render() ;
 	int GetPhase();   // 今何形態目か（1〜3）（ツリーのノードが聞く）
+	int GetHP();      // 今の体力（HUD の体力バー）
+	int GetMaxHP();   // 1つの形態の体力（HUD の体力バー）
 	Rect GetRect();
 	void TakeDamage(int damage);
 	bool IsAlive();

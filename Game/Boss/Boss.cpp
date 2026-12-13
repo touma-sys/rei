@@ -461,3 +461,29 @@ void Boss::ClearBullets() {
 	m_bullets.Clear();
 	m_fakeBullets.Clear();
 }
+
+
+
+/**
+ * @brief 今の体力を取得する
+ *
+ * @param なし
+ *
+ * @return 今の体力
+ */
+int Boss::GetHP() {
+	return m_BossHP;
+}
+
+
+
+/**
+ * @brief 1つの形態の体力を取得する
+ *
+ * @param なし
+ *
+ * @return 1つの形態の体力
+ */
+int Boss::GetMaxHP() {
+	return MAX_HP;
+}

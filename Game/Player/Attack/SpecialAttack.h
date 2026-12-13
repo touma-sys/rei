@@ -43,6 +43,7 @@ public:
 	void UpdateFreeze(float elapsedTime);   // カットイン中の更新（GameScene が本当の時間で呼ぶ）
 	bool IsFreezing();                      // カットイン中か（GameScene はこの間ほかを止める）
 	bool IsProtecting();                    // 演出中か（この間プレイヤーは無敵・敵の弾が消える）
+	bool IsReady();                         // 今使えるか（HUD に出す）
 
 	// 描画処理
 	void Render();

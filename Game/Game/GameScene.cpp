@@ -14,6 +14,7 @@
 
 #include "Screen.h"
 #include "Game/System/ImageManager.h"
+#include "ResultData.h"
 
 
 
@@ -29,6 +30,9 @@ GameScene::GameScene()
 	, m_oldKey{ 0 }
 	, m_isHit{ 0 }
 	, m_endTimer{0}
+	, m_playTime{ 0.0f }
+	, m_specialCount{ 0 }
+	, m_wasProtecting{ false }
 {
 	
 }
@@ -66,14 +70,30 @@ void GameScene::Initialize()
  */
 void GameScene::Update(float elapsedTime)
 {
-	m_pause.Update();
+	// ===== ポーズ（開いている間は、ゲームを止める） =====
+	m_pause.Update(elapsedTime);
+	switch (m_pause.GetAction()) {
+	case Pause::ACTION_RETRY:
+		m_nextScene = SceneType::Game;    // ボス戦を最初から
+		return;
+	case Pause::ACTION_TITLE:
+		m_nextScene = SceneType::Title;   // タイトルへ
+		return;
+	}
 	if (m_pause.IsPaused()) {
 		return;
 	}
+
+	// HUD（ボスの体力バーをなめらかに動かす）
+	m_hud.Update(elapsedTime, m_boss);
+
 	// ゲームオーバーなら止める
 	if (!m_player.IsAlive()) {
 		m_endTimer += elapsedTime;
 		if (m_endTimer >= 2.0f) {          // 2秒こえたら
+			// 結果を書いてから、リザルトへ
+			ResultData::GetInstance().Set(false, m_playTime,
+				m_player.GetMaxHP() - m_player.GetHP(), m_specialCount, m_boss.GetPhase());
 			m_nextScene = SceneType::GameOver;   // メモを書く
 	
 		}
@@ -83,11 +103,16 @@ void GameScene::Update(float elapsedTime)
 		m_boss.Update(elapsedTime, m_player.GetPosition(), m_stage.GetGroundY());   // 撃破のアニメーションを進める
 		m_endTimer += elapsedTime;
 		if (m_endTimer >= 2.0f) {          // 2秒こえたら
+			// 結果を書いてから、リザルトへ
+			ResultData::GetInstance().Set(true, m_playTime,
+				m_player.GetMaxHP() - m_player.GetHP(), m_specialCount, m_boss.GetPhase());
 			m_nextScene = SceneType::GameClear;   // メモを書く
 
 		}
 		return;
 	}
+	m_playTime += elapsedTime;   // タイム（ポーズ中・終わったあとは数えない）
+
 	m_hitstop.Update(elapsedTime);
 	float gameTime = elapsedTime;   // ふだんは本当の時間
 	if (m_hitstop.IsStopping()) {
@@ -167,6 +192,11 @@ void GameScene::Update(float elapsedTime)
 	Vector2D specialTarget{};
 	bool hasSpecialTarget = FindSpecialTarget(playerCenter, specialTarget);   // 一番近い敵（ボスは本物だけ）
 	m_specialsttack.Update(m_key, m_oldKey, gameTime, playerCenter, specialTarget, hasSpecialTarget);
+	// 演出が始まった瞬間＝必殺技を使った（リザルトのランクに使う）
+	if (m_specialsttack.IsProtecting() && !m_wasProtecting) {
+		m_specialCount++;
+	}
+	m_wasProtecting = m_specialsttack.IsProtecting();
 	if (m_specialsttack.CheckHitEnemy(m_enemy)) {
 		m_hitstop.Start(0.05f);
 	}
@@ -269,20 +299,22 @@ void GameScene::Render()
 	m_enemy.Render();
 	m_player.Render();
 	m_OfudaManager.Render();
-	m_pause.Render();
-	if (m_isHit) {
-		DrawString(10, 40, L"HIT", GetColor(255, 255, 0));
-	}
 	m_boss.Render();
+	// HUD（体力・ボスの体力バー・必殺技・タイム）
+	m_hud.Render(m_player, m_boss, m_specialsttack, m_playTime);
+
 	m_specialsttack.Render();   // 必殺技はボスより手前に描く（カットインが一番上）
 
-	// ゲームオーバー
+	// 終わったときの文字（2秒たったらリザルトへ）
 	if (!m_player.IsAlive()) {
-		DrawString(Screen::CENTER_X - 50, Screen::CENTER_Y, L"GAME OVER", GetColor(255, 80, 80));
+		m_hud.RenderCenterMessage(L"やられた…", GetColor(230, 60, 70));
 	}
-	if (!m_boss.IsAlive()) {
-		DrawString(Screen::CENTER_X - 50, Screen::CENTER_Y, L"GAME GameClear", GetColor(255, 80, 80));
+	else if (!m_boss.IsAlive()) {
+		m_hud.RenderCenterMessage(L"討伐！", GetColor(255, 225, 140));
 	}
+
+	// ポーズ画面（一番上に描く）
+	m_pause.Render();
 }
 
 
@@ -297,6 +329,7 @@ void GameScene::Render()
 void GameScene::Finalize()
 {
 	// ゲームの終了処理
+	m_pause.Finalize();
 
 }
 

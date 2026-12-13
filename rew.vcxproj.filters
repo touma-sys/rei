@@ -112,6 +112,9 @@
     <ClCompile Include="Game\System\Hitstop.cpp">
       <Filter>Game\System</Filter>
     </ClCompile>
+    <ClCompile Include="Game\System\FontManager.cpp">
+      <Filter>Game\System</Filter>
+    </ClCompile>
     <ClCompile Include="Game\System\SlowMotion.cpp">
       <Filter>Game\System</Filter>
     </ClCompile>
@@ -194,16 +197,31 @@
     <ClCompile Include="Game\Enemy\Minion.cpp">
       <Filter>Game\Enemy</Filter>
     </ClCompile>
+    <ClCompile Include="Game\Enemy\TutorialGhost.cpp">
+      <Filter>Game\Enemy</Filter>
+    </ClCompile>
     <ClCompile Include="Game\Game\ResultScene.cpp">
       <Filter>Game\Game</Filter>
     </ClCompile>
     <ClCompile Include="Game\Game\TitleScene.cpp">
       <Filter>Game\Game</Filter>
     </ClCompile>
+    <ClCompile Include="Game\Game\TutorialScene.cpp">
+      <Filter>Game\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Game\TutorialGuide.cpp">
+      <Filter>Game\Game</Filter>
+    </ClCompile>
     <ClCompile Include="Game\Game\SceneManager.cpp">
       <Filter>Game\Game</Filter>
     </ClCompile>
     <ClCompile Include="Game\Game\GameScene.cpp">
+      <Filter>Game\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Game\GameHUD.cpp">
+      <Filter>Game\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Game\ResultData.cpp">
       <Filter>Game\Game</Filter>
     </ClCompile>
     <ClCompile Include="Game\System\Pause.cpp">
@@ -266,6 +284,9 @@
       <Filter>Game\Player\Attack</Filter>
     </ClInclude>
     <ClInclude Include="Game\System\Hitstop.h">
+      <Filter>Game\System</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\System\FontManager.h">
       <Filter>Game\System</Filter>
     </ClInclude>
     <ClInclude Include="Game\System\SlowMotion.h">
@@ -353,6 +374,9 @@
     <ClInclude Include="Game\Enemy\Minion.h">
       <Filter>Game\Enemy</Filter>
     </ClInclude>
+    <ClInclude Include="Game\Enemy\TutorialGhost.h">
+      <Filter>Game\Enemy</Filter>
+    </ClInclude>
     <ClInclude Include="Game\Game\Scene.h">
       <Filter>Game\Game</Filter>
     </ClInclude>
@@ -362,10 +386,22 @@
     <ClInclude Include="Game\Game\TitleScene.h">
       <Filter>Game\Game</Filter>
     </ClInclude>
+    <ClInclude Include="Game\Game\TutorialScene.h">
+      <Filter>Game\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Game\TutorialGuide.h">
+      <Filter>Game\Game</Filter>
+    </ClInclude>
     <ClInclude Include="Game\Game\SceneManager.h">
       <Filter>Game\Game</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game\GameScene.h">
+      <Filter>Game\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Game\GameHUD.h">
+      <Filter>Game\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Game\ResultData.h">
       <Filter>Game\Game</Filter>
     </ClInclude>
     <ClInclude Include="Game\System\Pause.h">

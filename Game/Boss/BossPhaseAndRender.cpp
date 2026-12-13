@@ -36,12 +36,12 @@ void Boss::Render() {
 	m_fakeBullets.Render();
 	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 
-	// 体力とデバッグ表示（生きている間だけ。分身中は本物が分かってしまうので出さない）
+	// デバッグ表示（生きている間だけ。分身中は本物が分かってしまうので出さない）
+	// 体力は、画面の上の体力バー（GameHUD）に出すようにした
 	if (m_isAlive && !m_clones.IsActive()) {
 		if (IsFlinching()) {
 			DrawString((int)m_Bossposition.x - 70, (int)m_Bossposition.y - 90, L"怯み中", GetColor(255, 255, 0));
 		}
-		DrawFormatString((int)m_Bossposition.x - 70, (int)m_Bossposition.y - 70, GetColor(255, 255, 255), L"%d", m_BossHP);
 	}
 
 	// 召喚陣（地面に描く）
@@ -52,9 +52,9 @@ void Boss::Render() {
 	}
 
 	// ===== 画像の描画 =====
-	// boss.png（攻撃のシート）横4コマ×縦4段：1段目＝待機、2段目＝召喚、3段目＝弾幕、4段目＝突撃
-	// boss2.png（状態のシート）横4コマ×縦3段：1段目＝怯み、2段目＝ワープ、3段目＝撃破
-	// boss.png も boss2.png も、1コマ256x256・足元の位置もそろえてある
+	// boss_8x4.png（攻撃のシート）横8コマ×縦4段：1段目＝待機、2段目＝召喚、3段目＝弾幕、4段目＝突撃
+	// boss2_8x3.png（状態のシート）横8コマ×縦3段：1段目＝怯み、2段目＝ワープ、3段目＝撃破
+	// どちらも、前の4コマの間に中割りのコマを足したもの。1コマ256x256・足元の位置もそろえてある
 	const int   frameW = 256;        // 1コマの幅
 	const int   frameH = 256;        // 1コマの高さ
 	const float scale = 0.93f;       // 縮小率（コマの中のリッチの背は約166px → 約155pxにする）
@@ -176,13 +176,14 @@ void Boss::UpdateAnimationState() {
 	m_animState = state;
 
 	switch (state) {
-	case ANIM_IDLE:    m_Animation.Play(0, 4, 0.20f, true);  break;   // boss.png  1段目：待機（くり返す）
-	case ANIM_SUMMON:  m_Animation.Play(1, 4, 0.25f, false); break;   // boss.png  2段目：召喚（1回だけ・約1秒）
-	case ANIM_BARRAGE: m_Animation.Play(2, 4, 0.25f, false); break;   // boss.png  3段目：弾幕（1回だけ・予兆の1秒）
-	case ANIM_RUSH:    m_Animation.Play(3, 4, 0.10f, true);  break;   // boss.png  4段目：突撃（くり返す）
-	case ANIM_FLINCH:  m_Animation.Play(0, 4, 0.15f, false); break;   // boss2.png 1段目：怯み（1回だけ）
-	case ANIM_WARP:    m_Animation.Play(1, 4, 0.20f, false); break;   // boss2.png 2段目：ワープ（1回だけ・予兆の0.8秒）
-	case ANIM_DEFEAT:  m_Animation.Play(2, 4, 0.20f, false); break;   // boss2.png 3段目：撃破（1回だけ）
+	// 8コマになったので、1コマの時間を前の半分にして、全体の長さは前と同じにしている
+	case ANIM_IDLE:    m_Animation.Play(0, 8, 0.100f, true);  break;   // boss_8x4.png  1段目：待機（くり返す）
+	case ANIM_SUMMON:  m_Animation.Play(1, 8, 0.125f, false); break;   // boss_8x4.png  2段目：召喚（1回だけ・約1秒）
+	case ANIM_BARRAGE: m_Animation.Play(2, 8, 0.125f, false); break;   // boss_8x4.png  3段目：弾幕（1回だけ・予兆の1秒）
+	case ANIM_RUSH:    m_Animation.Play(3, 8, 0.050f, true);  break;   // boss_8x4.png  4段目：突撃（くり返す）
+	case ANIM_FLINCH:  m_Animation.Play(0, 8, 0.075f, false); break;   // boss2_8x3.png 1段目：怯み（1回だけ）
+	case ANIM_WARP:    m_Animation.Play(1, 8, 0.100f, false); break;   // boss2_8x3.png 2段目：ワープ（1回だけ・予兆の0.8秒）
+	case ANIM_DEFEAT:  m_Animation.Play(2, 8, 0.100f, false); break;   // boss2_8x3.png 3段目：撃破（1回だけ）
 	}
 }
 

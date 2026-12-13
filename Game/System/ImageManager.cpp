@@ -91,8 +91,8 @@ void ImageManager::LoadAll()
 		Load(L"player", L"Resources/Textures/player.png");// プレイヤー（4x5）
 		Load(L"player", L"Resources/Textures/player.png");           // プレイヤー（4x5）
 		Load(L"player2", L"Resources/Textures/player_waza.jpeg");
-		Load(L"boss", L"Resources/Textures/boss.png");             // ボスの攻撃（4x4）
-		Load(L"boss2", L"Resources/Textures/boss2.png");            // ボスの状態（4x3）
+		Load(L"boss", L"Resources/Textures/boss_8x4.png");         // ボスの攻撃（8x4・中割り入り）
+		Load(L"boss2", L"Resources/Textures/boss2_8x3.png");       // ボスの状態（8x3・中割り入り）
 		Load(L"chara", L"Resources/Textures/chara.png");            // ガイコツ（4x3）
 		Load(L"chara2", L"Resources/Textures/chara2.png");           // ゾンビ（4x3）
 		Load(L"effect", L"Resources/Textures/effect.png");           // ボスの弾（4x1）

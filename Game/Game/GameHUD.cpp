@@ -1,0 +1,276 @@
+﻿/**
+ * @file   GameHUD.cpp
+ *
+ * @brief  ボス戦の画面に出しておく表示（体力・ボスの体力バー・必殺技・タイム）に関するソースファイル
+ *
+ * @author 制作者名
+ *
+ * @date   2026/12/13
+ */
+
+// ヘッダファイルの読み込み ===============================================
+#include "pch.h"
+#include "GameHUD.h"
+#include "Screen.h"
+#include "Game/Player/Player.h"
+#include "Game/Boss/Boss.h"
+#include "Game/Player/Attack/SpecialAttack.h"
+#include "Game/System/FontManager.h"
+#include <cmath>
+#include <cwchar>
+
+
+
+
+// メンバ関数の定義 =======================================================
+/**
+ * @brief デフォルトコンストラクタ（ボスの体力バーは満タンから）
+ *
+ * @param なし
+ */
+GameHUD::GameHUD()
+	: m_barRate{ 1.0f }
+	, m_lagRate{ 1.0f }
+	, m_blinkTimer{ 0.0f }
+{
+}
+
+
+
+/**
+ * @brief 更新処理（ボスの体力バーを、今の体力に向かってなめらかに動かす）
+ *
+ * @param[in] elapsedTime 前のフレームからの経過時間[秒]
+ * @param[in] boss        ボス
+ *
+ * @return なし
+ */
+void GameHUD::Update(float elapsedTime, Boss& boss) {
+	m_blinkTimer += elapsedTime;
+
+	// 目標の割合（今の体力 ÷ 最大の体力）
+	float target = 0.0f;
+	if (boss.IsAlive()) {
+		target = (float)boss.GetHP() / boss.GetMaxHP();
+	}
+	if (target < 0.0f) {
+		target = 0.0f;
+	}
+
+	// 赤いバー：減るときはすぐ、増えるとき（復活）は少しずつ
+	if (m_barRate < target) {
+		m_barRate += BAR_FILL_SPEED * elapsedTime;
+		if (m_barRate > target) {
+			m_barRate = target;
+		}
+	}
+	else {
+		m_barRate = target;
+	}
+
+	// 白いバー：赤いバーより多いときは、少し遅れて減っていく（どれだけ削ったか見える）
+	if (m_lagRate > m_barRate) {
+		m_lagRate -= BAR_LAG_SPEED * elapsedTime;
+		if (m_lagRate < m_barRate) {
+			m_lagRate = m_barRate;
+		}
+	}
+	else {
+		m_lagRate = m_barRate;
+	}
+}
+
+
+
+/**
+ * @brief 描画処理（HUD を全部描く）
+ *
+ * @param[in] player   プレイヤー
+ * @param[in] boss     ボス
+ * @param[in] special  必殺技
+ * @param[in] playTime 経過時間[秒]
+ *
+ * @return なし
+ */
+void GameHUD::Render(Player& player, Boss& boss, SpecialAttack& special, float playTime) {
+	RenderHearts(player);
+	RenderBossBar(boss);
+	RenderTime(playTime);
+	RenderSpecial(special);
+}
+
+
+
+/**
+ * @brief ハートを1つ描く（円2つと三角形1つで作る）
+ *
+ * @param[in] centerX ハートの真ん中X
+ * @param[in] centerY ハートの真ん中Y
+ * @param[in] size    大きさ（半分の幅くらい）
+ * @param[in] color   色
+ *
+ * @return なし
+ */
+void GameHUD::DrawHeart(float centerX, float centerY, float size, unsigned int color) {
+	float radius = size * 0.55f;
+	// 上の丸2つ
+	DrawCircleAA(centerX - size * 0.48f, centerY - size * 0.25f, radius, 24, color, TRUE);
+	DrawCircleAA(centerX + size * 0.48f, centerY - size * 0.25f, radius, 24, color, TRUE);
+	// 下のとがった三角形
+	DrawTriangleAA(
+		centerX - size * 1.02f, centerY - size * 0.05f,
+		centerX + size * 1.02f, centerY - size * 0.05f,
+		centerX, centerY + size * 1.05f,
+		color, TRUE);
+}
+
+
+
+/**
+ * @brief プレイヤーの体力をハートで描く（残り1のときは、最後のハートが点滅する）
+ *
+ * @param[in] player プレイヤー
+ *
+ * @return なし
+ */
+void GameHUD::RenderHearts(Player& player) {
+	constexpr float START_X = 36.0f;    // 1つ目のハートの真ん中X
+	constexpr float START_Y = 36.0f;    // ハートの真ん中Y
+	constexpr float SPACE   = 40.0f;    // ハートの間隔
+	constexpr float SIZE    = 13.0f;    // ハートの大きさ
+
+	int hp = player.GetHP();
+	for (int i = 0; i < player.GetMaxHP(); i++) {
+		float x = START_X + SPACE * i;
+
+		// ふち（黒）→ 中身
+		DrawHeart(x, START_Y, SIZE + 3.0f, GetColor(20, 10, 20));
+		if (i < hp) {
+			unsigned int color = GetColor(235, 60, 90);
+			// 残り1：どきどき点滅
+			if (hp == 1 && (int)(m_blinkTimer * 4.0f) % 2 == 0) {
+				color = GetColor(255, 160, 170);
+			}
+			DrawHeart(x, START_Y, SIZE, color);
+		}
+		else {
+			DrawHeart(x, START_Y, SIZE, GetColor(70, 60, 80));   // なくなったハート
+		}
+	}
+}
+
+
+
+/**
+ * @brief ボスの名前・形態・体力バーを、画面の上の真ん中に描く
+ *
+ * @param[in] boss ボス
+ *
+ * @return なし
+ */
+void GameHUD::RenderBossBar(Boss& boss) {
+	constexpr int BAR_W = 600;
+	constexpr int BAR_H = 16;
+	constexpr int BAR_X = Screen::CENTER_X - BAR_W / 2;
+	constexpr int BAR_Y = 52;
+	int font = FontManager::GetInstance().Get(22, 4);
+	unsigned int white = GetColor(255, 255, 255);
+
+	// 名前（左）と形態（右）
+	DrawStringToHandle(BAR_X, BAR_Y - 30, L"リッチ", white, font);
+	DrawFormatStringToHandle(BAR_X + BAR_W - 110, BAR_Y - 30, GetColor(200, 170, 255), font,
+		L"第%d形態", boss.GetPhase());
+
+	// 枠と、空っぽの部分
+	DrawBox(BAR_X - 3, BAR_Y - 3, BAR_X + BAR_W + 3, BAR_Y + BAR_H + 3, GetColor(20, 10, 20), TRUE);
+	DrawBox(BAR_X, BAR_Y, BAR_X + BAR_W, BAR_Y + BAR_H, GetColor(60, 40, 60), TRUE);
+
+	// 白いバー（遅れてついてくる）→ 赤いバー（今の体力）
+	DrawBox(BAR_X, BAR_Y, BAR_X + (int)(BAR_W * m_lagRate), BAR_Y + BAR_H, GetColor(255, 240, 220), TRUE);
+	unsigned int barColor = GetColor(170, 80, 230);   // 第1・第2形態：紫
+	if (boss.GetPhase() >= BossPhase::LAST_PHASE) {
+		barColor = GetColor(220, 40, 60);              // 最後の形態：赤
+	}
+	DrawBox(BAR_X, BAR_Y, BAR_X + (int)(BAR_W * m_barRate), BAR_Y + BAR_H, barColor, TRUE);
+
+	// 上半分を少し明るくして、つやを出す
+	SetDrawBlendMode(DX_BLENDMODE_ADD, 50);
+	DrawBox(BAR_X, BAR_Y, BAR_X + (int)(BAR_W * m_barRate), BAR_Y + BAR_H / 2, white, TRUE);
+	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+
+	DrawBox(BAR_X - 3, BAR_Y - 3, BAR_X + BAR_W + 3, BAR_Y + BAR_H + 3, GetColor(200, 170, 255), FALSE);
+}
+
+
+
+/**
+ * @brief 経過時間を右上に描く（分:秒.1桁）
+ *
+ * @param[in] playTime 経過時間[秒]
+ *
+ * @return なし
+ */
+void GameHUD::RenderTime(float playTime) {
+	int font = FontManager::GetInstance().Get(26, 4);
+	int minutes = (int)playTime / 60;
+	float seconds = playTime - minutes * 60;
+	DrawFormatStringToHandle(Screen::WIDTH - 210, 22, GetColor(255, 255, 255), font,
+		L"TIME %02d:%04.1f", minutes, seconds);
+}
+
+
+
+/**
+ * @brief 必殺技が使えるかを左下に描く（使えるときは光る）
+ *
+ * @param[in] special 必殺技
+ *
+ * @return なし
+ */
+void GameHUD::RenderSpecial(SpecialAttack& special) {
+	constexpr int BOX_X = 20;
+	constexpr int BOX_Y = Screen::HEIGHT - 76;
+	constexpr int BOX_W = 210;
+	constexpr int BOX_H = 52;
+	int font = FontManager::GetInstance().Get(22, 4);
+	bool isReady = special.IsReady();
+
+	// 箱
+	SetDrawBlendMode(DX_BLENDMODE_ALPHA, 170);
+	DrawBox(BOX_X, BOX_Y, BOX_X + BOX_W, BOX_Y + BOX_H, GetColor(20, 10, 30), TRUE);
+	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+
+	if (isReady) {
+		// 使える：ピンクに光って、ゆっくり明るさが変わる
+		int glow = 90 + (int)(60.0f * std::sin(m_blinkTimer * 4.0f));
+		SetDrawBlendMode(DX_BLENDMODE_ADD, glow);
+		DrawBox(BOX_X, BOX_Y, BOX_X + BOX_W, BOX_Y + BOX_H, GetColor(255, 80, 200), TRUE);
+		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+		DrawBox(BOX_X, BOX_Y, BOX_X + BOX_W, BOX_Y + BOX_H, GetColor(255, 150, 230), FALSE);
+		DrawStringToHandle(BOX_X + 14, BOX_Y + 14, L"X  必殺技  OK!", GetColor(255, 255, 255), font);
+	}
+	else {
+		// 使えない（演出中・お札が飛んでいる途中）：暗く
+		DrawBox(BOX_X, BOX_Y, BOX_X + BOX_W, BOX_Y + BOX_H, GetColor(90, 80, 100), FALSE);
+		DrawStringToHandle(BOX_X + 14, BOX_Y + 14, L"X  必殺技  ...", GetColor(120, 110, 130), font);
+	}
+}
+
+
+
+/**
+ * @brief 画面の真ん中に大きく文字を出す（ボスを倒した・やられたとき）
+ *
+ * @param[in] text  文字
+ * @param[in] color 色
+ *
+ * @return なし
+ */
+void GameHUD::RenderCenterMessage(const wchar_t* text, unsigned int color) {
+	int font = FontManager::GetInstance().Get(80, 8);
+	int width = GetDrawStringWidthToHandle(text, (int)wcslen(text), font);
+	int x = Screen::CENTER_X - width / 2;
+	int y = Screen::CENTER_Y - 60;
+	DrawStringToHandle(x + 4, y + 4, text, GetColor(0, 0, 0), font);   // 影
+	DrawStringToHandle(x, y, text, color, font);
+}

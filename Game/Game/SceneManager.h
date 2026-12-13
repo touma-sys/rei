@@ -14,6 +14,7 @@
 #include "TitleScene.h"
 #include "ResultScene.h"
 #include"GameScene.h"
+#include "TutorialScene.h"
 class SceneManager
 {
 public:

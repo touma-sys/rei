@@ -354,3 +354,24 @@ bool SpecialAttack::CheckHitBoss(Boss& boss) {
 	}
 	return isHit;
 }
+
+
+
+/**
+ * @brief 今使えるかを取得する（使っていない・前のお札が全部消えている）
+ *
+ * @param なし
+ *
+ * @return true：使える / false：使えない
+ */
+bool SpecialAttack::IsReady() {
+	if (m_state != STATE_NONE) {
+		return false;
+	}
+	for (int i = 0; i < OFUDA_COUNT; i++) {
+		if (m_ofudas[i].IsActive()) {
+			return false;   // 前に撃ったお札がまだ飛んでいる
+		}
+	}
+	return true;
+}

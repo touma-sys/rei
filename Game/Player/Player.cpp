@@ -141,9 +141,6 @@ void Player::Update(int key, int oldKey, float timeScale, float groundY){
  * @return なし
  */
 void Player::Render() {
-	// 体力の表示
-	DrawFormatString(10, 70, GetColor(255, 255, 255), L"HP:%d", m_hp);
-
 	// 無敵中は点滅させる（0.1秒ごとに表示／非表示）
 	if (m_invincibleTimer > 0.0f && (int)(m_invincibleTimer * 10.0f) % 2 == 0) {
 		return;
@@ -394,4 +391,30 @@ void Player::TakeUltimateDamage() {
 	m_flinching.Start(m_facing);                      // 後ろに下がる
 	m_velocity.y = -PlayerFlinching::KNOCKBACK_JUMP;  // 少し浮く
 	m_isGrounded = false;
+}
+
+
+
+/**
+ * @brief 地面に立っているかを取得する
+ *
+ * @param なし
+ *
+ * @return true：地面に立っている / false：空中
+ */
+bool Player::IsGrounded() {
+	return m_isGrounded;
+}
+
+
+
+/**
+ * @brief 最大の体力を取得する
+ *
+ * @param なし
+ *
+ * @return 最大の体力
+ */
+int Player::GetMaxHP() {
+	return MAX_HP;
 }
