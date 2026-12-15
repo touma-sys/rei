@@ -93,6 +93,7 @@ void ImageManager::LoadAll()
 		Load(L"player2", L"Resources/Textures/player_waza.jpeg");
 		Load(L"boss", L"Resources/Textures/boss_8x4.png");         // ボスの攻撃（8x4・中割り入り）
 		Load(L"boss2", L"Resources/Textures/boss2_8x3.png");       // ボスの状態（8x3・中割り入り）
+		Load(L"boss_purify", L"Resources/Textures/boss_purify_16x1.png");   // ボスの浄化（16x1・最後に倒されたとき）
 		Load(L"chara", L"Resources/Textures/chara.png");            // ガイコツ（4x3）
 		Load(L"chara2", L"Resources/Textures/chara2.png");           // ゾンビ（4x3）
 		Load(L"effect", L"Resources/Textures/effect.png");           // ボスの弾（4x1）
@@ -101,5 +102,6 @@ void ImageManager::LoadAll()
 		Load(L"player_waza", L"Resources/Textures/player_waza.png");    // 必殺技のカットイン（背景は透明）
 		Load(L"summon", L"Resources/Textures/summon.png");           // 召喚の魔法陣
 		Load(L"ground", L"Resources/Textures/ground_100x50.png");    // 地面ブロック（100x50）
+		Load(L"platform", L"Resources/Textures/platform.png");   // 足場（560x77・上の面が y=0）
 	}
 }

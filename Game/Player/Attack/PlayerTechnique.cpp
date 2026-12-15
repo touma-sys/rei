@@ -54,19 +54,18 @@ void PlayerTechnique::Initialize() {
  *
  * @return なし
  */
-void PlayerTechnique::Update(int key, int oldKey, float timeScale) {
-	bool pressedNow = (key & PAD_INPUT_1) != 0;
-	bool pressedBefore = (oldKey & PAD_INPUT_1) != 0;
-	if (pressedNow && !pressedBefore && !m_isDashing) {
-		m_isDashing =true ;
+void PlayerTechnique::Update(bool canControl, float timeScale) {
+	InputManager& input = InputManager::GetInstance();
+	bool isDashPressed = canControl && input.IsPressed(InputManager::ACTION_DASH);   // ダッシュを押した瞬間
+	if (isDashPressed && !m_isDashing) {
+		m_isDashing = true;
 		m_dashTimer = DASH_TIME;
 		m_dashnumber++;
 		Vector2D dir{ 0.0f, 0.0f };
-
-		if (key & PAD_INPUT_RIGHT) dir.x += 1.0f;
-		if (key & PAD_INPUT_LEFT)  dir.x -= 1.0f;
-		if (key & PAD_INPUT_UP)    dir.y -= 1.0f;
-		if (key & PAD_INPUT_DOWN)  dir.y += 1.0f;
+		if (input.IsDown(InputManager::ACTION_RIGHT)) dir.x += 1.0f;
+		if (input.IsDown(InputManager::ACTION_LEFT))  dir.x -= 1.0f;
+		if (input.IsDown(InputManager::ACTION_UP))    dir.y -= 1.0f;
+		if (input.IsDown(InputManager::ACTION_DOWN))  dir.y += 1.0f;
 		if (dir.x == 0.0f && dir.y == 0.0f) {
 			dir.x = 1.0f;
 		}

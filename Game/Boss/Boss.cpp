@@ -49,7 +49,7 @@ void Boss::Initialize(Vector2D startPositio) {
 	m_Bossposition = startPositio;
 	m_isSign = false;
 	m_isAlive = true;
-	m_BossHP = 10;
+	m_BossHP = MAX_HP;
 	m_isRushing = false;
 	m_animState = -1;   // 次の Update() で待機のアニメーションから始まる
 	m_ai.Initialize();

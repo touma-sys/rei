@@ -69,6 +69,7 @@ void Game::Initialize()
  */
 void Game::Update(float elapsedTime)
 {
+	InputManager::GetInstance().Update();   // ボタンの状態を読む（場面の更新より先に、1フレームに1回）
 	m_sceneManager.Update(elapsedTime);
 }
 

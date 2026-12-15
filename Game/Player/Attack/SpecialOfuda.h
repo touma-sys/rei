@@ -38,7 +38,7 @@ public:
 	bool IsHoming();                                                              // 飛んでいる途中か（当たり判定はこの間だけ）
 	void Render() override;                                                       // 進む向きに回して、光らせて描く
 
-	static constexpr int   DAMAGE       = 1;        // 1枚のダメージ（5枚で5）
+	static constexpr int   DAMAGE       = 2;        // 1枚のダメージ（5枚で5）
 	static constexpr float HOMING_SPEED = 900.0f;   // 追いかけるときの速さ
 	static constexpr float LIFE_TIME    = 3.0f;     // これだけ飛んだら消える[秒]（敵がいないとき用）
 

@@ -135,8 +135,7 @@ void GameScene::Update(float elapsedTime)
 	// ゲームの更新	
 	m_stage.Update(gameTime);
 	m_enemy.Update(gameTime, m_player.GetPosition(), m_stage.GetGroundY());
-	m_player.Update(m_key, m_oldKey, gameTime, m_stage.GetGroundY());
-	//m_isHit = IsOverlap(m_player.GetPosition()m_enemy.GrtRect);
+	m_player.Update(m_key, m_oldKey, gameTime, m_stage);	//m_isHit = IsOverlap(m_player.GetPosition()m_enemy.GrtRect);
 	m_isHit = m_enemy.IsAlive() && IsOverlap(m_player.GetRect(), m_enemy.GetRect());
 	//ダッシュ攻撃の攻撃力の数値変えれる
 	if (m_isHit && m_player.IsDashing() && m_player.GetDashCount() != m_enemy.GetLastHitDash()) {

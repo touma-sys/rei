@@ -46,6 +46,6 @@ public:
 private:
 	static constexpr float SPEED = 600;//お札の速さ
 	static constexpr  float HOMING_RANGE =200.0f;
-	static constexpr int DAMAGE = 2;   // ふつうのお札のダメージ
+	static constexpr int DAMAGE = 1;   // ふつうのお札のダメージ
 	std::wstring m_imageName = L"ofuda";   ///< 使う画像の名前（最初は普通のお札）
 };

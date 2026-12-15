@@ -65,12 +65,15 @@ void Boss::Render() {
 	if (m_animState == ANIM_FLINCH || m_animState == ANIM_WARP || m_animState == ANIM_DEFEAT) {
 		imageName = L"boss2";
 	}
+	if (m_animState == ANIM_PURIFY) {
+		imageName = L"boss_purify";   // 最後に倒されたとき：浄化されて消える（横16コマ・1段だけ）
+	}
 	int frameX = m_Animation.GetFrame();   // 何コマ目か（横）
 	int frameY = m_Animation.GetRow();     // 何段目か（縦）
 	int handle = ImageManager::GetInstance().Get(imageName);
 
 	// 最後の形態は、赤っぽく光る（本体も分身も）
-	if (GetPhase() >= BossPhase::LAST_PHASE) {
+	if (GetPhase() >= BossPhase::LAST_PHASE && m_animState != ANIM_PURIFY) {   // 浄化の光は赤くしない
 		SetDrawBright(255, 110, 110);
 	}
 
@@ -143,8 +146,11 @@ void Boss::Render() {
 void Boss::UpdateAnimationState() {
 	// 今の状態を決める（上ほど優先）
 	int state = ANIM_IDLE;
-	if (!m_isAlive || m_phase.IsChanging()) {
-		state = ANIM_DEFEAT;   // 倒れた・形態の切りかわり中（崩れる）
+	if (!m_isAlive) {
+		state = ANIM_PURIFY;   // 最後に倒された：浄化されて消える
+	}
+	else if (m_phase.IsChanging()) {
+		state = ANIM_DEFEAT;   // 形態の切りかわり中（崩れる → あとで復活する）
 	}
 	else if (m_ultState == ULT_CHARGE || m_ultState == ULT_FLASH) {
 		state = ANIM_SUMMON;   // 大技の溜め：杖を掲げる
@@ -184,6 +190,7 @@ void Boss::UpdateAnimationState() {
 	case ANIM_FLINCH:  m_Animation.Play(0, 8, 0.075f, false); break;   // boss2_8x3.png 1段目：怯み（1回だけ）
 	case ANIM_WARP:    m_Animation.Play(1, 8, 0.100f, false); break;   // boss2_8x3.png 2段目：ワープ（1回だけ・予兆の0.8秒）
 	case ANIM_DEFEAT:  m_Animation.Play(2, 8, 0.100f, false); break;   // boss2_8x3.png 3段目：撃破（1回だけ）
+	case ANIM_PURIFY:  m_Animation.Play(0, 16, 0.100f, false); break;  // boss_purify_16x1.png：浄化（1回だけ・1.6秒）
 	}
 }
 

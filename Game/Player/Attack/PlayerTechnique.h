@@ -14,7 +14,7 @@
 // ヘッダファイルの読み込み ===============================================
 #include"Game/Game/GameMath.h"
 #include<vector>
-
+#include "Game/System/InputManager.h"
 // クラスの定義 ===========================================================
 /**
  * @brief プレイヤーの霊力ダッシュ（8方向）
@@ -27,7 +27,7 @@ public:
 	void Initialize();
 
 	// 更新処理
-	void Update(int key, int oldKey, float timeScale);
+	void Update(bool canControl, float timeScale);
 
 	// 描画処理
 	void Render();float DASH_TIME=0.3f;

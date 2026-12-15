@@ -111,7 +111,7 @@ void TutorialScene::Update(float elapsedTime) {
 	float groundY = m_stage.GetGroundY();
 	bool wasGrounded = m_player.IsGrounded();
 	m_stage.Update(gameTime);
-	m_player.Update(m_key, m_oldKey, gameTime, groundY);
+	m_player.Update(m_key, m_oldKey, gameTime, m_stage);
 	bool isJumped = wasGrounded && !m_player.IsGrounded() && (m_key & PAD_INPUT_UP);
 
 	// ===== 敵 =====

@@ -12,6 +12,7 @@
 #pragma once
 
 // ヘッダファイルの読み込み ===============================================
+#include "Game/System/InputManager.h"
 #include"Game/Game/GameMath.h"
 #include"pch.h"
 #include"Game/Stage/Stage.h"
@@ -23,6 +24,7 @@
 /**
  * @brief プレイヤー（移動・ジャンプ・重力・ダッシュ）
  */
+class Stage;
 class Player
 {
 public:
@@ -32,7 +34,7 @@ public:
 	void Initialize(Vector2D startPositio);
 
 	// 更新処理
-	void Update(int key, int oldKey, float timeScale, float groundY);
+	void Update(int key, int oldKey, float timeScale,Stage& stage);
 	// 描画処理
 	void Render();
 

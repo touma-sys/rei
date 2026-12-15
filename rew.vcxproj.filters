@@ -84,9 +84,6 @@
     <ResourceCompile Include="EmbeddedResources\Resource.rc">
       <Filter>EmbeddedResources</Filter>
     </ResourceCompile>
-    <Image Include="EmbeddedResources\Icon\Game.ico">
-      <Filter>EmbeddedResources\Icon</Filter>
-    </Image>
     <!-- リソースファイル -->
     <None Include="Resources\Sounds\SE00.ogg">
       <Filter>Resources\Sounds</Filter>
@@ -119,9 +116,6 @@
       <Filter>Game\System</Filter>
     </ClCompile>
     <ClCompile Include="Game\Stage\Stage.cpp">
-      <Filter>Game\Stage</Filter>
-    </ClCompile>
-    <ClCompile Include="Game\Stage\StageEditor.cpp">
       <Filter>Game\Stage</Filter>
     </ClCompile>
     <ClCompile Include="Game\Enemy\Enemy.cpp">
@@ -260,6 +254,9 @@
     <ClCompile Include="Game\Boss\Actions\BTPhaseChange.cpp">
       <Filter>Game\Boss\Actions</Filter>
     </ClCompile>
+    <ClCompile Include="Game\System\InputManager.cpp">
+      <Filter>Game\System</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
@@ -293,9 +290,6 @@
       <Filter>Game\System</Filter>
     </ClInclude>
     <ClInclude Include="Game\Stage\Stage.h">
-      <Filter>Game\Stage</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\Stage\StageEditor.h">
       <Filter>Game\Stage</Filter>
     </ClInclude>
     <ClInclude Include="Game\Enemy\Enemy.h">
@@ -440,6 +434,9 @@
     <ClInclude Include="Game\Boss\Actions\BTPhaseChange.h">
       <Filter>Game\Boss\Actions</Filter>
     </ClInclude>
+    <ClInclude Include="Game\System\InputManager.h">
+      <Filter>Game\System</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Resources\Textures\bg_shrine_town.png">
@@ -483,6 +480,9 @@
     </Image>
     <Image Include="Resources\Textures\player_waza.jpeg">
       <Filter>Resources\Textures</Filter>
+    </Image>
+    <Image Include="EmbeddedResources\Icon\Game.ico">
+      <Filter>EmbeddedResources\Icon</Filter>
     </Image>
   </ItemGroup>
 </Project>

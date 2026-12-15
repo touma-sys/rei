@@ -12,7 +12,7 @@
 #include "pch.h"
 #include "Player.h"
 #include "Game/System/ImageManager.h"
-
+#include"Game/Stage/Stage.h"
 
 
 
@@ -58,7 +58,9 @@ void Player::Initialize(Vector2D startPosition) {
  *
  * @return なし
  */
-void Player::Update(int key, int oldKey, float timeScale, float groundY){	
+void Player::Update(int key, int oldKey, float timeScale,Stage& stage){
+	float groundY = stage.GetGroundY();          // 地面の高さ（前は引数でもらっていた）
+	float prevFootY = m_position.y + 40.0f;
 	// 無敵時間を減らす
 	if (m_invincibleTimer > 0.0f) {
 		m_invincibleTimer -= timeScale;
@@ -66,34 +68,33 @@ void Player::Update(int key, int oldKey, float timeScale, float groundY){
 	// 怯み（ノックバック）中は、キー入力を受け付けない（何も押していないことにする）
 	bool isFlinching = m_flinching.IsFlinching();
 	m_flinching.Update(timeScale);
-	if (isFlinching) {
-		key = 0;
-		oldKey = 0;
-	}
+	bool canControl = !isFlinching;                       // 怯み中は操作できない
+	InputManager& input = InputManager::GetInstance();    // 長いので短い名前で使う
+	
 
 	// お札を投げた瞬間（GameScene と同じキー）→ しばらくお札投げの絵にする
-	if ((key & PAD_INPUT_3) && !(oldKey & PAD_INPUT_3)) {
-		m_throwTimer = THROW_ANIM_TIME;
+	if (canControl && input.IsPressed(InputManager::ACTION_OFUDA)) {
+		m_throwTimer = THROW_ANIM_TIME;   // もとからあった行
 	}
 	if (m_throwTimer > 0.0f) {
 		m_throwTimer -= timeScale;
 	}
 
 	// 左右のどちらかを押していたら「動いている」
-	m_isMoving = ((key & PAD_INPUT_LEFT) != 0) || ((key & PAD_INPUT_RIGHT) != 0);
-
-	m_technique.Update(key,oldKey,timeScale);
+	m_isMoving = canControl &&
+		(input.IsDown(InputManager::ACTION_LEFT) || input.IsDown(InputManager::ACTION_RIGHT));
+	m_technique.Update(canControl, timeScale);
 	float m_moveX = 0.0f;
-	    if (key & PAD_INPUT_LEFT) {
-		    m_position.x -= MOVE_SPEED* timeScale;
+	if (canControl && input.IsDown(InputManager::ACTION_LEFT)) {
+		m_position.x -= MOVE_SPEED* timeScale;
 			m_facing = -1;
 		}
-		if (key & PAD_INPUT_RIGHT) {
-			m_position.x+= MOVE_SPEED* timeScale;
+	if (canControl && input.IsDown(InputManager::ACTION_RIGHT)) {
+		m_position.x+= MOVE_SPEED* timeScale;
 			m_facing = +1;
 		}
-		if ((key & PAD_INPUT_UP)&&m_isGrounded) {
-			m_velocity.y -= JUMP_POWER;
+	if (canControl && input.IsDown(InputManager::ACTION_JUMP) && m_isGrounded) {
+		m_velocity.y -= JUMP_POWER;
 			m_isGrounded = false;
 		}
 		/*if (key & PAD_INPUT_DOWN) {
@@ -120,12 +121,28 @@ void Player::Update(int key, int oldKey, float timeScale, float groundY){
 			}
 			m_position.y += m_velocity.y * timeScale;
 		}
-		if (m_position.y+40> groundY) {
+		m_isGrounded = false;
+		if (m_position.y + 40 > groundY) {
 			m_position.y = groundY - 40;
 			m_isGrounded = true;
-		 m_velocity.y = 0.0f;
+			m_velocity.y = 0.0f;
 		}
 
+		// 足場（上からだけ乗れる。下からはすり抜ける）
+		float footY = m_position.y + 40.0f;   // 動かしたあとの足の高さ
+		for (int i = 0; i < stage.GetPlatformCount(); i++) {
+			Rect p = stage.GetPlatform(i);
+
+			bool isFalling = m_velocity.y > 0.0f;                                     // ① 落ちている途中
+			bool isOnX = m_position.x >= p.x && m_position.x <= p.x + p.width;   // ② 横の位置が足場の上
+			bool isCrossing = prevFootY <= p.y && footY >= p.y;                       // ③ このフレームで上の面をまたいだ
+
+			if (isFalling && isOnX && isCrossing) {
+				m_position.y = p.y - 40;   // 足を上の面にぴったり合わせる
+				m_isGrounded = true;
+				m_velocity.y = 0.0f;
+			}
+		}
 	// アニメーション
 	UpdateAnimationState();
 	m_animation.Update(timeScale);

@@ -196,6 +196,7 @@
     <ClCompile Include="Game\System\Animation.cpp" />
     <ClCompile Include="Game\System\Hitstop.cpp" />
     <ClCompile Include="Game\System\FontManager.cpp" />
+    <ClCompile Include="Game\System\InputManager.cpp" />
     <ClCompile Include="Game\System\SlowMotion.cpp" />
     <ClCompile Include="Game\System\ImageManager.cpp" />
     <ClCompile Include="Game\System\Pause.cpp" />
@@ -261,6 +262,7 @@
     <ClInclude Include="Game\System\Animation.h" />
     <ClInclude Include="Game\System\Hitstop.h" />
     <ClInclude Include="Game\System\FontManager.h" />
+    <ClInclude Include="Game\System\InputManager.h" />
     <ClInclude Include="Game\System\SlowMotion.h" />
     <ClInclude Include="Game\System\ImageManager.h" />
     <ClInclude Include="Game\System\Pause.h" />
@@ -272,6 +274,7 @@
     <!-- 埋め込みリソース -->
     <ClInclude Include="EmbeddedResources\Resource.h" />
     <ClInclude Include="pch.h" />
+    <Image Include="EmbeddedResources\Icon\Game.ico" />
     <Image Include="Resources\Textures\bg_shrine_town.png" />
     <Image Include="Resources\Textures\boss.png" />
     <Image Include="Resources\Textures\boss2.png" />
@@ -287,7 +290,6 @@
     <Image Include="Resources\Textures\summon.png" />
     <Image Include="Resources\Textures\TridentLogo.png" />
     <ResourceCompile Include="EmbeddedResources\Resource.rc" />
-    <Image Include="EmbeddedResources\Icon\Game.ico" />
     <!-- リソースファイル -->
     <None Include="packages.config" />
     <None Include="Resources\Sounds\SE00.ogg" />
