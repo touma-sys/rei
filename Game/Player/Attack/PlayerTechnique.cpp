@@ -71,7 +71,7 @@ void PlayerTechnique::Update(bool canControl, float timeScale) {
 		}
 		float length = std::sqrt(dir.x*dir.x+dir.y*dir.y);
 		dir.x = dir.x / length;
-		dir.y = dir.y / length;
+		dir.y = dir.y / length; 
 
 		m_dashDirection = dir;
 }
