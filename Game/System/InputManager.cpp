@@ -8,7 +8,7 @@ InputManager::InputManager() {
 	for (int i = 0; i < ACTION_COUNT; i++) {
 		m_isDown[i] = false;
 		m_wasDown[i] = false;
-	}
+	} 
 }
 /**
  * @brief 今押されているボタンを調べる（1フレームに1回だけ呼ぶ）
