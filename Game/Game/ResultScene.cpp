@@ -14,6 +14,7 @@
 #include "ResultData.h"
 #include "Game/System/ImageManager.h"
 #include "Game/System/FontManager.h"
+#include "Game/System/InputManager.h"
 #include <cmath>
 #include <cwchar>
 
@@ -28,8 +29,6 @@
  */
 ResultScreen::ResultScreen(bool isClear)
 	: m_isClear{ isClear }
-	, m_key{ 0 }
-	, m_oldKey{ 0 }
 	, m_select{ MENU_RETRY }
 	, m_time{ 0.0f }
 {
@@ -38,15 +37,13 @@ ResultScreen::ResultScreen(bool isClear)
 
 
 /**
- * @brief 初期化処理（今のキーの状態を覚えておく）
+ * @brief 初期化処理（今はやることなし）
  *
  * @param なし
  *
  * @return なし
  */
 void ResultScreen::Initialize() {
-	m_key = GetJoypadInputState(DX_INPUT_KEY_PAD1);
-	m_oldKey = m_key;
 }
 
 
@@ -61,26 +58,25 @@ void ResultScreen::Initialize() {
 void ResultScreen::Update(float elapsedTime) {
 	m_time += elapsedTime;
 
-	m_oldKey = m_key;
-	m_key = GetJoypadInputState(DX_INPUT_KEY_PAD1);
-	bool isSpace = (m_key & PAD_INPUT_10) && !(m_oldKey & PAD_INPUT_10);
+	InputManager& input = InputManager::GetInstance();
+	bool isDecide = input.IsPressed(InputManager::ACTION_DECIDE);   // 決定（スペース／A）を押した瞬間
 
-	// 演出の途中：スペースでとばす
+	// 演出の途中：決定ボタンでとばす
 	if (m_time < MENU_TIME) {
-		if (isSpace) {
+		if (isDecide) {
 			m_time = MENU_TIME;
 		}
 		return;
 	}
 
-	// メニュー：↑↓で選んで、スペースで決定
-	if ((m_key & PAD_INPUT_UP) && !(m_oldKey & PAD_INPUT_UP)) {
+	// メニュー：↑↓で選んで、決定ボタンで決定
+	if (input.IsPressed(InputManager::ACTION_UP)) {
 		m_select = (m_select + MENU_COUNT - 1) % MENU_COUNT;
 	}
-	if ((m_key & PAD_INPUT_DOWN) && !(m_oldKey & PAD_INPUT_DOWN)) {
+	if (input.IsPressed(InputManager::ACTION_DOWN)) {
 		m_select = (m_select + 1) % MENU_COUNT;
 	}
-	if (isSpace) {
+	if (isDecide) {
 		m_nextScene = (m_select == MENU_RETRY) ? SceneType::Game : SceneType::Title;
 	}
 }

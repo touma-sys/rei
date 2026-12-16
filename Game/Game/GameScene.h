@@ -51,8 +51,6 @@ private:
 	bool FindSpecialTarget(Vector2D from, Vector2D& target);   // 必殺技のお札が追いかける、一番近い敵を探す
 	Pause m_pause;
 	// 入力関連
-	int m_key;       ///< 現在のキー情報
-	int m_oldKey;    ///< 前回のキー情報
 	bool m_isHit;
 	float m_endTimer;   ///< 終わってからの時間
 

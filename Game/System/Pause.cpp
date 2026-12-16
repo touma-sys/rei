@@ -11,6 +11,7 @@
 // ヘッダファイルの読み込み ===============================================
 #include "pch.h"
 #include "Pause.h"
+#include "Game/System/InputManager.h"
 #include "Game/Game/Screen.h"
 #include <cwchar>
 
@@ -60,8 +61,6 @@ Pause::Pause()
 	, m_select{ MENU_RESUME }
 	, m_action{ ACTION_NONE }
 	, m_openTimer{ 0.0f }
-	, m_oldPKey{ 0 }
-	, m_oldKey{ 0 }
 	, m_titleFont{ -1 }
 	, m_menuFont{ -1 }
 {
@@ -70,70 +69,51 @@ Pause::Pause()
 
 
 /**
- * @brief 更新処理（P で開く・閉じる、↑↓で選ぶ、スペースで決定）
+ * @brief 更新処理（P／START で開く・閉じる、↑↓で選ぶ、スペース／A で決定、B／Backspace で戻る）
  *
  * @param[in] elapsedTime 前のフレームからの経過時間[秒]
  *
  * @return なし
  */
 void Pause::Update(float elapsedTime) {
-	int key = GetJoypadInputState(DX_INPUT_KEY_PAD1);
-	int nowPKey = CheckHitKey(KEY_INPUT_P);
-	bool isPPressed = (nowPKey == 1 && m_oldPKey == 0);
-	m_oldPKey = nowPKey;
+	InputManager& input = InputManager::GetInstance();
+	bool isPausePressed = input.IsPressed(InputManager::ACTION_PAUSE);   // P／START を押した瞬間
 
-	// ===== ポーズしていない：P で開く =====
+	// ===== ポーズしていない：P／START で開く =====
 	if (!m_isPaused) {
-		if (isPPressed) {
+		if (isPausePressed) {
 			Open();
 		}
-		m_oldKey = key;
 		return;
 	}
 
 	m_openTimer += elapsedTime;
 
-	// ===== 操作説明を見ている：スペース・P でメニューにもどる =====
+	// ===== 操作説明を見ている：決定・戻る・P／START でメニューにもどる =====
 	if (m_isHowTo) {
-		if (IsPressed(key, PAD_INPUT_10) || isPPressed) {
+		if (input.IsPressed(InputManager::ACTION_DECIDE) || input.IsPressed(InputManager::ACTION_CANCEL) || isPausePressed) {
 			m_isHowTo = false;
 		}
-		m_oldKey = key;
 		return;
 	}
 
 	// ===== メニュー =====
-	if (isPPressed) {
-		Close();   // P をもう一度押したら、ゲームにもどる
+	if (isPausePressed || input.IsPressed(InputManager::ACTION_CANCEL)) {
+		Close();   // P／START か 戻る（B／Backspace）で、ゲームにもどる
 	}
 	else {
 		// ↑↓：選ぶ（端まで行ったら反対の端へ）
-		if (IsPressed(key, PAD_INPUT_UP)) {
+		if (input.IsPressed(InputManager::ACTION_UP)) {
 			m_select = (m_select + MENU_COUNT - 1) % MENU_COUNT;
 		}
-		if (IsPressed(key, PAD_INPUT_DOWN)) {
+		if (input.IsPressed(InputManager::ACTION_DOWN)) {
 			m_select = (m_select + 1) % MENU_COUNT;
 		}
-		// スペース：決定
-		if (IsPressed(key, PAD_INPUT_10)) {
+		// 決定（スペース／A）
+		if (input.IsPressed(InputManager::ACTION_DECIDE)) {
 			Decide();
 		}
 	}
-	m_oldKey = key;
-}
-
-
-
-/**
- * @brief そのボタンを押した瞬間かを調べる
- *
- * @param[in] key    今のキー情報
- * @param[in] keyBit 調べるボタン（PAD_INPUT_UP など）
- *
- * @return true：押した瞬間 / false：それ以外
- */
-bool Pause::IsPressed(int key, int keyBit) {
-	return (key & keyBit) && !(m_oldKey & keyBit);
 }
 
 

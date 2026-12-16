@@ -48,8 +48,7 @@ void PlayerTechnique::Initialize() {
 /**
  * @brief 更新処理（ダッシュの開始と時間切れ）
  *
- * @param[in] key 現在のキー情報
- * @param[in] oldKey 前回のキー情報
+ * @param[in] canControl 操作できるか（怯み中は false）
  * @param[in] timeScale 前のフレームからの経過時間[秒]
  *
  * @return なし

@@ -51,14 +51,12 @@ void Player::Initialize(Vector2D startPosition) {
 /**
  * @brief 更新処理（移動・ジャンプ・ダッシュ・重力・着地）
  *
- * @param[in] key 現在のキー情報
- * @param[in] oldKey 前回のキー情報
  * @param[in] timeScale 前のフレームからの経過時間[秒]
- * @param[in] groundY 地面の高さ
+ * @param[in] stage ステージ（地面と足場）
  *
  * @return なし
  */
-void Player::Update(int key, int oldKey, float timeScale,Stage& stage){
+void Player::Update(float timeScale, Stage& stage){
 	float groundY = stage.GetGroundY();          // 地面の高さ（前は引数でもらっていた）
 	float prevFootY = m_position.y + 40.0f;
 	// 無敵時間を減らす

@@ -18,7 +18,7 @@
 /**
  * @brief ポーズ画面
  *
- * P キーで開いて、↑↓で選んでスペースで決定する。
+ * P／START で開いて、↑↓で選んで、スペース／A で決定する（B／Backspace で戻る）。
  * 「ゲームにもどる」「操作説明」はこのクラスの中で片づける。
  * 「やり直す」「タイトルへ」は場面を切りかえる必要があるので、GetAction() で場面に知らせる。
  */
@@ -44,7 +44,6 @@ private:
 	void Decide();           // 選んでいるメニューを決定する
 	void RenderMenu(int alpha);
 	void RenderHowTo();
-	bool IsPressed(int key, int keyBit);   // そのボタンを押した瞬間か
 
 	// メニューの番号
 	static constexpr int MENU_RESUME = 0;   // ゲームにもどる
@@ -60,8 +59,6 @@ private:
 	int   m_select;      // 選んでいるメニュー
 	int   m_action;      // 場面にやってほしいこと
 	float m_openTimer;   // 開いてからの時間[秒]（ふわっと出す演出用）
-	int   m_oldPKey;     // 前のフレームで P を押していたか
-	int   m_oldKey;      // 前のフレームのキー情報（↑↓・スペース）
 	int   m_titleFont;   // 「PAUSE」のフォント
 	int   m_menuFont;    // メニューのフォント
 };

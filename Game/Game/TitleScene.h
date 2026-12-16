@@ -61,8 +61,6 @@ private:
 	static constexpr int SPIRIT_COUNT = 40;
 	Spirit m_spirits[SPIRIT_COUNT];
 
-	int       m_key;         // 現在のキー情報
-	int       m_oldKey;      // 前回のキー情報
 	int       m_select;      // 選んでいるメニュー
 	float     m_time;        // タイトルが始まってからの時間[秒]
 	bool      m_isDecided;   // 決定したか（暗くなっている途中）

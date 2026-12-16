@@ -11,6 +11,7 @@
 // ヘッダファイルの読み込み ===============================================
 #include "pch.h"
 #include "SpecialAttack.h"
+#include "Game/System/InputManager.h"
 #include "Game/Game/Screen.h"
 #include <cmath>
 
@@ -37,8 +38,7 @@ SpecialAttack::SpecialAttack()
 /**
  * @brief 更新処理（ボタンで開始、まわりを回る、時間が来たら発射、飛んでいるお札を動かす）
  *
- * @param[in] key            現在のキー情報
- * @param[in] oldKey         前回のキー情報
+ * @param[in] canUse         必殺技を使えるか（チュートリアルでまだ教えていないときは false）
  * @param[in] timeScale      前のフレームからの経過時間[秒]（ヒットストップ・スロー込み）
  * @param[in] playerCenter   プレイヤーの中心
  * @param[in] targetPosition お札が追いかける位置（一番近い敵）
@@ -46,7 +46,7 @@ SpecialAttack::SpecialAttack()
  *
  * @return なし
  */
-void SpecialAttack::Update(int key, int oldKey, float timeScale, Vector2D playerCenter,
+void SpecialAttack::Update(bool canUse, float timeScale, Vector2D playerCenter,
 	Vector2D targetPosition, bool hasTarget) {
 	m_playerCenter = playerCenter;
 
@@ -59,9 +59,8 @@ void SpecialAttack::Update(int key, int oldKey, float timeScale, Vector2D player
 	}
 
 	// ボタンを押した瞬間に開始（使っていない・前のお札が全部消えたときだけ）
-	bool pressedNow    = (key & PAD_INPUT_2) != 0;
-	bool pressedBefore = (oldKey & PAD_INPUT_2) != 0;
-	if (pressedNow && !pressedBefore && m_state == STATE_NONE && !isFlying) {
+	bool isPressed = canUse && InputManager::GetInstance().IsPressed(InputManager::ACTION_SPECIAL);   // 必殺技（X／Y）を押した瞬間
+	if (isPressed && m_state == STATE_NONE && !isFlying) {
 		m_state = STATE_CUTIN;
 		m_timer = CUTIN_TIME;
 		m_orbitAngle = 0.0f;

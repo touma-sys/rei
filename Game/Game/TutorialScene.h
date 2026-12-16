@@ -69,8 +69,6 @@ private:
 	TutorialGhost m_ghosts[GHOST_COUNT];     // 練習用の幽霊（動かない）
 	Minion        m_minions[MINION_COUNT];   // 実戦の雑魚（追いかけてくる）
 
-	int   m_key;               // 現在のキー情報
-	int   m_oldKey;            // 前回のキー情報
 	int   m_dashCountAtStart;  // ダッシュのステップが始まったときのダッシュ回数
 	bool  m_wasProtecting;     // 前のフレームで必殺技の演出中だったか（使った瞬間を見つける）
 	float m_endTimer;          // 全部終わってからの時間[秒]

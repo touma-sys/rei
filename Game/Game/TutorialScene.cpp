@@ -13,6 +13,7 @@
 #include "TutorialScene.h"
 #include "Screen.h"
 #include "Game/System/ImageManager.h"
+#include "Game/System/InputManager.h"
 
 
 
@@ -24,9 +25,7 @@
  * @param なし
  */
 TutorialScene::TutorialScene()
-	: m_key{ 0 }
-	, m_oldKey{ 0 }
-	, m_dashCountAtStart{ 0 }
+	: m_dashCountAtStart{ 0 }
 	, m_wasProtecting{ false }
 	, m_endTimer{ 0.0f }
 {
@@ -45,10 +44,6 @@ void TutorialScene::Initialize() {
 	m_stage.Initialize();
 	m_player.Initialize(Vector2D{ 100.0f, 100.0f });
 	m_guide.Initialize();
-
-	// タイトルで押したスペースキーを、押した瞬間と思わないように
-	m_key = GetJoypadInputState(DX_INPUT_KEY_PAD1);
-	m_oldKey = m_key;
 }
 
 
@@ -103,16 +98,15 @@ void TutorialScene::Update(float elapsedTime) {
 		return;
 	}
 
-	// ===== キー入力 =====
-	m_oldKey = m_key;
-	m_key = GetJoypadInputState(DX_INPUT_KEY_PAD1);
+	// ===== 入力（キーボードとコントローラー） =====
+	InputManager& input = InputManager::GetInstance();
 
 	// ===== プレイヤー（ジャンプした瞬間を見つけるため、動かす前に地面にいたか覚えておく） =====
 	float groundY = m_stage.GetGroundY();
 	bool wasGrounded = m_player.IsGrounded();
 	m_stage.Update(gameTime);
-	m_player.Update(m_key, m_oldKey, gameTime, m_stage);
-	bool isJumped = wasGrounded && !m_player.IsGrounded() && (m_key & PAD_INPUT_UP);
+	m_player.Update(gameTime, m_stage);
+	bool isJumped = wasGrounded && !m_player.IsGrounded() && input.IsDown(InputManager::ACTION_JUMP);
 
 	// ===== 敵 =====
 	for (int i = 0; i < GHOST_COUNT; i++) {
@@ -129,19 +123,14 @@ void TutorialScene::Update(float elapsedTime) {
 	bool hasTarget = FindNearestTarget(playerCenter, target);
 
 	// ===== お札（お札のステップから使える） =====
-	if (step >= TutorialGuide::STEP_OFUDA && (m_key & PAD_INPUT_3) && !(m_oldKey & PAD_INPUT_3)) {
+	if (step >= TutorialGuide::STEP_OFUDA && input.IsPressed(InputManager::ACTION_OFUDA)) {
 		m_ofudaManager.Fire(m_player.GetPosition(), Vector2D{ m_player.GetFacing(), 0.0f });
 	}
 	m_ofudaManager.Update(gameTime, target, hasTarget);
 
-	// ===== 必殺技（必殺技のステップから使える。それより前は X キーを押していないことにする） =====
-	int specialKey = m_key;
-	int specialOldKey = m_oldKey;
-	if (step < TutorialGuide::STEP_SPECIAL) {
-		specialKey &= ~PAD_INPUT_2;
-		specialOldKey &= ~PAD_INPUT_2;
-	}
-	m_special.Update(specialKey, specialOldKey, gameTime, playerCenter, target, hasTarget);
+	// ===== 必殺技（必殺技のステップから使える） =====
+	bool canUseSpecial = (step >= TutorialGuide::STEP_SPECIAL);
+	m_special.Update(canUseSpecial, gameTime, playerCenter, target, hasTarget);
 
 	// ===== 当たり判定・進み具合 =====
 	CheckHits(step);
@@ -199,11 +188,12 @@ void TutorialScene::StartStep(int step) {
  */
 void TutorialScene::UpdateProgress(int step, float timeScale, bool isJumped) {
 	bool isProtecting = m_special.IsProtecting();
+	InputManager& input = InputManager::GetInstance();
 
 	switch (step) {
 	case TutorialGuide::STEP_MOVE:
 		// 左右を押している時間を足していく
-		if ((m_key & PAD_INPUT_LEFT) || (m_key & PAD_INPUT_RIGHT)) {
+		if (input.IsDown(InputManager::ACTION_LEFT) || input.IsDown(InputManager::ACTION_RIGHT)) {
 			m_guide.AddProgress(timeScale);
 		}
 		break;

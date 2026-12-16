@@ -38,7 +38,7 @@ public:
 	SpecialAttack();
 
 	// 更新処理（ゲームの時間で進む部分）
-	void Update(int key, int oldKey, float timeScale, Vector2D playerCenter,
+	void Update(bool canUse, float timeScale, Vector2D playerCenter,
 		Vector2D targetPosition, bool hasTarget);
 	void UpdateFreeze(float elapsedTime);   // カットイン中の更新（GameScene が本当の時間で呼ぶ）
 	bool IsFreezing();                      // カットイン中か（GameScene はこの間ほかを止める）

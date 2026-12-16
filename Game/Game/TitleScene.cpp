@@ -13,6 +13,7 @@
 #include "TitleScene.h"
 #include "Game/System/ImageManager.h"
 #include "Game/System/FontManager.h"
+#include "Game/System/InputManager.h"
 #include <cmath>
 #include <cwchar>
 
@@ -22,8 +23,8 @@
 // 定数の定義 =============================================================
 namespace
 {
-	const wchar_t* const GAME_TITLE = L"タイトル名";              // ゲームの名前（決まったらここを変える）
-	const wchar_t* const SUB_TITLE  = L"― 霊力で祓う2Dアクション ―";
+	const wchar_t* const GAME_TITLE = L"AFTER LIGHT 送リ火";              // ゲームの名前（決まったらここを変える）
+	const wchar_t* const SUB_TITLE  = L"霊力で祓う2Dアクション";
 	const wchar_t* const MENU_TEXT[] = { L"ボス戦", L"チュートリアル" };
 }
 
@@ -38,8 +39,6 @@ namespace
  */
 TitleScene::TitleScene()
 	: m_spirits{}
-	, m_key{ 0 }
-	, m_oldKey{ 0 }
 	, m_select{ MENU_BOSS }
 	, m_time{ 0.0f }
 	, m_isDecided{ false }
@@ -51,16 +50,13 @@ TitleScene::TitleScene()
 
 
 /**
- * @brief 初期化処理（今のキーの状態を覚えて、光の粒をばらまく）
+ * @brief 初期化処理（光の粒をばらまく）
  *
  * @param なし
  *
  * @return なし
  */
 void TitleScene::Initialize() {
-	m_key = GetJoypadInputState(DX_INPUT_KEY_PAD1);
-	m_oldKey = m_key;
-
 	for (Spirit& spirit : m_spirits) {
 		spirit.x = (float)GetRand(Screen::WIDTH);
 		spirit.y = (float)GetRand(Screen::HEIGHT);
@@ -73,7 +69,7 @@ void TitleScene::Initialize() {
 
 
 /**
- * @brief 更新処理（↑↓でメニューを選んで、スペースキーで決定）
+ * @brief 更新処理（↑↓でメニューを選んで、スペース／A で決定）
  *
  * @param[in] elapsedTime 前のフレームからの経過時間[秒]
  *
@@ -100,21 +96,18 @@ void TitleScene::Update(float elapsedTime) {
 		return;
 	}
 
-	m_oldKey = m_key;
-	m_key = GetJoypadInputState(DX_INPUT_KEY_PAD1);
+	InputManager& input = InputManager::GetInstance();
 
 	// ↑↓：選ぶメニューを変える（端まで行ったら反対の端へ）
-	if ((m_key & PAD_INPUT_UP) && !(m_oldKey & PAD_INPUT_UP)) {
+	if (input.IsPressed(InputManager::ACTION_UP)) {
 		m_select = (m_select + MENU_COUNT - 1) % MENU_COUNT;
 	}
-	if ((m_key & PAD_INPUT_DOWN) && !(m_oldKey & PAD_INPUT_DOWN)) {
+	if (input.IsPressed(InputManager::ACTION_DOWN)) {
 		m_select = (m_select + 1) % MENU_COUNT;
 	}
 
-	// スペースキー：決定（明るくなりきってから受けつける）
-	bool pressNow = (m_key & PAD_INPUT_10) != 0;
-	bool pressBefore = (m_oldKey & PAD_INPUT_10) != 0;
-	if (pressNow && !pressBefore && m_time >= FADE_IN_TIME) {
+	// 決定（スペース／A）：明るくなりきってから受けつける
+	if (input.IsPressed(InputManager::ACTION_DECIDE) && m_time >= FADE_IN_TIME) {
 		m_isDecided = true;
 		m_decided = (m_select == MENU_BOSS) ? SceneType::Game : SceneType::Tutorial;
 	}

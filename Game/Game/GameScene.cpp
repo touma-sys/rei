@@ -15,6 +15,7 @@
 #include "Screen.h"
 #include "Game/System/ImageManager.h"
 #include "ResultData.h"
+#include "Game/System/InputManager.h"
 
 
 
@@ -26,9 +27,7 @@
  * @param なし
  */
 GameScene::GameScene()
-	: m_key{ 0 }
-	, m_oldKey{ 0 }
-	, m_isHit{ 0 }
+	: m_isHit{ 0 }
 	, m_endTimer{0}
 	, m_playTime{ 0.0f }
 	, m_specialCount{ 0 }
@@ -129,13 +128,12 @@ void GameScene::Update(float elapsedTime)
 		return;
 	}
 
-	// キー入力の取得
-	m_oldKey = m_key;
-	m_key = GetJoypadInputState(DX_INPUT_KEY_PAD1);
+	// 入力（キーボードとコントローラー）
+	InputManager& input = InputManager::GetInstance();
 	// ゲームの更新	
 	m_stage.Update(gameTime);
 	m_enemy.Update(gameTime, m_player.GetPosition(), m_stage.GetGroundY());
-	m_player.Update(m_key, m_oldKey, gameTime, m_stage);	//m_isHit = IsOverlap(m_player.GetPosition()m_enemy.GrtRect);
+	m_player.Update(gameTime, m_stage);	//m_isHit = IsOverlap(m_player.GetPosition()m_enemy.GrtRect);
 	m_isHit = m_enemy.IsAlive() && IsOverlap(m_player.GetRect(), m_enemy.GetRect());
 	//ダッシュ攻撃の攻撃力の数値変えれる
 	if (m_isHit && m_player.IsDashing() && m_player.GetDashCount() != m_enemy.GetLastHitDash()) {
@@ -147,9 +145,8 @@ void GameScene::Update(float elapsedTime)
 		m_enemy.OnHitDash(m_player.GetDashCount());
 	}
 
-	bool shotNow = (m_key & PAD_INPUT_3) != 0;
-	bool shotBefore = (m_oldKey & PAD_INPUT_3) != 0;
-	if (shotNow && !shotBefore) {
+	// お札（C／X）：押した瞬間に投げる
+	if (input.IsPressed(InputManager::ACTION_OFUDA)) {
 		m_OfudaManager.Fire(m_player.GetPosition(), Vector2D{ m_player.GetFacing(),0.0f });
 	}
 	m_OfudaManager.Update(gameTime, m_enemy.GetPosition(), m_enemy.IsAlive());
@@ -190,7 +187,7 @@ void GameScene::Update(float elapsedTime)
 	Vector2D playerCenter{ playerRect.x + playerRect.width / 2.0f, playerRect.y + playerRect.height / 2.0f };
 	Vector2D specialTarget{};
 	bool hasSpecialTarget = FindSpecialTarget(playerCenter, specialTarget);   // 一番近い敵（ボスは本物だけ）
-	m_specialsttack.Update(m_key, m_oldKey, gameTime, playerCenter, specialTarget, hasSpecialTarget);
+	m_specialsttack.Update(true, gameTime, playerCenter, specialTarget, hasSpecialTarget);
 	// 演出が始まった瞬間＝必殺技を使った（リザルトのランクに使う）
 	if (m_specialsttack.IsProtecting() && !m_wasProtecting) {
 		m_specialCount++;

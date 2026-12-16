@@ -58,8 +58,6 @@ private:
 	static constexpr float MENU_TIME     = 2.9f;   // メニューが出る時間（これより前は選べない）
 
 	bool  m_isClear;   // クリアしたか
-	int   m_key;       // 現在のキー情報
-	int   m_oldKey;    // 前回のキー情報
 	int   m_select;    // 選んでいるメニュー
 	float m_time;      // リザルトが始まってからの時間[秒]
 };

@@ -34,7 +34,7 @@ public:
 	void Initialize(Vector2D startPositio);
 
 	// 更新処理
-	void Update(int key, int oldKey, float timeScale,Stage& stage);
+	void Update(float timeScale, Stage& stage);
 	// 描画処理
 	void Render();
 
