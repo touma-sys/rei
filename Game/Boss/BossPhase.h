@@ -8,6 +8,7 @@ public:
 
 	BossPhase();
 
+	void StartFrom(int phase);        // その形態から始める（「この形態から再挑戦」で使う）
 	void OnHPZero();                  // 体力が0になったときに Boss が呼ぶ（最後の形態でなければ、切りかわりを始める）
 	void Update(float elapsedTime);   // タイマーを進める（切りかわりが終わったら、次の形態にする）
 

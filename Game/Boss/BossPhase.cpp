@@ -90,3 +90,24 @@ bool BossPhase::IsJustChanged() {
 	m_justChanged = false;         // ② 合図を false に戻す
 	return result;                 // ③ 覚えておいた値を返す
 }
+
+
+
+/**
+ * @brief その形態から始める（「この形態から再挑戦」で使う。切りかわりの途中ではない状態にする）
+ *
+ * @param[in] phase 始める形態（1〜LAST_PHASE）
+ *
+ * @return なし
+ */
+void BossPhase::StartFrom(int phase) {
+	if (phase < 1) {
+		phase = 1;
+	}
+	if (phase > LAST_PHASE) {
+		phase = LAST_PHASE;
+	}
+	m_phase = phase;
+	m_changeTimer = 0.0f;
+	m_justChanged = false;
+}

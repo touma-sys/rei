@@ -103,5 +103,6 @@ void ImageManager::LoadAll()
 		Load(L"summon", L"Resources/Textures/summon.png");           // 召喚の魔法陣
 		Load(L"ground", L"Resources/Textures/ground_100x50.png");    // 地面ブロック（100x50）
 		Load(L"platform", L"Resources/Textures/platform.png");   // 足場（560x77・上の面が y=0）
+		Load(L"title_logo", L"Resources/Textures/taitoru.jpeg");
 	}
 }

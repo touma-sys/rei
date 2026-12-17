@@ -290,6 +290,7 @@
     <Image Include="Resources\Textures\player.png" />
     <Image Include="Resources\Textures\player_waza.jpeg" />
     <Image Include="Resources\Textures\summon.png" />
+    <Image Include="Resources\Textures\taitoru.jpeg" />
     <Image Include="Resources\Textures\TridentLogo.png" />
     <ResourceCompile Include="EmbeddedResources\Resource.rc" />
     <!-- リソースファイル -->

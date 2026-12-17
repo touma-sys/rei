@@ -27,6 +27,7 @@
  *
  * ResultData に書かれた結果を、1行ずつ順番に出していく。
  * クリアなら最後にランクがドンと出る。そのあとメニュー（もう一度／タイトルへ）を選べる。
+ * 第2形態から上でやられたときは、メニューの一番上に「この形態から再挑戦」が出る。
  * 途中でスペースを押すと、演出をとばして全部出す。
  */
 class ResultScreen : public Scene
@@ -47,9 +48,10 @@ private:
 	int  GetLineAlpha(int index);   // その行の透明度（順番に出てくる）
 
 	// メニューの番号
-	static constexpr int MENU_RETRY = 0;   // もう一度
-	static constexpr int MENU_TITLE = 1;   // タイトルへ
-	static constexpr int MENU_COUNT = 2;
+	static constexpr int MENU_RETRY    = 0;   // もう一度（最初から）
+	static constexpr int MENU_TITLE    = 1;   // タイトルへ
+	static constexpr int MENU_CONTINUE = 2;   // この形態から再挑戦
+	static constexpr int MAX_MENU      = 3;   // メニューの数の最大
 
 	// 演出のタイミング[秒]
 	static constexpr float LINE_START    = 0.6f;   // 1行目が出る時間
@@ -60,4 +62,6 @@ private:
 	bool  m_isClear;   // クリアしたか
 	int   m_select;    // 選んでいるメニュー
 	float m_time;      // リザルトが始まってからの時間[秒]
+	int   m_menu[MAX_MENU];   // 上から順に、何のメニューか（MENU_RETRY など）
+	int   m_menuCount;   // 今出しているメニューの数（2か3）
 };

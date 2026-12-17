@@ -29,21 +29,31 @@
  */
 ResultScreen::ResultScreen(bool isClear)
 	: m_isClear{ isClear }
-	, m_select{ MENU_RETRY }
+	, m_select{ 0 }
 	, m_time{ 0.0f }
+	, m_menu{}
+	, m_menuCount{ 0 }
 {
 }
 
 
 
 /**
- * @brief 初期化処理（今はやることなし）
+ * @brief 初期化処理（出すメニューを決める）
  *
  * @param なし
  *
  * @return なし
  */
 void ResultScreen::Initialize() {
+	// 第2形態から上でやられたときだけ、一番上に「この形態から再挑戦」を出す
+	m_menuCount = 0;
+	if (!m_isClear && ResultData::GetInstance().GetReachedPhase() >= 2) {
+		m_menu[m_menuCount++] = MENU_CONTINUE;
+	}
+	m_menu[m_menuCount++] = MENU_RETRY;
+	m_menu[m_menuCount++] = MENU_TITLE;
+	m_select = 0;   // 一番上を選んでおく
 }
 
 
@@ -71,13 +81,23 @@ void ResultScreen::Update(float elapsedTime) {
 
 	// メニュー：↑↓で選んで、決定ボタンで決定
 	if (input.IsPressed(InputManager::ACTION_UP)) {
-		m_select = (m_select + MENU_COUNT - 1) % MENU_COUNT;
+		m_select = (m_select + m_menuCount - 1) % m_menuCount;
 	}
 	if (input.IsPressed(InputManager::ACTION_DOWN)) {
-		m_select = (m_select + 1) % MENU_COUNT;
+		m_select = (m_select + 1) % m_menuCount;
 	}
 	if (isDecide) {
-		m_nextScene = (m_select == MENU_RETRY) ? SceneType::Game : SceneType::Title;
+		int menu = m_menu[m_select];   // 選んでいるのは何のメニューか
+		if (menu == MENU_CONTINUE) {
+			ResultData::GetInstance().RequestContinue();   // 次の GameScene に「続きから」と伝える
+			m_nextScene = SceneType::Game;
+		}
+		else if (menu == MENU_RETRY) {
+			m_nextScene = SceneType::Game;   // 最初から
+		}
+		else {
+			m_nextScene = SceneType::Title;
+		}
 	}
 }
 
@@ -213,6 +233,12 @@ void ResultScreen::RenderClear() {
 
 		int labelFont = FontManager::GetInstance().Get(30, 4);
 		DrawStringToHandle(140, 410, L"ランク", GetColor(200, 200, 220), labelFont);
+		// 再挑戦したときは、その回数を小さく出す（ランクは変えない）
+		if (result.GetContinueCount() > 0) {
+			wchar_t continueText[32];
+			swprintf(continueText, 32, L"再挑戦 %d 回", result.GetContinueCount());
+			DrawStringToHandle(140, 456, continueText, GetColor(170, 170, 190), FontManager::GetInstance().Get(22, 4));
+		}
 
 		int rankFont = FontManager::GetInstance().Get(120, 9);
 		int width = GetDrawStringWidthToHandle(rank, (int)wcslen(rank), rankFont);
@@ -262,6 +288,11 @@ void ResultScreen::RenderGameOver() {
 	int minutes = (int)playTime / 60;
 	swprintf(text, 64, L"%02d:%04.1f", minutes, playTime - minutes * 60);
 	RenderLine(1, 290, L"タイム", text);
+
+	if (result.GetContinueCount() > 0) {
+		swprintf(text, 64, L"%d 回", result.GetContinueCount());
+		RenderLine(2, 350, L"再挑戦", text);
+	}
 }
 
 
@@ -274,24 +305,33 @@ void ResultScreen::RenderGameOver() {
  * @return なし
  */
 void ResultScreen::RenderMenu() {
-	const wchar_t* const MENU_TEXT[MENU_COUNT] = { L"もう一度ボス戦", L"タイトルへ" };
+	// メニューの文字（番号は MENU_RETRY / MENU_TITLE / MENU_CONTINUE の順）
+	wchar_t continueText[32];
+	swprintf(continueText, 32, L"第%d形態から再挑戦", ResultData::GetInstance().GetReachedPhase());
+	bool hasContinue = (m_menu[0] == MENU_CONTINUE);
+	const wchar_t* const MENU_TEXT[MAX_MENU] = {
+		hasContinue ? L"最初からやり直す" : L"もう一度ボス戦",
+		L"タイトルへ",
+		continueText,
+	};
 	constexpr int MENU_X = 160;
 	constexpr int MENU_Y = 540;
 	constexpr int MENU_SPACE = 52;
 	int font = FontManager::GetInstance().Get(30, 4);
 	unsigned int yellow = GetColor(255, 230, 80);
 
-	for (int i = 0; i < MENU_COUNT; i++) {
+	for (int i = 0; i < m_menuCount; i++) {
 		int y = MENU_Y + i * MENU_SPACE;
+		const wchar_t* menuText = MENU_TEXT[m_menu[i]];   // i 番目に出すメニューの文字
 		if (i == m_select) {
 			SetDrawBlendMode(DX_BLENDMODE_ALPHA, 70);
 			DrawBox(MENU_X - 30, y - 6, MENU_X + 330, y + 38, yellow, TRUE);
 			SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 			DrawStringToHandle(MENU_X - 24, y, L"▶", yellow, font);
-			DrawStringToHandle(MENU_X + 12, y, MENU_TEXT[i], yellow, font);
+			DrawStringToHandle(MENU_X + 12, y, menuText, yellow, font);
 		}
 		else {
-			DrawStringToHandle(MENU_X + 12, y, MENU_TEXT[i], GetColor(170, 170, 190), font);
+			DrawStringToHandle(MENU_X + 12, y, menuText, GetColor(170, 170, 190), font);
 		}
 	}
 }

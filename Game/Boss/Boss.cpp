@@ -487,3 +487,17 @@ int Boss::GetHP() {
 int Boss::GetMaxHP() {
 	return MAX_HP;
 }
+
+
+
+/**
+ * @brief その形態の始まりから戦う（「この形態から再挑戦」で使う。Initialize のあとに呼ぶ）
+ *
+ * @param[in] phase 始める形態（1〜3）
+ *
+ * @return なし
+ */
+void Boss::StartFromPhase(int phase) {
+	m_phase.StartFrom(phase);   // 形態を決める（切りかわりの途中ではない状態）
+	m_BossHP = MAX_HP;          // その形態の体力は満タン
+}

@@ -490,5 +490,8 @@
     <Image Include="EmbeddedResources\Icon\Game.ico">
       <Filter>EmbeddedResources\Icon</Filter>
     </Image>
+    <Image Include="Resources\Textures\taitoru.jpeg">
+      <Filter>Resources\Textures</Filter>
+    </Image>
   </ItemGroup>
 </Project>

@@ -59,4 +59,6 @@ private:
 	float   m_playTime;       ///< ボス戦が始まってからの時間[秒]（リザルトのタイム）
 	int     m_specialCount;   ///< 必殺技を使った回数（リザルトのランク）
 	bool    m_wasProtecting;  ///< 前のフレームで必殺技の演出中だったか（使った瞬間を見つける）
+	int     m_damageBefore;   ///< 再挑戦する前までに受けたダメージ（リザルトで足す）
+	int     m_continueCount;  ///< 再挑戦した回数
 };

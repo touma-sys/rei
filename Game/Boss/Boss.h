@@ -86,6 +86,9 @@ public:
 	void FireUltimate();                    // 全画面攻撃を出す（BTUltimate が呼ぶ）
 	bool ConsumeUltimateHit();              // 全画面攻撃が出たか（GameScene が受け取る。1回受け取ったら消える）
 	bool IsInSafeZone(Vector2D position);   // その位置が安全地帯の中か
+
+	// ===== 再挑戦 =====
+	void StartFromPhase(int phase);   // その形態の始まりから戦う（Initialize のあとに呼ぶ）
 private:
 	Vector2D m_Bossposition; // ボスの位置
 	bool m_isAlive;          // 生きているか

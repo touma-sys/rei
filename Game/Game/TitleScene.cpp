@@ -23,8 +23,6 @@
 // 定数の定義 =============================================================
 namespace
 {
-	const wchar_t* const GAME_TITLE = L"AFTER LIGHT 送リ火";              // ゲームの名前（決まったらここを変える）
-	const wchar_t* const SUB_TITLE  = L"霊力で祓う2Dアクション";
 	const wchar_t* const MENU_TEXT[] = { L"ボス戦", L"チュートリアル", L"ゲーム終了" };
 }
 
@@ -148,10 +146,17 @@ void TitleScene::Render() {
 
 	// ゲーム名（影 → 金色）
 	int titleFont = FontManager::GetInstance().Get(88, 8);
-	DrawStringToHandle(106, 156, GAME_TITLE, GetColor(0, 0, 0), titleFont);
-	DrawStringToHandle(100, 150, GAME_TITLE, GetColor(255, 225, 140), titleFont);
-	DrawStringToHandle(110, 260, SUB_TITLE, GetColor(220, 210, 255), FontManager::GetInstance().Get(26, 4));
-
+	int logoHandle = ImageManager::GetInstance().Get(L"title_logo");
+	int logoW = 0;
+	int logoH = 0;
+	GetGraphSize(logoHandle, &logoW, &logoH);          // 画像のもとの大きさを調べる
+	constexpr int LOGO_X = -120;                         // 左上の位置
+	constexpr int LOGO_Y = 90;
+	constexpr int LOGO_DRAW_W = 1020;                   // 画面に出す幅
+	int logoDrawH = LOGO_DRAW_W * logoH / logoW;       // 縦横の比率を変えずに高さを決める
+	SetDrawBlendMode(DX_BLENDMODE_ADD, 255);    // 加算：黒に近い色ほど見えなくなる
+	DrawExtendGraph(LOGO_X, LOGO_Y, LOGO_X + LOGO_DRAW_W, LOGO_Y + logoDrawH, logoHandle, TRUE);
+	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);  // もとにもどす
 	RenderMenu();
 
 	// 黒からふわっと明るくなる・決定したら暗くなる

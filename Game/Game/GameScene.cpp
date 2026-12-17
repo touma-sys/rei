@@ -32,6 +32,8 @@ GameScene::GameScene()
 	, m_playTime{ 0.0f }
 	, m_specialCount{ 0 }
 	, m_wasProtecting{ false }
+	, m_damageBefore{ 0 }
+	, m_continueCount{ 0 }
 {
 	
 }
@@ -56,6 +58,16 @@ void GameScene::Initialize()
 	// ゲームの初期化
 	m_player.Initialize(Vector2D{ 100.0f,100.0f });
 	m_boss.Initialize(Vector2D{ 900.0f, 300.0f });
+
+	// 「この形態から再挑戦」で来たとき：前の続きから始める（プレイヤーの体力・霊力は満タン）
+	ResultData& result = ResultData::GetInstance();
+	if (result.TakeContinueRequest()) {
+		m_boss.StartFromPhase(result.GetReachedPhase());   // やられた形態の始まりから
+		m_playTime     = result.GetPlayTime();             // タイマーは、やられたときの時間から
+		m_specialCount = result.GetSpecialCount();         // 必殺技の回数も引きつぐ
+		m_damageBefore = result.GetDamageTaken();          // 受けたダメージも足していく
+		m_continueCount = result.GetContinueCount() + 1;
+	}
 }
 
 
@@ -92,7 +104,7 @@ void GameScene::Update(float elapsedTime)
 		if (m_endTimer >= 2.0f) {          // 2秒こえたら
 			// 結果を書いてから、リザルトへ
 			ResultData::GetInstance().Set(false, m_playTime,
-				m_player.GetMaxHP() - m_player.GetHP(), m_specialCount, m_boss.GetPhase());
+				m_damageBefore + m_player.GetMaxHP() - m_player.GetHP(), m_specialCount, m_boss.GetPhase(), m_continueCount);
 			m_nextScene = SceneType::GameOver;   // メモを書く
 	
 		}
@@ -104,7 +116,7 @@ void GameScene::Update(float elapsedTime)
 		if (m_endTimer >= 2.0f) {          // 2秒こえたら
 			// 結果を書いてから、リザルトへ
 			ResultData::GetInstance().Set(true, m_playTime,
-				m_player.GetMaxHP() - m_player.GetHP(), m_specialCount, m_boss.GetPhase());
+				m_damageBefore + m_player.GetMaxHP() - m_player.GetHP(), m_specialCount, m_boss.GetPhase(), m_continueCount);
 			m_nextScene = SceneType::GameClear;   // メモを書く
 
 		}

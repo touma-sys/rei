@@ -27,6 +27,8 @@ ResultData::ResultData()
 	, m_damageTaken{ 0 }
 	, m_specialCount{ 0 }
 	, m_reachedPhase{ 1 }
+	, m_continueCount{ 0 }
+	, m_isContinueRequested{ false }
 {
 }
 
@@ -54,15 +56,17 @@ ResultData& ResultData::GetInstance() {
  * @param[in] damageTaken  受けたダメージ
  * @param[in] specialCount 必殺技を使った回数
  * @param[in] reachedPhase どの形態まで行ったか
+ * @param[in] continueCount 再挑戦した回数
  *
  * @return なし
  */
-void ResultData::Set(bool isClear, float playTime, int damageTaken, int specialCount, int reachedPhase) {
+void ResultData::Set(bool isClear, float playTime, int damageTaken, int specialCount, int reachedPhase, int continueCount) {
 	m_isClear = isClear;
 	m_playTime = playTime;
 	m_damageTaken = damageTaken;
 	m_specialCount = specialCount;
 	m_reachedPhase = reachedPhase;
+	m_continueCount = continueCount;
 }
 
 
@@ -177,4 +181,45 @@ const wchar_t* ResultData::GetRank() {
 		return L"B";
 	}
 	return L"C";
+}
+
+
+
+/**
+ * @brief 再挑戦した回数を取得する
+ *
+ * @param なし
+ *
+ * @return 再挑戦した回数
+ */
+int ResultData::GetContinueCount() {
+	return m_continueCount;
+}
+
+
+
+/**
+ * @brief 「この形態から再挑戦」を頼む（ResultScreen が、ボス戦へ切りかえる前に呼ぶ）
+ *
+ * @param なし
+ *
+ * @return なし
+ */
+void ResultData::RequestContinue() {
+	m_isContinueRequested = true;
+}
+
+
+
+/**
+ * @brief 再挑戦を頼まれていたかを受け取る（GameScene が始まるときに呼ぶ。1回受け取ったら消える）
+ *
+ * @param なし
+ *
+ * @return true：再挑戦 / false：最初から
+ */
+bool ResultData::TakeContinueRequest() {
+	bool result = m_isContinueRequested;   // ① 今の合図を覚えておく
+	m_isContinueRequested = false;         // ② 合図を消す（次に最初から始めたときに、続きにならないように）
+	return result;                         // ③ 覚えておいた値を返す
 }
