@@ -128,12 +128,11 @@ void GameScene::Update(float elapsedTime)
 		return;
 	}
 
-	// 入力（キーボードとコントローラー）
-	InputManager& input = InputManager::GetInstance();
 	// ゲームの更新	
 	m_stage.Update(gameTime);
 	m_enemy.Update(gameTime, m_player.GetPosition(), m_stage.GetGroundY());
-	m_player.Update(gameTime, m_stage);	//m_isHit = IsOverlap(m_player.GetPosition()m_enemy.GrtRect);
+	m_player.Update(gameTime, m_stage);
+	bool wasEnemyAlive = m_enemy.IsAlive();   // このフレームで祓ったかを、あとで調べるため	//m_isHit = IsOverlap(m_player.GetPosition()m_enemy.GrtRect);
 	m_isHit = m_enemy.IsAlive() && IsOverlap(m_player.GetRect(), m_enemy.GetRect());
 	//ダッシュ攻撃の攻撃力の数値変えれる
 	if (m_isHit && m_player.IsDashing() && m_player.GetDashCount() != m_enemy.GetLastHitDash()) {
@@ -145,8 +144,8 @@ void GameScene::Update(float elapsedTime)
 		m_enemy.OnHitDash(m_player.GetDashCount());
 	}
 
-	// お札（C／X）：押した瞬間に投げる
-	if (input.IsPressed(InputManager::ACTION_OFUDA)) {
+	// お札：プレイヤーが投げたら（霊力が足りたら）お札を出す
+	if (m_player.IsOfudaThrown()) {
 		m_OfudaManager.Fire(m_player.GetPosition(), Vector2D{ m_player.GetFacing(),0.0f });
 	}
 	m_OfudaManager.Update(gameTime, m_enemy.GetPosition(), m_enemy.IsAlive());
@@ -187,7 +186,7 @@ void GameScene::Update(float elapsedTime)
 	Vector2D playerCenter{ playerRect.x + playerRect.width / 2.0f, playerRect.y + playerRect.height / 2.0f };
 	Vector2D specialTarget{};
 	bool hasSpecialTarget = FindSpecialTarget(playerCenter, specialTarget);   // 一番近い敵（ボスは本物だけ）
-	m_specialsttack.Update(true, gameTime, playerCenter, specialTarget, hasSpecialTarget);
+	m_specialsttack.Update(true, m_player.GetSpiritGauge(), gameTime, playerCenter, specialTarget, hasSpecialTarget);
 	// 演出が始まった瞬間＝必殺技を使った（リザルトのランクに使う）
 	if (m_specialsttack.IsProtecting() && !m_wasProtecting) {
 		m_specialCount++;
@@ -204,6 +203,11 @@ void GameScene::Update(float elapsedTime)
 		m_boss.ClearBullets();
 	}
 	m_boss.Update(gameTime, m_player.GetPosition(), m_stage.GetGroundY());
+
+	// 幽霊を祓った（このフレームで倒れた）→ 霊力が回復する
+	if (wasEnemyAlive && !m_enemy.IsAlive()) {
+		m_player.OnPurify();
+	}
 
 	// ===== 召喚された雑魚への攻撃 =====
 	for (int i = 0; i < Minions::MAX_MINIONS; i++) {
@@ -231,6 +235,11 @@ void GameScene::Update(float elapsedTime)
 		// 必殺技
 		if (m_specialsttack.CheckHitEnemy(minion)) {
 			m_hitstop.Start(0.05f);
+		}
+
+		// 祓った（このフレームで倒れた）→ 霊力が回復する
+		if (!minion.IsAlive()) {
+			m_player.OnPurify();
 		}
 	}
 

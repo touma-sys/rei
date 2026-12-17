@@ -39,6 +39,7 @@ SpecialAttack::SpecialAttack()
  * @brief 更新処理（ボタンで開始、まわりを回る、時間が来たら発射、飛んでいるお札を動かす）
  *
  * @param[in] canUse         必殺技を使えるか（チュートリアルでまだ教えていないときは false）
+ * @param[in,out] spirit     霊力ゲージ（始めたら SPIRIT_COST だけ減らす）
  * @param[in] timeScale      前のフレームからの経過時間[秒]（ヒットストップ・スロー込み）
  * @param[in] playerCenter   プレイヤーの中心
  * @param[in] targetPosition お札が追いかける位置（一番近い敵）
@@ -46,7 +47,7 @@ SpecialAttack::SpecialAttack()
  *
  * @return なし
  */
-void SpecialAttack::Update(bool canUse, float timeScale, Vector2D playerCenter,
+void SpecialAttack::Update(bool canUse, SpiritGauge& spirit, float timeScale, Vector2D playerCenter,
 	Vector2D targetPosition, bool hasTarget) {
 	m_playerCenter = playerCenter;
 
@@ -60,7 +61,8 @@ void SpecialAttack::Update(bool canUse, float timeScale, Vector2D playerCenter,
 
 	// ボタンを押した瞬間に開始（使っていない・前のお札が全部消えたときだけ）
 	bool isPressed = canUse && InputManager::GetInstance().IsPressed(InputManager::ACTION_SPECIAL);   // 必殺技（X／Y）を押した瞬間
-	if (isPressed && m_state == STATE_NONE && !isFlying) {
+	// 霊力が足りるときだけ始める（Use は減らしてしまうので、条件の一番最後に書く）
+	if (isPressed && m_state == STATE_NONE && !isFlying && spirit.Use(SPIRIT_COST)) {
 		m_state = STATE_CUTIN;
 		m_timer = CUTIN_TIME;
 		m_orbitAngle = 0.0f;

@@ -19,6 +19,7 @@ enum class SceneType
 	Tutorial,   // チュートリアル
 	GameClear,  // リザルト（クリア）
 	GameOver,   // リザルト（負け）
+	Exit,       // ゲームを終わる（タイトルの「ゲーム終了」）
 };
 class Scene
 {

@@ -106,3 +106,17 @@ void Game::Finalize()
 	// フォントも全部片づける
 	FontManager::GetInstance().Clear();
 }
+
+
+
+/**
+ * @brief ゲームを終わるかを取得する（WinMain のループが見る）
+ *
+ * @param なし
+ *
+ * @return true：終わる / false：続ける
+ */
+bool Game::IsEnd()
+{
+	return m_sceneManager.IsEnd();
+}

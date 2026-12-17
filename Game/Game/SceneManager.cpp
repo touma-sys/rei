@@ -70,7 +70,10 @@ void SceneManager::Update(float elapsedTime) {
 	m_currentScene->Update(elapsedTime);   // 今の場面を動かす
 
 	SceneType next = m_currentScene->GetNextScene();   // メモを見る
-	if (next != SceneType::None) {
+	if (next == SceneType::Exit) {
+		m_isEnd = true;                    // ゲーム終了：場面は切りかえず、WinMain のループを終わらせる
+	}
+	else if (next != SceneType::None) {
 		ChangeScene(next);                 // 切りかえる
 	}
 }
@@ -97,4 +100,17 @@ void SceneManager::Finalize() {
 	if (m_currentScene) {
 		m_currentScene->Finalize();
 	}
+}
+
+
+
+/**
+ * @brief ゲームを終わるかを取得する（タイトルで「ゲーム終了」が選ばれたら true）
+ *
+ * @param なし
+ *
+ * @return true：終わる / false：続ける
+ */
+bool SceneManager::IsEnd() {
+	return m_isEnd;
 }

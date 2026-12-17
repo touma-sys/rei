@@ -22,8 +22,10 @@ public:
 	void Update(float elapsedTime);     // 今の場面を動かして、必要なら切りかえる
 	void Render();                      // 今の場面を描く
 	void Finalize();                    // 終わるときの片づけ
+	bool IsEnd();                       // ゲームを終わるか（「ゲーム終了」が選ばれたら true）
 
 private:
 	void ChangeScene(SceneType type);   // 場面を切りかえる
 	std::unique_ptr<Scene> m_currentScene;   // 今の場面
+	bool m_isEnd = false;                    // ゲームを終わるか
 };

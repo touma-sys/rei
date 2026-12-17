@@ -39,7 +39,7 @@ void InputManager::Update() {
 
 	// ④ ボタン：キーボード または Xboxのボタン
 	m_isDown[ACTION_JUMP] = CheckHitKey(KEY_INPUT_UP) || (hasPad && pad.Buttons[XINPUT_BUTTON_A]);
-	m_isDown[ACTION_DASH] = CheckHitKey(KEY_INPUT_Z) || (hasPad && pad.Buttons[XINPUT_BUTTON_RIGHT_SHOULDER]);  // RB
+	m_isDown[ACTION_DASH] = CheckHitKey(KEY_INPUT_Z) || (hasPad && pad.Buttons[XINPUT_BUTTON_B]);  
 	m_isDown[ACTION_OFUDA] = CheckHitKey(KEY_INPUT_C) || (hasPad && pad.Buttons[XINPUT_BUTTON_X]);
 	m_isDown[ACTION_SPECIAL] = CheckHitKey(KEY_INPUT_X) || (hasPad && pad.Buttons[XINPUT_BUTTON_Y]);
 	m_isDown[ACTION_PAUSE] = CheckHitKey(KEY_INPUT_P) || (hasPad && pad.Buttons[XINPUT_BUTTON_START]);

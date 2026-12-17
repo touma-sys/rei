@@ -44,6 +44,7 @@ Player::Player()
  */
 void Player::Initialize(Vector2D startPosition) {
 	m_position= startPosition;
+	m_spirit.Initialize();   // 霊力を満タンにする
 }
 
 
@@ -68,11 +69,14 @@ void Player::Update(float timeScale, Stage& stage){
 	m_flinching.Update(timeScale);
 	bool canControl = !isFlinching;                       // 怯み中は操作できない
 	InputManager& input = InputManager::GetInstance();    // 長いので短い名前で使う
+	m_spirit.Update(timeScale);   // 霊力は、何もしなくてもゆっくり回復する
 	
 
-	// お札を投げた瞬間（GameScene と同じキー）→ しばらくお札投げの絵にする
-	if (canControl && input.IsPressed(InputManager::ACTION_OFUDA)) {
-		m_throwTimer = THROW_ANIM_TIME;   // もとからあった行
+	// お札：押した瞬間に、霊力が足りれば投げる（場面が IsOfudaThrown() を見てお札を出す）
+	m_isOfudaThrown = false;
+	if (canControl && m_canUseOfuda && input.IsPressed(InputManager::ACTION_OFUDA) && m_spirit.Use(OFUDA_COST)) {
+		m_isOfudaThrown = true;
+		m_throwTimer = THROW_ANIM_TIME;   // しばらくお札投げの絵にする
 	}
 	if (m_throwTimer > 0.0f) {
 		m_throwTimer -= timeScale;
@@ -81,7 +85,7 @@ void Player::Update(float timeScale, Stage& stage){
 	// 左右のどちらかを押していたら「動いている」
 	m_isMoving = canControl &&
 		(input.IsDown(InputManager::ACTION_LEFT) || input.IsDown(InputManager::ACTION_RIGHT));
-	m_technique.Update(canControl, timeScale);
+	m_technique.Update(canControl, m_spirit, timeScale);
 	float m_moveX = 0.0f;
 	if (canControl && input.IsDown(InputManager::ACTION_LEFT)) {
 		m_position.x -= MOVE_SPEED* timeScale;
@@ -276,6 +280,10 @@ void Player::TakeDamage(int damage) {
 	if (m_invincibleTimer > 0.0f || m_hp <= 0) {
 		return;
 	}
+	// 霊力が少ないと、霊への耐性が弱くなって、受けるダメージが1増える
+	if (IsSpiritLow()) {
+		damage += 1;
+	}
 	m_hp -= damage;
 	if (m_hp < 0) {
 		m_hp = 0;
@@ -432,4 +440,95 @@ bool Player::IsGrounded() {
  */
 int Player::GetMaxHP() {
 	return MAX_HP;
+}
+
+
+
+/**
+ * @brief お札を使えるかを決める（チュートリアルで、まだ教えていないときは false にする）
+ *
+ * @param[in] isEnabled true：使える / false：使えない
+ *
+ * @return なし
+ */
+void Player::SetOfudaEnabled(bool isEnabled) {
+	m_canUseOfuda = isEnabled;
+}
+
+
+
+/**
+ * @brief このフレームでお札を投げたかを取得する（霊力が足りて、投げられたときだけ true）
+ *
+ * @param なし
+ *
+ * @return true：投げた / false：投げていない
+ */
+bool Player::IsOfudaThrown() {
+	return m_isOfudaThrown;
+}
+
+
+
+/**
+ * @brief 敵を祓ったときに呼ぶ（霊力が回復する）
+ *
+ * @param なし
+ *
+ * @return なし
+ */
+void Player::OnPurify() {
+	m_spirit.Recover(PURIFY_RECOVERY);
+}
+
+
+
+/**
+ * @brief 今の霊力を取得する
+ *
+ * @param なし
+ *
+ * @return 今の霊力
+ */
+float Player::GetSpirit() {
+	return m_spirit.GetValue();
+}
+
+
+
+/**
+ * @brief 最大の霊力を取得する
+ *
+ * @param なし
+ *
+ * @return 最大の霊力
+ */
+float Player::GetMaxSpirit() {
+	return m_spirit.GetMax();
+}
+
+
+
+/**
+ * @brief 霊力が少ないかを取得する（少ないと受けるダメージが1増える）
+ *
+ * @param なし
+ *
+ * @return true：少ない（LOW_SPIRIT より下） / false：足りている
+ */
+bool Player::IsSpiritLow() {
+	return m_spirit.GetValue() < LOW_SPIRIT;
+}
+
+
+
+/**
+ * @brief 霊力ゲージそのものを取得する（必殺技が霊力を使うため）
+ *
+ * @param なし
+ *
+ * @return 霊力ゲージ（参照なので、受け取った側が減らすとプレイヤーの霊力が減る）
+ */
+SpiritGauge& Player::GetSpiritGauge() {
+	return m_spirit;
 }

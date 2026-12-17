@@ -105,6 +105,7 @@ void TutorialScene::Update(float elapsedTime) {
 	float groundY = m_stage.GetGroundY();
 	bool wasGrounded = m_player.IsGrounded();
 	m_stage.Update(gameTime);
+	m_player.SetOfudaEnabled(step >= TutorialGuide::STEP_OFUDA);   // お札はお札のステップから使える
 	m_player.Update(gameTime, m_stage);
 	bool isJumped = wasGrounded && !m_player.IsGrounded() && input.IsDown(InputManager::ACTION_JUMP);
 
@@ -123,14 +124,14 @@ void TutorialScene::Update(float elapsedTime) {
 	bool hasTarget = FindNearestTarget(playerCenter, target);
 
 	// ===== お札（お札のステップから使える） =====
-	if (step >= TutorialGuide::STEP_OFUDA && input.IsPressed(InputManager::ACTION_OFUDA)) {
+	if (m_player.IsOfudaThrown()) {   // 投げられた（ステップと霊力の条件は Player が見ている）
 		m_ofudaManager.Fire(m_player.GetPosition(), Vector2D{ m_player.GetFacing(), 0.0f });
 	}
 	m_ofudaManager.Update(gameTime, target, hasTarget);
 
 	// ===== 必殺技（必殺技のステップから使える） =====
 	bool canUseSpecial = (step >= TutorialGuide::STEP_SPECIAL);
-	m_special.Update(canUseSpecial, gameTime, playerCenter, target, hasTarget);
+	m_special.Update(canUseSpecial, m_player.GetSpiritGauge(), gameTime, playerCenter, target, hasTarget);
 
 	// ===== 当たり判定・進み具合 =====
 	CheckHits(step);
@@ -277,6 +278,11 @@ void TutorialScene::CheckHits(int step) {
 		if (m_special.CheckHitEnemy(*enemy)) {
 			m_hitstop.Start(0.05f);
 		}
+
+		// 祓った（このフレームで倒れた）→ 霊力が回復する
+		if (!enemy->IsAlive()) {
+			m_player.OnPurify();
+		}
 	}
 }
 
@@ -382,6 +388,7 @@ void TutorialScene::Render() {
 	m_player.Render();
 	m_ofudaManager.Render();
 	m_special.Render();
+	m_hud.RenderSpirit(m_player, 20, Screen::HEIGHT - 50);   // 霊力ゲージ（左下。上は説明パネルがあるので）
 
 	// 説明パネル（必殺技のカットイン中は、じゃまにならないように出さない）
 	if (!m_special.IsFreezing()) {

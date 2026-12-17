@@ -25,7 +25,7 @@ namespace
 {
 	const wchar_t* const GAME_TITLE = L"AFTER LIGHT 送リ火";              // ゲームの名前（決まったらここを変える）
 	const wchar_t* const SUB_TITLE  = L"霊力で祓う2Dアクション";
-	const wchar_t* const MENU_TEXT[] = { L"ボス戦", L"チュートリアル" };
+	const wchar_t* const MENU_TEXT[] = { L"ボス戦", L"チュートリアル", L"ゲーム終了" };
 }
 
 
@@ -109,7 +109,16 @@ void TitleScene::Update(float elapsedTime) {
 	// 決定（スペース／A）：明るくなりきってから受けつける
 	if (input.IsPressed(InputManager::ACTION_DECIDE) && m_time >= FADE_IN_TIME) {
 		m_isDecided = true;
-		m_decided = (m_select == MENU_BOSS) ? SceneType::Game : SceneType::Tutorial;
+		// 選んだメニューの行き先（暗くなりきったら、そこへ進む）
+		if (m_select == MENU_BOSS) {
+			m_decided = SceneType::Game;
+		}
+		else if (m_select == MENU_TUTORIAL) {
+			m_decided = SceneType::Tutorial;
+		}
+		else {
+			m_decided = SceneType::Exit;   // ゲーム終了
+		}
 	}
 }
 

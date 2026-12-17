@@ -19,6 +19,7 @@
 #include"Game/Player/Attack/PlayerTechnique.h"
 #include"Game/System/Animation.h"
 #include"Game/Player/PlayerFlinching.h"
+#include "Game/System/SpiritGauge.h"
 
 // クラスの定義 ===========================================================
 /**
@@ -55,6 +56,15 @@ public:
 	int  GetHP();                  // 今の体力
 	int  GetMaxHP();               // 最大の体力（HUD のハートの数）
 	bool IsGrounded();             // 地面に立っているか（チュートリアルでジャンプを数える）
+
+	// 霊力
+	void  SetOfudaEnabled(bool isEnabled);   // お札を使えるか（チュートリアルで、まだ教えていないときは false）
+	bool  IsOfudaThrown();                   // このフレームでお札を投げたか（場面がこれを見てお札を出す）
+	void  OnPurify();                        // 敵を祓ったときに呼ぶ（霊力が回復する）
+	float GetSpirit();                       // 今の霊力
+	float GetMaxSpirit();                    // 最大の霊力
+	bool  IsSpiritLow();                     // 霊力が少ないか（少ないと受けるダメージが増える）
+	SpiritGauge& GetSpiritGauge();           // 霊力ゲージそのもの（必殺技が霊力を使うため）
 private:
 	static constexpr float RADIUS = 14.0f;//プレイヤーの大きさ
 	static constexpr float MOVE_SPEED = 420.0f;  //移動速度
@@ -73,6 +83,14 @@ private:
 	int m_hp;                 // 今の体力
 	float m_invincibleTimer;  // 無敵の残り時間[秒]
 	PlayerFlinching m_flinching;   // 怯み（ノックバック）
+
+	// ===== 霊力 =====
+	static constexpr float OFUDA_COST      = 10.0f;   // お札1枚で使う霊力
+	static constexpr float PURIFY_RECOVERY = 15.0f;   // 敵を祓ったときに回復する霊力
+	static constexpr float LOW_SPIRIT      = 30.0f;   // これより少ないと、受けるダメージが1増える
+	SpiritGauge m_spirit;           // 霊力ゲージ（ダッシュとお札で共通）
+	bool  m_canUseOfuda   = true;   // お札を使えるか
+	bool  m_isOfudaThrown = false;  // このフレームでお札を投げたか
 
 	// ===== アニメーション =====
 	// 状態の番号は、player.png の段の番号と同じにしてある

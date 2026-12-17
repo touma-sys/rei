@@ -15,6 +15,7 @@
 #include"Game/Game/GameMath.h"
 #include<vector>
 #include "Game/System/InputManager.h"
+#include "Game/System/SpiritGauge.h"
 // クラスの定義 ===========================================================
 /**
  * @brief プレイヤーの霊力ダッシュ（8方向）
@@ -27,7 +28,7 @@ public:
 	void Initialize();
 
 	// 更新処理
-	void Update(bool canControl, float timeScale);
+	void Update(bool canControl, SpiritGauge& spirit, float timeScale);
 
 	// 描画処理
 	void Render();float DASH_TIME=0.3f;
@@ -41,6 +42,7 @@ private:
 	float m_dashTimer;//残り時間（ダッシュ）
 	int m_dashnumber;
 	Vector2D m_dashDirection;//ダッシュの方向
+	static constexpr float DASH_COST = 20.0f;   // ダッシュ1回で使う霊力
 	float DASH_SPEED =800;;//ダッシュの速さ
 	//ダッシュが続く秒数１秒＝１．０ｆ
 	

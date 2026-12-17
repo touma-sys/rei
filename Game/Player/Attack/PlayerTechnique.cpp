@@ -49,14 +49,16 @@ void PlayerTechnique::Initialize() {
  * @brief 更新処理（ダッシュの開始と時間切れ）
  *
  * @param[in] canControl 操作できるか（怯み中は false）
+ * @param[in,out] spirit 霊力ゲージ（ダッシュを始めたら DASH_COST だけ減らす）
  * @param[in] timeScale 前のフレームからの経過時間[秒]
  *
  * @return なし
  */
-void PlayerTechnique::Update(bool canControl, float timeScale) {
+void PlayerTechnique::Update(bool canControl, SpiritGauge& spirit, float timeScale) {
 	InputManager& input = InputManager::GetInstance();
 	bool isDashPressed = canControl && input.IsPressed(InputManager::ACTION_DASH);   // ダッシュを押した瞬間
-	if (isDashPressed && !m_isDashing) {
+	// 霊力が足りるときだけダッシュする（Use は減らしてしまうので、条件の一番最後に書く）
+	if (isDashPressed && !m_isDashing && spirit.Use(DASH_COST)) {
 		m_isDashing = true;
 		m_dashTimer = DASH_TIME;
 		m_dashnumber++;

@@ -19,6 +19,7 @@
 #include"SpecialOfuda.h"
 #include "Game/Enemy/Enemy.h"
 #include"Game/Boss/Boss.h"
+#include "Game/System/SpiritGauge.h"
 
 
 
@@ -37,8 +38,10 @@ class SpecialAttack
 public:
 	SpecialAttack();
 
+	static constexpr float SPIRIT_COST = 50.0f;   // 必殺技で使う霊力（ゲージの半分。HUD も使うので public）
+
 	// 更新処理（ゲームの時間で進む部分）
-	void Update(bool canUse, float timeScale, Vector2D playerCenter,
+	void Update(bool canUse, SpiritGauge& spirit, float timeScale, Vector2D playerCenter,
 		Vector2D targetPosition, bool hasTarget);
 	void UpdateFreeze(float elapsedTime);   // カットイン中の更新（GameScene が本当の時間で呼ぶ）
 	bool IsFreezing();                      // カットイン中か（GameScene はこの間ほかを止める）

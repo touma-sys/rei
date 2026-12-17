@@ -45,7 +45,8 @@ private:
 	// メニューの番号
 	static constexpr int MENU_BOSS     = 0;   // ボス戦
 	static constexpr int MENU_TUTORIAL = 1;   // チュートリアル
-	static constexpr int MENU_COUNT    = 2;   // メニューの数
+	static constexpr int MENU_EXIT     = 2;   // ゲーム終了
+	static constexpr int MENU_COUNT    = 3;   // メニューの数
 
 	static constexpr float FADE_IN_TIME  = 0.6f;   // 黒から明るくなる時間[秒]
 	static constexpr float FADE_OUT_TIME = 0.4f;   // 決定してから暗くなる時間[秒]

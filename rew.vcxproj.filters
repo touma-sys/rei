@@ -257,6 +257,9 @@
     <ClCompile Include="Game\System\InputManager.cpp">
       <Filter>Game\System</Filter>
     </ClCompile>
+    <ClCompile Include="Game\System\SpiritGauge.cpp">
+      <Filter>Game\System</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
@@ -435,6 +438,9 @@
       <Filter>Game\Boss\Actions</Filter>
     </ClInclude>
     <ClInclude Include="Game\System\InputManager.h">
+      <Filter>Game\System</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\System\SpiritGauge.h">
       <Filter>Game\System</Filter>
     </ClInclude>
   </ItemGroup>

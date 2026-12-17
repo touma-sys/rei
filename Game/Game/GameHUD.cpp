@@ -94,9 +94,10 @@ void GameHUD::Update(float elapsedTime, Boss& boss) {
  */
 void GameHUD::Render(Player& player, Boss& boss, SpecialAttack& special, float playTime) {
 	RenderHearts(player);
+	RenderSpirit(player, 20, 66);   // ハートの下
 	RenderBossBar(boss);
 	RenderTime(playTime);
-	RenderSpecial(special);
+	RenderSpecial(special, player);
 }
 
 
@@ -224,16 +225,17 @@ void GameHUD::RenderTime(float playTime) {
  * @brief 必殺技が使えるかを左下に描く（使えるときは光る）
  *
  * @param[in] special 必殺技
+ * @param[in] player  プレイヤー（霊力が足りるかを見る）
  *
  * @return なし
  */
-void GameHUD::RenderSpecial(SpecialAttack& special) {
+void GameHUD::RenderSpecial(SpecialAttack& special, Player& player) {
 	constexpr int BOX_X = 20;
 	constexpr int BOX_Y = Screen::HEIGHT - 76;
 	constexpr int BOX_W = 210;
 	constexpr int BOX_H = 52;
 	int font = FontManager::GetInstance().Get(22, 4);
-	bool isReady = special.IsReady();
+	bool isReady = special.IsReady() && player.GetSpirit() >= SpecialAttack::SPIRIT_COST;   // 霊力も足りているか
 
 	// 箱
 	SetDrawBlendMode(DX_BLENDMODE_ALPHA, 170);
@@ -250,7 +252,7 @@ void GameHUD::RenderSpecial(SpecialAttack& special) {
 		DrawStringToHandle(BOX_X + 14, BOX_Y + 14, L"X  必殺技  OK!", GetColor(255, 255, 255), font);
 	}
 	else {
-		// 使えない（演出中・お札が飛んでいる途中）：暗く
+		// 使えない（演出中・お札が飛んでいる途中・霊力が足りない）：暗く
 		DrawBox(BOX_X, BOX_Y, BOX_X + BOX_W, BOX_Y + BOX_H, GetColor(90, 80, 100), FALSE);
 		DrawStringToHandle(BOX_X + 14, BOX_Y + 14, L"X  必殺技  ...", GetColor(120, 110, 130), font);
 	}
@@ -273,4 +275,52 @@ void GameHUD::RenderCenterMessage(const wchar_t* text, unsigned int color) {
 	int y = Screen::CENTER_Y - 60;
 	DrawStringToHandle(x + 4, y + 4, text, GetColor(0, 0, 0), font);   // 影
 	DrawStringToHandle(x, y, text, color, font);
+}
+
+
+
+/**
+ * @brief 霊力ゲージを描く（少ないときは赤く点滅する＝受けるダメージが増えている合図）
+ *
+ * @param[in] player プレイヤー
+ * @param[in] left   左端X（「霊力」の文字の位置）
+ * @param[in] top    バーの上端Y
+ *
+ * @return なし
+ */
+void GameHUD::RenderSpirit(Player& player, int left, int top) {
+	constexpr int   LABEL_W = 52;      // 「霊力」の文字の分の幅
+	constexpr int   BAR_W   = 200;     // バーの長さ
+	constexpr int   BAR_H   = 14;      // バーの太さ
+	constexpr float STEP    = 10.0f;   // 目盛りの間隔（お札1枚分）
+
+	int font = FontManager::GetInstance().Get(20, 4);
+	float rate = player.GetSpirit() / player.GetMaxSpirit();   // 0.0 ～ 1.0
+	int barX = left + LABEL_W;
+
+	// 色：ふだんは霊の青白い光。少ないときは赤く点滅（0.25秒ごと）
+	bool isLow = player.IsSpiritLow();
+	unsigned int barColor = GetColor(120, 210, 255);
+	unsigned int textColor = GetColor(200, 235, 255);
+	if (isLow) {
+		bool isBlink = (GetNowCount() / 250) % 2 == 0;
+		barColor = isBlink ? GetColor(255, 120, 90) : GetColor(200, 70, 60);
+		textColor = GetColor(255, 150, 120);
+	}
+
+	DrawStringToHandle(left, top - 3, L"霊力", textColor, font);
+	DrawBox(barX - 2, top - 2, barX + BAR_W + 2, top + BAR_H + 2, GetColor(20, 10, 20), TRUE);   // ふち
+	DrawBox(barX, top, barX + BAR_W, top + BAR_H, GetColor(50, 50, 70), TRUE);                  // 空の部分
+	DrawBox(barX, top, barX + (int)(BAR_W * rate), top + BAR_H, barColor, TRUE);               // 今の霊力
+
+	// 目盛り（お札1枚分ごとに線を引く。ダッシュは2目盛り分）
+	int count = (int)(player.GetMaxSpirit() / STEP);
+	for (int i = 1; i < count; i++) {
+		int x = barX + BAR_W * i / count;
+		DrawLine(x, top, x, top + BAR_H, GetColor(20, 10, 20));
+	}
+
+	// 必殺技に必要な量のところに、金色の線（ここをこえたら必殺技が使える）
+	int specialX = barX + (int)(BAR_W * SpecialAttack::SPIRIT_COST / player.GetMaxSpirit());
+	DrawBox(specialX - 1, top - 4, specialX + 1, top + BAR_H + 4, GetColor(255, 215, 120), TRUE);
 }

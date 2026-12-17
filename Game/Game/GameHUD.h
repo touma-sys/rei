@@ -26,7 +26,7 @@ class SpecialAttack;
 /**
  * @brief ボス戦の HUD（ゲーム中ずっと出しておく表示）
  *
- *   左上：プレイヤーの体力（ハート）
+ *   左上：プレイヤーの体力（ハート）、その下に霊力ゲージ
  *   上の真ん中：ボスの名前・形態・体力バー（減ると白いバーが遅れてついてくる）
  *   右上：経過時間
  *   左下：必殺技が使えるか
@@ -38,12 +38,13 @@ public:
 
 	void Update(float elapsedTime, Boss& boss);   // ボスの体力バーをなめらかに動かす
 	void Render(Player& player, Boss& boss, SpecialAttack& special, float playTime);
-	void RenderCenterMessage(const wchar_t* text, unsigned int color);   // 画面の真ん中に大きく文字を出す（撃破など）
+	void RenderCenterMessage(const wchar_t* text, unsigned int color);
+	void RenderSpirit(Player& player, int left, int top);   // 霊力ゲージ（チュートリアルでも使うので public）   // 画面の真ん中に大きく文字を出す（撃破など）
 
 private:
 	void RenderHearts(Player& player);
 	void RenderBossBar(Boss& boss);
-	void RenderSpecial(SpecialAttack& special);
+	void RenderSpecial(SpecialAttack& special, Player& player);
 	void RenderTime(float playTime);
 	void DrawHeart(float centerX, float centerY, float size, unsigned int color);
 

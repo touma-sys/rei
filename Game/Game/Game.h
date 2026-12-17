@@ -60,6 +60,9 @@ public:
 	// 終了処理
 	void Finalize();
 
+	// ゲームを終わるか（タイトルで「ゲーム終了」が選ばれたら true）
+	bool IsEnd();
+
 
 private:
 	SceneManager  m_sceneManager;
