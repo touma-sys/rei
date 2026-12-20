@@ -178,7 +178,7 @@ void GameHUD::RenderBossBar(Boss& boss) {
 	unsigned int white = GetColor(255, 255, 255);
 
 	// 名前（左）と形態（右）
-	DrawStringToHandle(BAR_X, BAR_Y - 30, L"リッチ", white, font);
+	DrawStringToHandle(BAR_X, BAR_Y - 30, boss.GetTitleName(), white, font);   // 形態ごとに変わる二つ名
 	DrawFormatStringToHandle(BAR_X + BAR_W - 110, BAR_Y - 30, GetColor(200, 170, 255), font,
 		L"第%d形態", boss.GetPhase());
 

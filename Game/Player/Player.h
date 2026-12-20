@@ -48,7 +48,7 @@ public:
     int  GetDashCount();
 
 	// 体力
-	void TakeDamage(int damage);   // ダメージを受ける（無敵中は受けない）
+	void TakeDamage(int damage, float fromX);   // ダメージを受ける（無敵中は受けない）。fromX から離れる向きに飛ぶ
 	bool IsAlive();                // 生きているか
 	bool IsInvincible();           // 無敵中か
 	bool IsFlinching();            // 怯み中か（ノックバックで後ろに下がっている間）

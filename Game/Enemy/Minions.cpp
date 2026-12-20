@@ -49,6 +49,13 @@ void Minions::Update(float elapsedTime, Vector2D playerPosition, float groundY) 
 	for (int i = 0; i < MAX_MINIONS; i++) {
 		m_minions[i].Update(elapsedTime, playerPosition, groundY);
 	}
+
+	// 全員動かしたあとで、重なっている雑魚どうしを押し合う
+	Enemy* enemies[MAX_MINIONS];
+	for (int i = 0; i < MAX_MINIONS; i++) {
+		enemies[i] = &m_minions[i];
+	}
+	Enemy::SeparateEach(enemies, MAX_MINIONS);
 }
 
 

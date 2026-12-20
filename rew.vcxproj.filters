@@ -145,6 +145,9 @@
     <ClCompile Include="Game\Boss\Core\BTIsPlayerNear.cpp">
       <Filter>Game\Boss\Core</Filter>
     </ClCompile>
+    <ClCompile Include="Game\Boss\Core\BTIsPhase.cpp">
+      <Filter>Game\Boss\Core</Filter>
+    </ClCompile>
     <ClCompile Include="Game\Boss\Core\BTNode.cpp">
       <Filter>Game\Boss\Core</Filter>
     </ClCompile>
@@ -173,6 +176,12 @@
       <Filter>Game\Boss\Actions</Filter>
     </ClCompile>
     <ClCompile Include="Game\Boss\Actions\BTShoot.cpp">
+      <Filter>Game\Boss\Actions</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Boss\Actions\BTShootFan.cpp">
+      <Filter>Game\Boss\Actions</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Boss\Actions\BTShootSpiral.cpp">
       <Filter>Game\Boss\Actions</Filter>
     </ClCompile>
     <ClCompile Include="Game\Boss\Actions\BTSummon.cpp">
@@ -257,6 +266,9 @@
     <ClCompile Include="Game\System\InputManager.cpp">
       <Filter>Game\System</Filter>
     </ClCompile>
+    <ClCompile Include="Game\System\Effects.cpp">
+      <Filter>Game\System</Filter>
+    </ClCompile>
     <ClCompile Include="Game\System\SpiritGauge.cpp">
       <Filter>Game\System</Filter>
     </ClCompile>
@@ -319,6 +331,9 @@
     <ClInclude Include="Game\Boss\Core\BTIsPlayerNear.h">
       <Filter>Game\Boss\Core</Filter>
     </ClInclude>
+    <ClInclude Include="Game\Boss\Core\BTIsPhase.h">
+      <Filter>Game\Boss\Core</Filter>
+    </ClInclude>
     <ClInclude Include="Game\Boss\Core\BTNode.h">
       <Filter>Game\Boss\Core</Filter>
     </ClInclude>
@@ -347,6 +362,12 @@
       <Filter>Game\Boss\Actions</Filter>
     </ClInclude>
     <ClInclude Include="Game\Boss\Actions\BTShoot.h">
+      <Filter>Game\Boss\Actions</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Boss\Actions\BTShootFan.h">
+      <Filter>Game\Boss\Actions</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Boss\Actions\BTShootSpiral.h">
       <Filter>Game\Boss\Actions</Filter>
     </ClInclude>
     <ClInclude Include="Game\Boss\Actions\BTSummon.h">
@@ -438,6 +459,9 @@
       <Filter>Game\Boss\Actions</Filter>
     </ClInclude>
     <ClInclude Include="Game\System\InputManager.h">
+      <Filter>Game\System</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\System\Effects.h">
       <Filter>Game\System</Filter>
     </ClInclude>
     <ClInclude Include="Game\System\SpiritGauge.h">

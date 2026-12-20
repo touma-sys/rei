@@ -38,6 +38,7 @@ public:
 	void Render() ;
 	int GetPhase();   // 今何形態目か（1〜3）（ツリーのノードが聞く）
 	int GetHP();      // 今の体力（HUD の体力バー）
+	const wchar_t* GetTitleName();   // 今の形態の二つ名（HUD に出す。形態が進むと変わる）
 	int GetMaxHP();   // 1つの形態の体力（HUD の体力バー）
 	Rect GetRect();
 	void TakeDamage(int damage);
@@ -49,6 +50,7 @@ public:
 	int GetLastHitDash();             // 最後に当たったダッシュの番号
 	// ワープ用の窓口
 	void SetWarpTarget(Vector2D target);
+	void StartWarpAppear();   // ワープ先に着いた（出てくる演出を始める。BTWarp が呼ぶ）
 	Vector2D GetWarpTarget();
 	void ShowSign();
 	void HideSign();
@@ -115,7 +117,7 @@ private:
 	static constexpr int ANIM_WARP    = 5;   // ワープ（boss2.png 2段目）
 	static constexpr int ANIM_DEFEAT  = 6;   // 撃破（boss2.png 3段目）
 	static constexpr int ANIM_PURIFY  = 7;   // 浄化（boss_purify_16x1.png。最後に倒されたとき）
-	static constexpr int MAX_HP = 50;   // 1つの形態の体力
+	static constexpr int MAX_HP = 10;   // 1つの形態の体力
 	void UpdateAnimationState();   // 今の状態を調べて、変わったらアニメーションを再生し直す
 
 	int  m_animState = -1;       // 今のアニメーションの状態（-1＝まだ何も再生していない）
@@ -137,5 +139,15 @@ private:
 	// ===== 大技 =====
 	int   m_ultState = ULT_NONE;     // 大技の段階
 	float m_ultTime = 0.0f;          // 今の段階になってからの時間（演出用）
+
+	// ===== ワープの見た目（消える・出てくる） =====
+	static constexpr float WARP_VANISH_TIME = 0.8f;    // 消えるのにかかる時間[秒]（BossAI の BTWait(0.8f) と同じ）
+	static constexpr float WARP_APPEAR_TIME = 0.35f;   // 出てくるのにかかる時間[秒]
+	float m_warpTimer   = 0.0f;   // 予兆を出してからの時間（消える演出の進み具合）
+	float m_appearTimer = 0.0f;   // 出てくる演出の残り時間（0より大きい間は出てくる途中）
+	void RenderWarpEffect();      // ワープの光（消える柱・行き先の魔法陣・出てきたときの輪）
 	bool  m_ultHitPending = false;   // 全画面攻撃が出たか（GameScene に知らせる）
+	static constexpr float SHOCK_TIME = 0.6f;   // 衝撃波が画面の外まで広がる時間[秒]
+	float m_shockTimer = 0.0f;       // 衝撃波の残り時間（0より大きい間は広がっている途中）
+	void  RenderUltimateText();      // 大技の溜め中の文字（技名・警告・「ここへ！」）
 };

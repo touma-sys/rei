@@ -152,6 +152,8 @@
     <ClCompile Include="Game\Boss\Actions\BTSetCharge.cpp" />
     <ClCompile Include="Game\Boss\Actions\BTSetSummonCircle.cpp" />
     <ClCompile Include="Game\Boss\Actions\BTShoot.cpp" />
+    <ClCompile Include="Game\Boss\Actions\BTShootFan.cpp" />
+    <ClCompile Include="Game\Boss\Actions\BTShootSpiral.cpp" />
     <ClCompile Include="Game\Boss\Actions\BTSummon.cpp" />
     <ClCompile Include="Game\Boss\Actions\BTWarp.cpp" />
     <ClCompile Include="Game\Boss\Actions\BTWarpSign.cpp" />
@@ -166,6 +168,7 @@
     <ClCompile Include="Game\Boss\BTFlinch.cpp" />
     <ClCompile Include="Game\Boss\BossBullets.cpp" />
     <ClCompile Include="Game\Boss\Core\BTIsPlayerNear.cpp" />
+    <ClCompile Include="Game\Boss\Core\BTIsPhase.cpp" />
     <ClCompile Include="Game\Boss\Core\BTNode.cpp" />
     <ClCompile Include="Game\Boss\Core\BTRandomSkill.cpp" />
     <ClCompile Include="Game\Boss\Core\BTSelector.cpp" />
@@ -197,6 +200,7 @@
     <ClCompile Include="Game\System\Hitstop.cpp" />
     <ClCompile Include="Game\System\FontManager.cpp" />
     <ClCompile Include="Game\System\InputManager.cpp" />
+    <ClCompile Include="Game\System\Effects.cpp" />
     <ClCompile Include="Game\System\SpiritGauge.cpp" />
     <ClCompile Include="Game\System\SlowMotion.cpp" />
     <ClCompile Include="Game\System\ImageManager.cpp" />
@@ -217,6 +221,8 @@
     <ClInclude Include="Game\Boss\Actions\BTSetCharge.h" />
     <ClInclude Include="Game\Boss\Actions\BTSetSummonCircle.h" />
     <ClInclude Include="Game\Boss\Actions\BTShoot.h" />
+    <ClInclude Include="Game\Boss\Actions\BTShootFan.h" />
+    <ClInclude Include="Game\Boss\Actions\BTShootSpiral.h" />
     <ClInclude Include="Game\Boss\Actions\BTSummon.h" />
     <ClInclude Include="Game\Boss\Actions\BTWarp.h" />
     <ClInclude Include="Game\Boss\Actions\BTWarpSign.h" />
@@ -230,6 +236,7 @@
     <ClInclude Include="Game\Boss\BTFlinch.h" />
     <ClInclude Include="Game\Boss\BossBullets.h" />
     <ClInclude Include="Game\Boss\Core\BTIsPlayerNear.h" />
+    <ClInclude Include="Game\Boss\Core\BTIsPhase.h" />
     <ClInclude Include="Game\Boss\Core\BTNode.h" />
     <ClInclude Include="Game\Boss\Core\BTRandomSkill.h" />
     <ClInclude Include="Game\Boss\Core\BTSelector.h" />
@@ -264,6 +271,7 @@
     <ClInclude Include="Game\System\Hitstop.h" />
     <ClInclude Include="Game\System\FontManager.h" />
     <ClInclude Include="Game\System\InputManager.h" />
+    <ClInclude Include="Game\System\Effects.h" />
     <ClInclude Include="Game\System\SpiritGauge.h" />
     <ClInclude Include="Game\System\SlowMotion.h" />
     <ClInclude Include="Game\System\ImageManager.h" />

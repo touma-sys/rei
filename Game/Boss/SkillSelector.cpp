@@ -21,21 +21,29 @@
  *
  * @param[in] previousAttack 前の技の番号（-1 なら最初）
  * @param[in] hasMinion 雑魚がいるか
+ * @param[in] phase 今の形態（1〜3）。形態ごとに別の確率表を使う
  *
  * @return 次の技の番号（0:召喚 1:弾幕 2:突撃）
  */
-int SkillSelector::SelectNext(int previousAttack, bool hasMinion)
+int SkillSelector::SelectNext(int previousAttack, bool hasMinion, int phase)
 {
-	if (previousAttack < 0) {
-		return Roll(FIRST_TABLE);
+	// 形態の番号（1〜3）を、表の番号（0〜2）にする
+	int table = phase - 1;
+	if (table < 0) {
+		table = 0;
+	}
+	if (table > 2) {
+		table = 2;
 	}
 
+	if (previousAttack < 0) {
+		return Roll(FIRST_TABLE[table]);
+	}
 	int row = previousAttack * 2;
 	if (hasMinion) {
 		row += 1;
 	}
-
-	return Roll(TABLE[row]);
+	return Roll(TABLE[table][row]);
 }
 
 

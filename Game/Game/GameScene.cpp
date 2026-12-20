@@ -58,6 +58,7 @@ void GameScene::Initialize()
 	// ゲームの初期化
 	m_player.Initialize(Vector2D{ 100.0f,100.0f });
 	m_boss.Initialize(Vector2D{ 900.0f, 300.0f });
+	m_effects.Initialize();
 
 	// 「この形態から再挑戦」で来たとき：前の続きから始める（プレイヤーの体力・霊力は満タン）
 	ResultData& result = ResultData::GetInstance();
@@ -94,6 +95,8 @@ void GameScene::Update(float elapsedTime)
 	if (m_pause.IsPaused()) {
 		return;
 	}
+
+	m_effects.Update(elapsedTime);   // エフェクトは本当の時間で動かす（ヒットストップ中も光る）
 
 	// HUD（ボスの体力バーをなめらかに動かす）
 	m_hud.Update(elapsedTime, m_boss);
@@ -144,12 +147,14 @@ void GameScene::Update(float elapsedTime)
 	m_stage.Update(gameTime);
 	m_enemy.Update(gameTime, m_player.GetPosition(), m_stage.GetGroundY());
 	m_player.Update(gameTime, m_stage);
+	bool wasBossAlive = m_boss.IsAlive();     // ボスを倒した瞬間を見つけるため
 	bool wasEnemyAlive = m_enemy.IsAlive();   // このフレームで祓ったかを、あとで調べるため	//m_isHit = IsOverlap(m_player.GetPosition()m_enemy.GrtRect);
 	m_isHit = m_enemy.IsAlive() && IsOverlap(m_player.GetRect(), m_enemy.GetRect());
 	//ダッシュ攻撃の攻撃力の数値変えれる
 	if (m_isHit && m_player.IsDashing() && m_player.GetDashCount() != m_enemy.GetLastHitDash()) {
 
 		m_enemy.TakeDamage(1);
+		m_effects.SpawnHit(Effects::CenterOf(m_enemy.GetRect()));
 		//m_ofuda.Deactivate();
 		//ダッシュのヒットストップの秒数
 		m_hitstop.Start(0.1f);
@@ -170,6 +175,7 @@ void GameScene::Update(float elapsedTime)
 		// 幽霊
 		if (m_enemy.IsAlive() && IsOverlap(ofuda.GetRect(), m_enemy.GetRect())) {
 			m_enemy.TakeDamage(ofuda.GetDamage());
+			m_effects.SpawnHit(Effects::CenterOf(ofuda.GetRect()));
 			ofuda.Deactivate();
 			//お札のヒットストップの秒数
 			m_hitstop.Start(0.05f);
@@ -179,6 +185,8 @@ void GameScene::Update(float elapsedTime)
 		// ボス
 		if (m_boss.IsAlive() && IsOverlap(ofuda.GetRect(), m_boss.GetRect())) {
 			m_boss.TakeDamage(ofuda.GetDamage());
+			m_effects.SpawnHit(Effects::CenterOf(ofuda.GetRect()));
+			m_effects.Shake(3.0f, 0.1f);
 			ofuda.Deactivate();
 			m_hitstop.Start(0.05f);
 		}
@@ -189,6 +197,8 @@ void GameScene::Update(float elapsedTime)
 	if (m_boss.IsAlive() && IsOverlap(m_player.GetRect(), m_boss.GetRect()) && m_player.IsDashing()
 		&& m_player.GetDashCount() != m_boss.GetLastHitDash()) {
 		m_boss.TakeDamage(1);
+		m_effects.SpawnHit(Effects::CenterOf(m_boss.GetRect()));
+		m_effects.Shake(5.0f, 0.15f);
 		m_hitstop.Start(0.1f);
 		m_boss.OnHitDash(m_player.GetDashCount());
 	}
@@ -206,8 +216,11 @@ void GameScene::Update(float elapsedTime)
 	m_wasProtecting = m_specialsttack.IsProtecting();
 	if (m_specialsttack.CheckHitEnemy(m_enemy)) {
 		m_hitstop.Start(0.05f);
+		m_effects.SpawnHit(Effects::CenterOf(m_enemy.GetRect()));
 	}
 	if (m_specialsttack.CheckHitBoss(m_boss)) {
+		m_effects.SpawnHit(Effects::CenterOf(m_boss.GetRect()));
+		m_effects.Shake(6.0f, 0.2f);
 		m_slowMotion.Start(SLOW_TIME, SLOW_SCALE);   // ボスに当たったらスロー
 	}
 	// 演出中は、ボスの弾を全部消す
@@ -219,6 +232,7 @@ void GameScene::Update(float elapsedTime)
 	// 幽霊を祓った（このフレームで倒れた）→ 霊力が回復する
 	if (wasEnemyAlive && !m_enemy.IsAlive()) {
 		m_player.OnPurify();
+		m_effects.SpawnPurify(m_enemy.GetPosition());
 	}
 
 	// ===== 召喚された雑魚への攻撃 =====
@@ -230,6 +244,7 @@ void GameScene::Update(float elapsedTime)
 		if (IsOverlap(m_player.GetRect(), minion.GetRect()) && m_player.IsDashing()
 			&& m_player.GetDashCount() != minion.GetLastHitDash()) {
 			minion.TakeDamage(1);
+			m_effects.SpawnHit(Effects::CenterOf(minion.GetRect()));
 			minion.OnHitDash(m_player.GetDashCount());
 			m_hitstop.Start(0.1f);
 		}
@@ -239,6 +254,7 @@ void GameScene::Update(float elapsedTime)
 			Ofuda& ofuda = m_OfudaManager.GetOfuda(j);
 			if (ofuda.IsActive() && minion.IsAlive() && IsOverlap(ofuda.GetRect(), minion.GetRect())) {
 				minion.TakeDamage(ofuda.GetDamage());
+				m_effects.SpawnHit(Effects::CenterOf(ofuda.GetRect()));
 				ofuda.Deactivate();
 				m_hitstop.Start(0.05f);
 			}
@@ -247,52 +263,80 @@ void GameScene::Update(float elapsedTime)
 		// 必殺技
 		if (m_specialsttack.CheckHitEnemy(minion)) {
 			m_hitstop.Start(0.05f);
+			m_effects.SpawnHit(Effects::CenterOf(minion.GetRect()));
 		}
 
 		// 祓った（このフレームで倒れた）→ 霊力が回復する
 		if (!minion.IsAlive()) {
 			m_player.OnPurify();
+			m_effects.SpawnPurify(minion.GetPosition());
 		}
 	}
+
+	// ===== ボスの大きな変化：倒した・形態が切りかわり始めた =====
+	if (wasBossAlive && !m_boss.IsAlive()) {
+		m_effects.Shake(14.0f, 0.8f);                               // 倒した：大きく揺れる
+		m_effects.SpawnPurify(m_boss.GetPosition(), 80);            // たくさんの光の粒が昇る
+	}
+	bool isBossChanging = m_boss.IsChangingPhase();
+	if (isBossChanging && !m_wasBossChanging && m_boss.IsAlive()) {
+		m_effects.Shake(10.0f, 0.5f);                               // 形態が切りかわり始めた
+	}
+	m_wasBossChanging = isBossChanging;
+
+	int hpBefore = m_player.GetHP();   // ダメージを受けたかを、あとで調べるため
 
 	// ===== プレイヤーが敵にぶつかったらダメージ（ダッシュ中は攻撃なので受けない） =====
 	if (!m_player.IsDashing()) {
 		Rect playerRect = m_player.GetRect();
 		bool isTouched = false;
+		float touchX = 0.0f;   // ぶつかった相手の中心X（そこから離れる向きに飛ぶ）
 
 		// 幽霊
 		if (m_enemy.IsAlive() && IsOverlap(playerRect, m_enemy.GetRect())) {
 			isTouched = true;
+			Rect r = m_enemy.GetRect();
+			touchX = r.x + r.width / 2.0f;
 		}
 		// 雑魚
 		for (int i = 0; i < Minions::MAX_MINIONS; i++) {
 			Enemy& minion = m_boss.GetMinion(i);
 			if (minion.IsAlive() && IsOverlap(playerRect, minion.GetRect())) {
 				isTouched = true;
+				Rect r = minion.GetRect();
+				touchX = r.x + r.width / 2.0f;
 			}
 		}
 		// ボスの体（突撃など）
 		if (m_boss.IsAlive() && IsOverlap(playerRect, m_boss.GetRect())) {
 			isTouched = true;
+			Rect r = m_boss.GetRect();
+			touchX = r.x + r.width / 2.0f;
 		}
 
 		if (isTouched && !m_specialsttack.IsProtecting()) {   // 必殺技の演出中は無敵
-			m_player.TakeDamage(1);
+			m_player.TakeDamage(1, touchX);
 		}
 	}
 
 	// ===== ボスの弾に当たったらダメージ =====
 	if (m_boss.HitBullet(m_player.GetRect()) && !m_specialsttack.IsProtecting()) {   // 必殺技の演出中は無敵
-		m_player.TakeDamage(1);
+		m_player.TakeDamage(1, m_boss.GetPosition().x);   // 弾はボスから飛んでくるので、ボスから離れる向きに飛ぶ
 	}
 
 	// ===== ボスの大技：安全地帯にいなければ、体力を1に（体力1ならやられる） =====
 	if (m_boss.ConsumeUltimateHit()) {
+		m_effects.Shake(16.0f, 0.6f);   // 全画面攻撃：いちばん大きく揺れる
 		Rect playerRect = m_player.GetRect();
 		Vector2D playerCenter{ playerRect.x + playerRect.width / 2.0f, playerRect.y + playerRect.height / 2.0f };
 		if (!m_boss.IsInSafeZone(playerCenter)) {
 			m_player.TakeUltimateDamage();
 		}
+	}
+
+	// ダメージを受けた（体力が減った）→ 画面が揺れる
+	if (m_player.GetHP() < hpBefore) {
+		m_effects.Shake(8.0f, 0.3f);
 	}
 }
 
@@ -307,6 +351,8 @@ void GameScene::Update(float elapsedTime)
  */
 void GameScene::Render()
 {
+	m_effects.BeginWorld();   // ここから EndWorld() までに描いたものが揺れる
+
 	// 背景（画像を画面いっぱいに引き伸ばして描く）※一番最初に描く
 	int bgImage = ImageManager::GetInstance().Get(L"bg");
 	DrawExtendGraph(0, 0, Screen::WIDTH, Screen::HEIGHT, bgImage, FALSE);
@@ -317,6 +363,8 @@ void GameScene::Render()
 	m_player.Render();
 	m_OfudaManager.Render();
 	m_boss.Render();
+	m_effects.Render();      // 光と火花と光の粒
+	m_effects.EndWorld();    // 揺れる画面を、ずらして本当の画面へ写す（HUD は揺らさない）
 	// HUD（体力・ボスの体力バー・必殺技・タイム）
 	m_hud.Render(m_player, m_boss, m_specialsttack, m_playTime);
 
@@ -347,6 +395,7 @@ void GameScene::Finalize()
 {
 	// ゲームの終了処理
 	m_pause.Finalize();
+	m_effects.Finalize();
 
 }
 

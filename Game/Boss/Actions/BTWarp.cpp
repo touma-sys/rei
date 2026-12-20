@@ -43,6 +43,7 @@ Execution BTWarp::Run(float elapsedTime) {
 	m_boss.SetPosition(m_boss.GetWarpTarget());
 	// 2. 予兆を消す
 	m_boss.HideSign();
+	m_boss.StartWarpAppear();   // 行き先で出てくる演出を始める
 	// 3. 終わったことを返す
 	return Execution::Success;
 

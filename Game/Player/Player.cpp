@@ -273,10 +273,11 @@ int Player::GetDashCount() {
  * @brief ダメージを受ける（無敵中・倒れているときは受けない）
  *
  * @param[in] damage 受けるダメージ
+ * @param[in] fromX  ぶつかった相手の中心X（そこから離れる向きに飛ぶ）
  *
  * @return なし
  */
-void Player::TakeDamage(int damage) {
+void Player::TakeDamage(int damage, float fromX) {
 	if (m_invincibleTimer > 0.0f || m_hp <= 0) {
 		return;
 	}
@@ -290,8 +291,9 @@ void Player::TakeDamage(int damage) {
 	}
 	m_invincibleTimer = INVINCIBLE_TIME;   // しばらく無敵
 
-	// 怯み：向いている方向と反対（後ろ側）に下がる
-	m_flinching.Start(m_facing);
+	// 怯み：ぶつかった相手から離れる向きに下がる（後ろから当たったら前へ飛ぶ）
+	float pushDir = (m_position.x < fromX) ? -1.0f : 1.0f;   // 相手が右にいたら左へ、左にいたら右へ
+	m_flinching.Start(pushDir);
 	m_velocity.y = -PlayerFlinching::KNOCKBACK_JUMP;   // 少し浮く
 	m_isGrounded = false;
 }
@@ -411,7 +413,7 @@ void Player::TakeUltimateDamage() {
 	}
 
 	m_invincibleTimer = INVINCIBLE_TIME;              // しばらく無敵
-	m_flinching.Start(m_facing);                      // 後ろに下がる
+	m_flinching.Start(-m_facing);                     // 大技は相手がいないので、向いている方向の反対（後ろ）に下がる
 	m_velocity.y = -PlayerFlinching::KNOCKBACK_JUMP;  // 少し浮く
 	m_isGrounded = false;
 }

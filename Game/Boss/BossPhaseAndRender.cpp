@@ -14,6 +14,8 @@
 #include "Boss.h"
 #include "Game/Game/Screen.h"   // 大技で画面全体を暗くする
 #include <cmath>                // 点滅
+#include <cwchar>               // 文字の長さ（wcslen）
+#include "Game/System/FontManager.h"   // 大技の文字
 
 
 
@@ -38,11 +40,11 @@ void Boss::Render() {
 
 	// デバッグ表示（生きている間だけ。分身中は本物が分かってしまうので出さない）
 	// 体力は、画面の上の体力バー（GameHUD）に出すようにした
-	if (m_isAlive && !m_clones.IsActive()) {
+	/*if (m_isAlive && !m_clones.IsActive()) {
 		if (IsFlinching()) {
 			DrawString((int)m_Bossposition.x - 70, (int)m_Bossposition.y - 90, L"怯み中", GetColor(255, 255, 0));
 		}
-	}
+	}*/
 
 	// 召喚陣（地面に描く）
 	if (m_isSummonCircle) {
@@ -81,9 +83,42 @@ void Boss::Render() {
 	int drawX = (int)m_Bossposition.x;
 	int drawY = (int)(m_Bossposition.y + m_radius - footY * scale);
 	int isTurn = (m_playerPosition.x < m_Bossposition.x) ? TRUE : FALSE;   // 元の絵は右向きなので、プレイヤーが左にいるときだけ反転
-	DrawRectRotaGraph(drawX, drawY,
-		frameX * frameW, frameY * frameH, frameW, frameH,
-		scale, 0.0, handle, TRUE, isTurn);
+
+	// ワープ：消えるときは細く・透明に、出てくるときはその逆
+	float bodyScaleX = 1.0f;   // 横の倍率
+	float bodyScaleY = 1.0f;   // 縦の倍率
+	float bodyAlpha  = 1.0f;   // 濃さ（1.0＝ふつう、0.0＝見えない）
+	if (m_isSign) {
+		float p = m_warpTimer / WARP_VANISH_TIME;   // 0.0 → 1.0（消える進み具合）
+		if (p > 1.0f) p = 1.0f;
+		float e = p * p;                            // 最初はゆっくり、最後に一気に
+		bodyScaleX = 1.0f - 0.9f * e;               // 細くなる
+		bodyScaleY = 1.0f + 0.3f * e;               // 縦に伸びる
+		bodyAlpha  = 1.0f - e;                      // 透けていく
+	}
+	else if (m_appearTimer > 0.0f) {
+		float p = 1.0f - m_appearTimer / WARP_APPEAR_TIME;   // 0.0 → 1.0（出てくる進み具合）
+		float e = 1.0f - (1.0f - p) * (1.0f - p);           // 最初に一気に、最後はゆっくり
+		bodyScaleX = 0.1f + 0.9f * e;
+		bodyScaleY = 1.3f - 0.3f * e;
+		bodyAlpha  = e;
+	}
+
+	if (bodyScaleX == 1.0f && bodyScaleY == 1.0f) {
+		// ふだん
+		DrawRectRotaGraph(drawX, drawY,
+			frameX * frameW, frameY * frameH, frameW, frameH,
+			scale, 0.0, handle, TRUE, isTurn);
+	}
+	else {
+		// ワープ中：横と縦を別々の倍率で描く。足元の位置が動かないように、縦に伸びた分だけ上にずらす
+		int warpDrawY = drawY - (int)(footY * scale * (bodyScaleY - 1.0f));
+		SetDrawBlendMode(DX_BLENDMODE_ALPHA, (int)(255.0f * bodyAlpha));
+		DrawRectRotaGraph3(drawX, warpDrawY,
+			frameX * frameW, frameY * frameH, frameW, frameH,
+			frameW / 2, frameH / 2, scale * bodyScaleX, scale * bodyScaleY, 0.0, handle, TRUE, isTurn);
+		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+	}
 
 	// 分身（偽物）：本物と同じ絵を、少し透けて描く
 	if (m_clones.IsActive()) {
@@ -101,14 +136,12 @@ void Boss::Render() {
 
 	SetDrawBright(255, 255, 255);   // 色を元に戻す
 
-	// デバッグ表示：当たり判定の枠
-	Rect hit = GetRect();
-	DrawBox((int)hit.x, (int)hit.y, (int)(hit.x + hit.width), (int)(hit.y + hit.height), GetColor(255, 0, 0), FALSE);
+	//// デバッグ表示：当たり判定の枠
+	//Rect hit = GetRect();
+	//DrawBox((int)hit.x, (int)hit.y, (int)(hit.x + hit.width), (int)(hit.y + hit.height), GetColor(255, 0, 0), FALSE);
 
-	// ワープの予兆
-	if (m_isSign) {
-		DrawCircle((int)m_warpTarget.x, (int)m_warpTarget.y, (int)RADIUS + 20, GetColor(255, 255, 0), TRUE);
-	}
+	// ワープの光（消える柱・行き先の魔法陣・出てきたときの輪）
+	RenderWarpEffect();
 
 	// ===== 大技の演出（画面全体） =====
 	if (m_ultState == ULT_CHARGE) {
@@ -120,6 +153,7 @@ void Boss::Render() {
 		DrawCircle((int)SAFE_X, (int)SAFE_Y, (int)SAFE_RADIUS, GetColor(120, 220, 255), TRUE);
 		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 		DrawCircle((int)SAFE_X, (int)SAFE_Y, (int)SAFE_RADIUS, GetColor(120, 220, 255), FALSE, 3);
+		RenderUltimateText();   // 技名・警告・「ここへ！」
 	}
 	else if (m_ultState == ULT_FLASH) {
 		// 画面が真っ白に光って、だんだん消える
@@ -131,6 +165,23 @@ void Boss::Render() {
 		DrawBox(0, 0, Screen::WIDTH, Screen::HEIGHT, GetColor(255, 255, 255), TRUE);
 		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 		DrawCircle((int)SAFE_X, (int)SAFE_Y, (int)SAFE_RADIUS, GetColor(120, 220, 255), FALSE, 3);
+	}
+
+	// ===== 大技の衝撃波：ボスから黒紫の輪が、画面の外まで一気に広がる =====
+	if (m_shockTimer > 0.0f) {
+		float p = 1.0f - m_shockTimer / SHOCK_TIME;   // 0.0（放った瞬間）→ 1.0（画面の外）
+		p = 1.0f - (1.0f - p) * (1.0f - p);          // 最初に一気に広がって、だんだんゆっくり
+		float radius = 40.0f + 1500.0f * p;           // 1500：画面の対角線（約1470）より大きく
+		float width  = 70.0f * (1.0f - p) + 8.0f;     // 輪の太さ（広がるほど細くなる）
+		int   alpha  = (int)(255.0f * (1.0f - p));
+		float cx = m_Bossposition.x;
+		float cy = m_Bossposition.y;
+		SetDrawBlendMode(DX_BLENDMODE_ALPHA, alpha * 2 / 3);
+		DrawCircleAA(cx, cy, radius - width * 0.5f, 96, GetColor(40, 0, 60), FALSE, width);         // 内側の黒紫の帯
+		SetDrawBlendMode(DX_BLENDMODE_ADD, alpha);
+		DrawCircleAA(cx, cy, radius, 96, GetColor(190, 110, 255), FALSE, width * 0.4f);             // 光る紫
+		DrawCircleAA(cx, cy, radius + width * 0.3f, 96, GetColor(255, 240, 255), FALSE, 3.0f);      // いちばん外の白いふち
+		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 	}
 }
 
@@ -314,6 +365,54 @@ void Boss::SetUltimateState(int state) {
  */
 void Boss::FireUltimate() {
 	m_ultHitPending = true;
+	m_shockTimer = SHOCK_TIME;   // 衝撃波を広げ始める
+}
+
+
+
+/**
+ * @brief 大技の溜め中の文字を描く（画面の上に技名と警告、安全地帯の上に「ここへ！」と矢印）
+ *
+ * @param なし
+ *
+ * @return なし
+ */
+void Boss::RenderUltimateText() {
+	const wchar_t* name    = L"冥府の門";
+	const wchar_t* warning = L"安全地帯へ逃げろ！";
+	const wchar_t* here    = L"ここへ！";
+	const wchar_t* arrow   = L"▼";
+	int nameFont = FontManager::GetInstance().Get(72, 8);
+	int subFont  = FontManager::GetInstance().Get(30, 4);
+
+	// ふわっと出てくる（0.4秒で濃くなる）
+	float fade = m_ultTime / 0.4f;
+	if (fade > 1.0f) {
+		fade = 1.0f;
+	}
+	SetDrawBlendMode(DX_BLENDMODE_ALPHA, (int)(255.0f * fade));
+
+	// 技名（画面の真ん中・影つき）
+	int nameW = GetDrawStringWidthToHandle(name, (int)wcslen(name), nameFont);
+	int nameX = Screen::CENTER_X - nameW / 2;
+	DrawStringToHandle(nameX + 4, 154, name, GetColor(0, 0, 0), nameFont);
+	DrawStringToHandle(nameX, 150, name, GetColor(200, 120, 255), nameFont);
+
+	// 警告（赤と白で点滅）
+	bool isRed = ((int)(m_ultTime * 4.0f) % 2 == 0);
+	int warningW = GetDrawStringWidthToHandle(warning, (int)wcslen(warning), subFont);
+	DrawStringToHandle(Screen::CENTER_X - warningW / 2, 240, warning,
+		isRed ? GetColor(255, 80, 80) : GetColor(255, 255, 255), subFont);
+
+	// 安全地帯の上に「ここへ！」と矢印（上下にゆれる）
+	int bob = (int)(std::sin(m_ultTime * 8.0f) * 8.0f);
+	int hereW  = GetDrawStringWidthToHandle(here, (int)wcslen(here), subFont);
+	int arrowW = GetDrawStringWidthToHandle(arrow, (int)wcslen(arrow), subFont);
+	int hereY  = (int)(SAFE_Y - SAFE_RADIUS) - 80 + bob;
+	DrawStringToHandle((int)SAFE_X - hereW / 2, hereY, here, GetColor(150, 230, 255), subFont);
+	DrawStringToHandle((int)SAFE_X - arrowW / 2, hereY + 36, arrow, GetColor(150, 230, 255), subFont);
+
+	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 }
 
 
@@ -344,4 +443,66 @@ bool Boss::IsInSafeZone(Vector2D position) {
 	float dx = position.x - SAFE_X;
 	float dy = position.y - SAFE_Y;
 	return dx * dx + dy * dy <= SAFE_RADIUS * SAFE_RADIUS;
+}
+
+
+
+/**
+ * @brief ワープの光を描く（加算で光らせる）
+ *
+ *   消える途中：ボスの位置に紫の光の柱が立ち、光の粒が上へ昇っていく
+ *   行き先：回る魔法陣（プレイヤーへの予兆。だんだん明るくなる）
+ *   出てきたとき：広がって消える光の輪
+ *
+ * @param なし
+ *
+ * @return なし
+ */
+void Boss::RenderWarpEffect() {
+	const unsigned int purple = GetColor(190, 110, 255);
+	const unsigned int white  = GetColor(255, 240, 255);
+
+	if (m_isSign) {
+		float p = m_warpTimer / WARP_VANISH_TIME;   // 0.0 → 1.0
+		if (p > 1.0f) p = 1.0f;
+		float cx = m_Bossposition.x;
+		float cy = m_Bossposition.y;
+
+		SetDrawBlendMode(DX_BLENDMODE_ADD, (int)(200.0f * p));
+		// 光の柱（だんだん細く明るくなる）
+		DrawOvalAA(cx, cy, 50.0f * (1.0f - p) + 8.0f, 120.0f, 32, purple, TRUE);
+		DrawOvalAA(cx, cy, 20.0f * (1.0f - p) + 3.0f, 100.0f, 32, white, TRUE);
+		// 昇っていく光の粒（時間で位置を計算するので、粒を覚えておく変数はいらない）
+		for (int i = 0; i < 12; i++) {
+			float t = std::fmod(m_warpTimer * 1.5f + i * 0.083f, 1.0f);   // 0.0 → 1.0 をくり返す
+			float x = cx + std::sin(i * 2.1f) * 45.0f * (1.0f - p);
+			float y = cy + 60.0f - t * 170.0f;
+			DrawCircleAA(x, y, 3.0f, 12, white, TRUE);
+		}
+
+		// 行き先の魔法陣（回る点の輪＋真ん中の光。プレイヤーが逃げる場所を決められるように、はっきり出す）
+		float tx = m_warpTarget.x;
+		float ty = m_warpTarget.y;
+		float ring = RADIUS + 20.0f;
+		SetDrawBlendMode(DX_BLENDMODE_ADD, 120 + (int)(135.0f * p));
+		DrawCircleAA(tx, ty, ring, 48, purple, FALSE, 3.0f);
+		DrawCircleAA(tx, ty, ring * 0.6f, 48, purple, FALSE, 2.0f);
+		for (int i = 0; i < 8; i++) {
+			float angle = m_warpTimer * 3.0f + i * DX_PI_F / 4.0f;   // 回る
+			DrawCircleAA(tx + std::cos(angle) * ring, ty + std::sin(angle) * ring, 5.0f, 12, white, TRUE);
+		}
+		SetDrawBlendMode(DX_BLENDMODE_ADD, (int)(160.0f * p));
+		DrawCircleAA(tx, ty, ring * 0.6f * p, 32, purple, TRUE);   // 真ん中の光がふくらむ
+		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+	}
+
+	if (m_appearTimer > 0.0f) {
+		float p = 1.0f - m_appearTimer / WARP_APPEAR_TIME;   // 0.0 → 1.0
+		float cx = m_Bossposition.x;
+		float cy = m_Bossposition.y;
+		SetDrawBlendMode(DX_BLENDMODE_ADD, (int)(255.0f * (1.0f - p)));
+		DrawCircleAA(cx, cy, 30.0f + 110.0f * p, 48, purple, FALSE, 6.0f * (1.0f - p) + 1.0f);   // 広がる輪
+		DrawCircleAA(cx, cy, 60.0f * (1.0f - p), 32, white, TRUE);                                 // 真ん中の光
+		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+	}
 }

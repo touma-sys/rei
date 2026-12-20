@@ -26,15 +26,15 @@ PlayerFlinching::PlayerFlinching()
 
 
 /**
- * @brief 怯ませる（向いている方向の反対に下がる）
+ * @brief 怯ませる（pushDir の向きに下がる）
  *
- * @param[in] facing 今向いている方向（右なら1、左なら-1）
+ * @param[in] pushDir 下がる向き（右なら1、左なら-1）。ぶつかった相手から離れる向きを Player が決める
  *
  * @return なし
  */
-void PlayerFlinching::Start(float facing) {
+void PlayerFlinching::Start(float pushDir) {
 	m_timer = FLINCH_TIME;
-	m_dir = -facing;   // 右を向いていたら左へ、左を向いていたら右へ
+	m_dir = pushDir;   // 言われた向きにそのまま下がる
 }
 
 

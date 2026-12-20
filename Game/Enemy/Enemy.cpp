@@ -291,3 +291,45 @@ bool Enemy::IsAlive() const {
 void Enemy::SetImage(const std::wstring& imageName) {
 	m_imageName = imageName;
 }
+
+
+
+/**
+ * @brief 生きている敵どうしが重ならないように、横に押し合う（全員を Update したあとに呼ぶ）
+ *
+ * 2体の距離が「2体の半径を足した長さ」より近いとき、足りない分を半分ずつ反対の向きに押す。
+ * 地面を歩く雑魚用なので、横（X）だけ押す。高さが大きくちがうときは押さない。
+ *
+ * @param[in,out] enemies 調べる敵の一覧
+ * @param[in]     count   敵の数
+ *
+ * @return なし
+ */
+void Enemy::SeparateEach(Enemy* enemies[], int count) {
+	for (int i = 0; i < count; i++) {
+		for (int j = i + 1; j < count; j++) {   // 同じ組み合わせを2回調べないように、j は i の次から
+			Enemy* a = enemies[i];
+			Enemy* b = enemies[j];
+			if (!a->m_isAlive || !b->m_isAlive) {
+				continue;
+			}
+			float minDistance = a->m_radius + b->m_radius;   // これより近いと重なっている
+			float dx = b->m_enemyposition.x - a->m_enemyposition.x;
+			float dy = b->m_enemyposition.y - a->m_enemyposition.y;
+			if (std::fabs(dy) >= minDistance) {
+				continue;   // 高さがちがう（片方が落ちている途中など）
+			}
+			float distance = std::fabs(dx);
+			if (distance >= minDistance) {
+				continue;   // 重なっていない
+			}
+			float overlap = minDistance - distance;          // 重なっている長さ
+			float dir = (dx >= 0.0f) ? 1.0f : -1.0f;         // b が a の右にいたら 1
+			if (dx == 0.0f) {
+				dir = (j % 2 == 0) ? 1.0f : -1.0f;           // ぴったり同じ位置なら、番号で左右に分ける
+			}
+			a->m_enemyposition.x -= dir * overlap / 2.0f;    // a は左へ
+			b->m_enemyposition.x += dir * overlap / 2.0f;    // b は右へ
+		}
+	}
+}

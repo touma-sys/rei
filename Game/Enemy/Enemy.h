@@ -44,6 +44,8 @@ public:
 	void OnHitDash(int dashNumber);
 	int GetLastHitDash();
 	bool IsAlive() const;
+	// 生きている敵どうしが重ならないように、横に押し合う（全員を Update したあとに呼ぶ）
+	static void SeparateEach(Enemy* enemies[], int count);
 	void SetImage(const std::wstring& imageName);   // 使う画像を変える（"chara"＝ガイコツ、"chara2"＝ゾンビ）
 protected:
 	static constexpr float GRAVITY = 3600.0f;        // 重力加速度

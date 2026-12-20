@@ -59,6 +59,9 @@ void Boss::Initialize(Vector2D startPositio) {
 	m_ultState = ULT_NONE;
 	m_ultTime = 0.0f;
 	m_ultHitPending = false;
+	m_warpTimer = 0.0f;
+	m_appearTimer = 0.0f;
+	m_shockTimer = 0.0f;
 }
 
 
@@ -100,6 +103,17 @@ void Boss::Update(float elapsedTime, Vector2D playerPosition, float groundY) {
 	}
 
 	m_ultTime += elapsedTime;   // 大技の演出の時間
+	if (m_shockTimer > 0.0f) {
+		m_shockTimer -= elapsedTime;   // 衝撃波が広がっていく
+	}
+
+	// ワープの見た目のタイマー
+	if (m_isSign) {
+		m_warpTimer += elapsedTime;     // 消えていく
+	}
+	if (m_appearTimer > 0.0f) {
+		m_appearTimer -= elapsedTime;   // 出てくる
+	}
 
 	// 形態のタイマーを進める
 	m_phase.Update(elapsedTime);
@@ -253,6 +267,7 @@ Vector2D Boss::GetWarpTarget() {
  */
 void Boss::ShowSign() {
 	m_isSign = true;
+	m_warpTimer = 0.0f;   // 消える演出を最初から
 }
 
 
@@ -298,7 +313,7 @@ void Boss::SetCharging(bool isCharging) {
 
 
 /**
- * @brief 弾を1発撃つ（最後の形態はすき間にもう1発。分身中は偽物からも撃つ）
+ * @brief 弾を1発撃つ（分身中は偽物からも撃つ。弾の数は、形態ごとのツリーで決める）
  *
  * @param[in] position 撃つ位置
  * @param[in] velocity 速度
@@ -308,25 +323,11 @@ void Boss::SetCharging(bool isCharging) {
 void Boss::FireBullet(Vector2D position, Vector2D velocity) {
 	m_bullets.Fire(position, velocity);
 
-	// 最後の形態：すき間にもう1発撃って、弾を増やす（16発 → 32発）
-	Vector2D extraVelocity = velocity;
-	bool isLastPhase = (GetPhase() >= BossPhase::LAST_PHASE);
-	if (isLastPhase) {
-		float angle = DX_PI_F / 16.0f;   // 弾と弾の間の、ちょうど半分だけ回す
-		extraVelocity = Vector2D{
-			velocity.x * std::cos(angle) - velocity.y * std::sin(angle),
-			velocity.x * std::sin(angle) + velocity.y * std::cos(angle) };
-		m_bullets.Fire(position, extraVelocity);
-	}
-
 	// 分身：偽物の位置からも同じ弾を撃つ（偽物用の入れ物に入れるので、当たっても平気）
 	for (int i = 0; i < m_clones.GetCount(); i++) {
 		Vector2D clone = m_clones.GetPosition(i);
 		Vector2D clonePosition{ position.x + (clone.x - m_Bossposition.x), position.y + (clone.y - m_Bossposition.y) };
 		m_fakeBullets.Fire(clonePosition, velocity);
-		if (isLastPhase) {
-			m_fakeBullets.Fire(clonePosition, extraVelocity);
-		}
 	}
 }
 
@@ -500,4 +501,34 @@ int Boss::GetMaxHP() {
 void Boss::StartFromPhase(int phase) {
 	m_phase.StartFrom(phase);   // 形態を決める（切りかわりの途中ではない状態）
 	m_BossHP = MAX_HP;          // その形態の体力は満タン
+}
+
+
+
+/**
+ * @brief ワープ先に着いた（出てくる演出を始める。BTWarp が位置を変えたあとに呼ぶ）
+ *
+ * @param なし
+ *
+ * @return なし
+ */
+void Boss::StartWarpAppear() {
+	m_appearTimer = WARP_APPEAR_TIME;
+}
+
+
+
+/**
+ * @brief 今の形態の二つ名を取得する（HUD に出す。形態が進むと変わる）
+ *
+ * @param なし
+ *
+ * @return 二つ名つきの名前
+ */
+const wchar_t* Boss::GetTitleName() {
+	switch (GetPhase()) {
+	case 1:  return L"屍術師 リッチ";
+	case 2:  return L"冥府の屍術師 リッチ";
+	default: return L"冥府の王 リッチ";
+	}
 }

@@ -44,6 +44,7 @@ void TutorialScene::Initialize() {
 	m_stage.Initialize();
 	m_player.Initialize(Vector2D{ 100.0f, 100.0f });
 	m_guide.Initialize();
+	m_effects.Initialize();
 }
 
 
@@ -69,6 +70,8 @@ void TutorialScene::Update(float elapsedTime) {
 	if (m_pause.IsPaused()) {
 		return;
 	}
+
+	m_effects.Update(elapsedTime);   // エフェクトは本当の時間で動かす
 
 	// ===== 全部終わった：少し待ってタイトルへ =====
 	if (m_guide.IsFinished()) {
@@ -116,6 +119,12 @@ void TutorialScene::Update(float elapsedTime) {
 	for (int i = 0; i < MINION_COUNT; i++) {
 		m_minions[i].Update(gameTime, m_player.GetPosition(), groundY);
 	}
+	// 雑魚どうしが重ならないように押し合う
+	Enemy* minionList[MINION_COUNT];
+	for (int i = 0; i < MINION_COUNT; i++) {
+		minionList[i] = &m_minions[i];
+	}
+	Enemy::SeparateEach(minionList, MINION_COUNT);
 
 	// ===== お札・必殺技が追いかける敵 =====
 	Rect playerRect = m_player.GetRect();
@@ -260,6 +269,7 @@ void TutorialScene::CheckHits(int step) {
 		if (canDashHit && m_player.IsDashing() && IsOverlap(m_player.GetRect(), enemy->GetRect())
 			&& m_player.GetDashCount() != enemy->GetLastHitDash()) {
 			enemy->TakeDamage(1);
+			m_effects.SpawnHit(Effects::CenterOf(enemy->GetRect()));
 			enemy->OnHitDash(m_player.GetDashCount());
 			m_hitstop.Start(0.1f);
 		}
@@ -269,6 +279,7 @@ void TutorialScene::CheckHits(int step) {
 			Ofuda& ofuda = m_ofudaManager.GetOfuda(j);
 			if (ofuda.IsActive() && enemy->IsAlive() && IsOverlap(ofuda.GetRect(), enemy->GetRect())) {
 				enemy->TakeDamage(ofuda.GetDamage());
+				m_effects.SpawnHit(Effects::CenterOf(ofuda.GetRect()));
 				ofuda.Deactivate();
 				m_hitstop.Start(0.05f);
 			}
@@ -277,11 +288,13 @@ void TutorialScene::CheckHits(int step) {
 		// 必殺技
 		if (m_special.CheckHitEnemy(*enemy)) {
 			m_hitstop.Start(0.05f);
+			m_effects.SpawnHit(Effects::CenterOf(enemy->GetRect()));
 		}
 
 		// 祓った（このフレームで倒れた）→ 霊力が回復する
 		if (!enemy->IsAlive()) {
 			m_player.OnPurify();
+			m_effects.SpawnPurify(enemy->GetPosition());
 		}
 	}
 }
@@ -374,6 +387,8 @@ int TutorialScene::CountDeadMinions() {
  * @return なし
  */
 void TutorialScene::Render() {
+	m_effects.BeginWorld();   // ここから EndWorld() までに描いたものが揺れる
+
 	// 背景（画面いっぱいに引き伸ばす）
 	int bgImage = ImageManager::GetInstance().Get(L"bg");
 	DrawExtendGraph(0, 0, Screen::WIDTH, Screen::HEIGHT, bgImage, FALSE);
@@ -387,6 +402,8 @@ void TutorialScene::Render() {
 	}
 	m_player.Render();
 	m_ofudaManager.Render();
+	m_effects.Render();      // 光と火花と光の粒
+	m_effects.EndWorld();    // 揺れる画面を、本当の画面へ写す（説明パネルは揺らさない）
 	m_special.Render();
 	m_hud.RenderSpirit(m_player, 20, Screen::HEIGHT - 50);   // 霊力ゲージ（左下。上は説明パネルがあるので）
 
@@ -411,4 +428,5 @@ void TutorialScene::Render() {
 void TutorialScene::Finalize() {
 	m_guide.Finalize();
 	m_pause.Finalize();
+	m_effects.Finalize();
 }

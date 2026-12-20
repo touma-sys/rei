@@ -20,7 +20,7 @@ public:
 
 	PlayerFlinching();
 
-	void  Start(float facing);           // 怯ませる（向いている方向の反対に下がる）
+	void  Start(float pushDir);          // 怯ませる（pushDir の向きに下がる。右なら1、左なら-1）
 	void  Update(float elapsedTime);     // タイマーを進める（毎フレーム呼ぶ）
 	bool  IsFlinching() const;           // 怯み中か
 	float GetKnockbackSpeed() const;     // 今下がる速さ（向きつき。最初が一番強く、だんだん弱くなる）

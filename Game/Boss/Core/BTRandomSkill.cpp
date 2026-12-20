@@ -21,12 +21,14 @@
  * @brief コンストラクタ
  *
  * @param[in,out] boss 行動させるボス
+ * @param[in]     phase どの形態の確率表を使うか（1〜3）
  */
-BTRandomSkill::BTRandomSkill(Boss& boss)
+BTRandomSkill::BTRandomSkill(Boss& boss, int phase)
 	: m_boss{ boss }
 	, m_currentSkill{ -1 }
 	, m_previousSkill{ -1 }
 	, m_isRunning{ false }
+	, m_phase{ phase }
 {
 }
 
@@ -60,7 +62,7 @@ Execution BTRandomSkill::Run(float elapsedTime) {
 	// 技の途中でなければ、マルコフ連鎖で次の技を選ぶ
 	if (!m_isRunning) {
 		m_previousSkill = m_currentSkill;
-		m_currentSkill = m_skillSelector.SelectNext(m_previousSkill, m_boss.HasMinion());
+		m_currentSkill = m_skillSelector.SelectNext(m_previousSkill, m_boss.HasMinion(), m_phase);
 		m_isRunning = true;
 	}
 

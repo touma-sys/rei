@@ -27,6 +27,7 @@
 #include "Game/Boss/Actions/BTSetSummonCircle.h"
 #include "Game/Boss/Actions/BTSummon.h"
 #include "Actions/BTReactiveSelector.h"
+#include <memory>
 
 
 // クラスの宣言 ===========================================================
@@ -45,5 +46,11 @@ public:
 	void Update(float elapsedTime);
 private:
 	Boss& m_boss;
-	BTReactiveSelector m_root;   // 一番上の判断（怯み or 通常の流れ）。毎フレーム上から調べ直す
+	BTReactiveSelector m_root;
+
+	// 形態ごとのツリーを作る（それぞれ「その形態のときだけ動く」入口が付いている）
+	std::unique_ptr<BTNode> MakePhase1Tree();   // 第1形態：様子見
+	std::unique_ptr<BTNode> MakePhase2Tree();   // 第2形態：追いつめる
+	std::unique_ptr<BTNode> MakePhase3Tree();   // 第3形態：本気
+	std::unique_ptr<BTNode> MakeSummon();       // 技：召喚（3つの形態で同じ形）   // 一番上の判断（怯み or 通常の流れ）。毎フレーム上から調べ直す
 };

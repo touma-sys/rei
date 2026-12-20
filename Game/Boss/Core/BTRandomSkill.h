@@ -29,7 +29,7 @@ class Boss;
 class BTRandomSkill : public BTNode
 {
 public:
-	BTRandomSkill(Boss& boss);
+	BTRandomSkill(Boss& boss, int phase);   // phase：どの形態の確率表を使うか（1〜3）
 	void AddSkill(std::unique_ptr<BTNode> skill);   // 0:召喚 1:弾幕 2:突撃 の順で入れる
 	Execution Run(float elapsedTime) override;
 	void Reset() override;   // 最初に戻す（子どもも全部）
@@ -40,4 +40,5 @@ private:
 	int m_currentSkill;    // 今の技
 	int m_previousSkill;   // 前の技
 	bool m_isRunning;      // 技の途中か
+	int m_phase;           // どの形態の確率表を使うか
 };
