@@ -16,6 +16,7 @@
 #include "Game/Boss/Boss.h"
 #include "Game/Player/Attack/SpecialAttack.h"
 #include "Game/System/FontManager.h"
+#include "Game/System/ImageManager.h"
 #include <cmath>
 #include <cwchar>
 
@@ -93,6 +94,7 @@ void GameHUD::Update(float elapsedTime, Boss& boss) {
  * @return なし
  */
 void GameHUD::Render(Player& player, Boss& boss, SpecialAttack& special, float playTime) {
+	RenderDanger(player);           // ピンチの赤い画面端（ハートなどより下に描く）
 	RenderHearts(player);
 	RenderSpirit(player, 20, 66);   // ハートの下
 	RenderBossBar(boss);
@@ -323,4 +325,41 @@ void GameHUD::RenderSpirit(Player& player, int left, int top) {
 	// 必殺技に必要な量のところに、金色の線（ここをこえたら必殺技が使える）
 	int specialX = barX + (int)(BAR_W * SpecialAttack::SPIRIT_COST / player.GetMaxSpirit());
 	DrawBox(specialX - 1, top - 4, specialX + 1, top + BAR_H + 4, GetColor(255, 215, 120), TRUE);
+}
+
+
+
+/**
+ * @brief 体力が少ないとき、画面の端を赤くする
+ *
+ *   体力2：うっすら赤い（ずっと同じ濃さ）
+ *   体力1：心臓の鼓動のように「ドクン、ドクン」と2回強く光って、少し休むのをくり返す
+ *
+ * @param[in] player プレイヤー
+ *
+ * @return なし
+ */
+void GameHUD::RenderDanger(Player& player) {
+	int hp = player.GetHP();
+	if (hp <= 0 || hp > 2) {
+		return;   // ピンチではない（やられたときも出さない）
+	}
+
+	int alpha = 110;   // 体力2：うっすら
+	if (hp == 1) {
+		// 体力1：0.9秒で1回の鼓動。1回目の「ドクン」と、0.22秒後の小さい「ドクン」
+		constexpr float BEAT_TIME = 0.9f;
+		float t = std::fmod(m_blinkTimer, BEAT_TIME);
+		float beat1 = std::exp(-((t - 0.05f) / 0.07f) * ((t - 0.05f) / 0.07f));          // 山の形（ガウス関数）
+		float beat2 = 0.6f * std::exp(-((t - 0.27f) / 0.07f) * ((t - 0.27f) / 0.07f));
+		alpha = 150 + (int)(105.0f * (beat1 + beat2));
+		if (alpha > 255) {
+			alpha = 255;
+		}
+	}
+
+	int handle = ImageManager::GetInstance().Get(L"danger_vignette");
+	SetDrawBlendMode(DX_BLENDMODE_ALPHA, alpha);
+	DrawExtendGraph(0, 0, Screen::WIDTH, Screen::HEIGHT, handle, TRUE);
+	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 }

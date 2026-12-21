@@ -42,6 +42,7 @@ public:
 	void RenderSpirit(Player& player, int left, int top);   // 霊力ゲージ（チュートリアルでも使うので public）   // 画面の真ん中に大きく文字を出す（撃破など）
 
 private:
+	void RenderDanger(Player& player);   // 体力が少ないとき、画面の端を赤くする
 	void RenderHearts(Player& player);
 	void RenderBossBar(Boss& boss);
 	void RenderSpecial(SpecialAttack& special, Player& player);
