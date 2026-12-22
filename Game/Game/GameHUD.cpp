@@ -17,6 +17,7 @@
 #include "Game/Player/Attack/SpecialAttack.h"
 #include "Game/System/FontManager.h"
 #include "Game/System/ImageManager.h"
+#include "Game/System/InputManager.h"
 #include <cmath>
 #include <cwchar>
 
@@ -100,6 +101,7 @@ void GameHUD::Render(Player& player, Boss& boss, SpecialAttack& special, float p
 	RenderBossBar(boss);
 	RenderTime(playTime);
 	RenderSpecial(special, player);
+	m_controlGuide.Render(250);   // 一番下の操作説明（必殺技の箱の右から）
 }
 
 
@@ -237,6 +239,7 @@ void GameHUD::RenderSpecial(SpecialAttack& special, Player& player) {
 	constexpr int BOX_W = 210;
 	constexpr int BOX_H = 52;
 	int font = FontManager::GetInstance().Get(22, 4);
+	bool isPad = InputManager::GetInstance().IsUsingPad();   // 必殺技のボタンは、キーボードなら X、コントローラーなら Y
 	bool isReady = special.IsReady() && player.GetSpirit() >= SpecialAttack::SPIRIT_COST;   // 霊力も足りているか
 
 	// 箱
@@ -251,12 +254,12 @@ void GameHUD::RenderSpecial(SpecialAttack& special, Player& player) {
 		DrawBox(BOX_X, BOX_Y, BOX_X + BOX_W, BOX_Y + BOX_H, GetColor(255, 80, 200), TRUE);
 		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 		DrawBox(BOX_X, BOX_Y, BOX_X + BOX_W, BOX_Y + BOX_H, GetColor(255, 150, 230), FALSE);
-		DrawStringToHandle(BOX_X + 14, BOX_Y + 14, L"X  必殺技  OK!", GetColor(255, 255, 255), font);
+		DrawStringToHandle(BOX_X + 14, BOX_Y + 14, isPad ? L"Y  必殺技  OK!" : L"X  必殺技  OK!", GetColor(255, 255, 255), font);
 	}
 	else {
 		// 使えない（演出中・お札が飛んでいる途中・霊力が足りない）：暗く
 		DrawBox(BOX_X, BOX_Y, BOX_X + BOX_W, BOX_Y + BOX_H, GetColor(90, 80, 100), FALSE);
-		DrawStringToHandle(BOX_X + 14, BOX_Y + 14, L"X  必殺技  ...", GetColor(120, 110, 130), font);
+		DrawStringToHandle(BOX_X + 14, BOX_Y + 14, isPad ? L"Y  必殺技  ..." : L"X  必殺技  ...", GetColor(120, 110, 130), font);
 	}
 }
 

@@ -405,7 +405,8 @@ void TutorialScene::Render() {
 	m_effects.Render();      // 光と火花と光の粒
 	m_effects.EndWorld();    // 揺れる画面を、本当の画面へ写す（説明パネルは揺らさない）
 	m_special.Render();
-	m_hud.RenderSpirit(m_player, 20, Screen::HEIGHT - 50);   // 霊力ゲージ（左下。上は説明パネルがあるので）
+	m_hud.RenderSpirit(m_player, 20, Screen::HEIGHT - 50);
+	m_controlGuide.Render(300);   // 一番下の操作説明（霊力ゲージの右から）   // 霊力ゲージ（左下。上は説明パネルがあるので）
 
 	// 説明パネル（必殺技のカットイン中は、じゃまにならないように出さない）
 	if (!m_special.IsFreezing()) {

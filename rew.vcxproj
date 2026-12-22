@@ -201,6 +201,8 @@
     <ClCompile Include="Game\System\FontManager.cpp" />
     <ClCompile Include="Game\System\InputManager.cpp" />
     <ClCompile Include="Game\System\Effects.cpp" />
+    <ClCompile Include="Game\Game\ControlGuide.cpp" />
+    <ClCompile Include="Game\System\SoundManager.cpp" />
     <ClCompile Include="Game\System\SpiritGauge.cpp" />
     <ClCompile Include="Game\System\SlowMotion.cpp" />
     <ClCompile Include="Game\System\ImageManager.cpp" />
@@ -272,6 +274,8 @@
     <ClInclude Include="Game\System\FontManager.h" />
     <ClInclude Include="Game\System\InputManager.h" />
     <ClInclude Include="Game\System\Effects.h" />
+    <ClInclude Include="Game\Game\ControlGuide.h" />
+    <ClInclude Include="Game\System\SoundManager.h" />
     <ClInclude Include="Game\System\SpiritGauge.h" />
     <ClInclude Include="Game\System\SlowMotion.h" />
     <ClInclude Include="Game\System\ImageManager.h" />

@@ -12,6 +12,7 @@
 #include "pch.h"
 #include "TutorialGuide.h"
 #include "Screen.h"
+#include "Game/System/InputManager.h"
 #include <cwchar>
 
 
@@ -30,13 +31,23 @@ namespace
 		L"必殺技を使ってみよう",
 		L"実戦！ 向かってくる雑魚を全部倒そう",
 	};
-	const wchar_t* const STEP_HOW[TutorialGuide::STEP_COUNT] = {
-		L"← → キー/左スティックで移動",
-		L"↑ キー/Aでジャンプ",
-		L"Z キー/Bでダッシュ（矢印キーといっしょに押すと8方向）",
+	// 2行目の操作の説明（キーボード用とコントローラー用。最後に触ったほうを出す）
+	const wchar_t* const STEP_HOW_KEY[TutorialGuide::STEP_COUNT] = {
+		L"← → キーで移動",
+		L"↑ キーでジャンプ",
+		L"Z キーでダッシュ（矢印キーといっしょに押すと8方向）",
 		L"ダッシュで体当たりすると、弱い幽霊は祓える",
-		L"C キー/Xでお札を投げる",
-		L"X キー/Yで必殺技（お札が敵を追いかける。演出中は無敵）",
+		L"C キーでお札を投げる（霊力を使う）",
+		L"X キーで必殺技（お札が敵を追いかける。演出中は無敵）",
+		L"ダッシュ・お札・必殺技、なんでも使ってOK",
+	};
+	const wchar_t* const STEP_HOW_PAD[TutorialGuide::STEP_COUNT] = {
+		L"左スティックで移動",
+		L"A ボタンでジャンプ",
+		L"B ボタンでダッシュ（スティックといっしょに押すと8方向）",
+		L"ダッシュで体当たりすると、弱い幽霊は祓える",
+		L"X ボタンでお札を投げる（霊力を使う）",
+		L"Y ボタンで必殺技（お札が敵を追いかける。演出中は無敵）",
 		L"ダッシュ・お札・必殺技、なんでも使ってOK",
 	};
 	// 各ステップの目標（移動だけは「動いた秒数」、ほかは回数・倒した数）
@@ -223,8 +234,10 @@ void TutorialGuide::Render() {
 	// 1行目：ステップ番号と、何をするか
 	DrawFormatStringToHandle(PANEL_LEFT + 20, PANEL_TOP + 12, yellow, m_font,
 		L"STEP %d / %d   %s", m_step + 1, STEP_COUNT, STEP_TITLE[m_step]);
-	// 2行目：操作
-	DrawStringToHandle(PANEL_LEFT + 20, PANEL_TOP + 46, STEP_HOW[m_step], white, m_font);
+	// 2行目：操作（キーボードとコントローラーで、出す文を切りかえる）
+	bool isPad = InputManager::GetInstance().IsUsingPad();
+	const wchar_t* how = isPad ? STEP_HOW_PAD[m_step] : STEP_HOW_KEY[m_step];
+	DrawStringToHandle(PANEL_LEFT + 20, PANEL_TOP + 46, how, white, m_font);
 
 	// 3行目：進み具合（バー＋数）
 	float rate = m_progress / STEP_GOAL[m_step];   // 0.0 → 1.0
@@ -237,7 +250,7 @@ void TutorialGuide::Render() {
 		DrawFormatStringToHandle(BAR_LEFT + BAR_WIDTH + 20, BAR_TOP - 6, white, m_font,
 			L"%d / %d", (int)m_progress, (int)STEP_GOAL[m_step]);
 	}
-	DrawStringToHandle(PANEL_RIGHT - 230, BAR_TOP - 6, L"P：ポーズ", GetColor(180, 180, 180), m_font);
+	DrawStringToHandle(PANEL_RIGHT - 230, BAR_TOP - 6, isPad ? L"START：ポーズ" : L"P：ポーズ", GetColor(180, 180, 180), m_font);
 
 	// ===== 「OK!」 =====
 	if (IsShowingOK()) {

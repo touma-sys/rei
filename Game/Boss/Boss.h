@@ -117,9 +117,8 @@ private:
 	static constexpr int ANIM_WARP    = 5;   // ワープ（boss2.png 2段目）
 	static constexpr int ANIM_DEFEAT  = 6;   // 撃破（boss2.png 3段目）
 	static constexpr int ANIM_PURIFY  = 7;   // 浄化（boss_purify_16x1.png。最後に倒されたとき）
-	static constexpr int MAX_HP = 10;   // 1つの形態の体力
+	static constexpr int MAX_HP_BY_PHASE[3] = { 10, 50, 60 };   // 形態ごとの体力（第1・第2・第3）
 	void UpdateAnimationState();   // 今の状態を調べて、変わったらアニメーションを再生し直す
-
 	int  m_animState = -1;       // 今のアニメーションの状態（-1＝まだ何も再生していない）
 	bool m_isRushing = false;    // 突撃中か
 	// ===== 倒れたときに落ちる・復活して浮き上がる =====

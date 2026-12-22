@@ -26,6 +26,7 @@
 #include "Game/System/Hitstop.h"
 #include "Game/System/Pause.h"
 #include "GameHUD.h"
+#include "ControlGuide.h"
 #include "Game/System/Effects.h"
 
 
@@ -68,6 +69,7 @@ private:
 	Hitstop       m_hitstop;
 	Pause         m_pause;
 	GameHUD       m_hud;               // 霊力ゲージを描く
+	ControlGuide  m_controlGuide;      // 画面の一番下の操作説明
 	Effects       m_effects;           // ヒットの光と火花・祓ったときの光の粒
 	TutorialGuide m_guide;
 	TutorialGhost m_ghosts[GHOST_COUNT];     // 練習用の幽霊（動かない）

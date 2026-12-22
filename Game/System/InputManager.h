@@ -44,6 +44,7 @@ public:
 	void Update();                   // 今押されているボタンを調べる（1フレームに1回）
 	bool IsDown(int action);         // 今押しているか（押しっぱなしでも true）
 	bool IsPressed(int action);      // 押した瞬間か（押したフレームだけ true）
+	bool IsUsingPad();               // 最後に触ったのがコントローラーか（操作説明の表示を切りかえる）
 
 private:
 	InputManager();   // 外から作れないようにする
@@ -52,4 +53,5 @@ private:
 
 	bool m_isDown[ACTION_COUNT];       // 今のフレームで押しているか
 	bool m_wasDown[ACTION_COUNT];      // 前のフレームで押していたか
+	bool m_isUsingPad;                 // 最後に触ったのがコントローラーか
 };

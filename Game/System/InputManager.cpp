@@ -4,7 +4,9 @@ InputManager& InputManager::GetInstance() {
 	static InputManager instance;
 	return instance;
 }
-InputManager::InputManager() {
+InputManager::InputManager()
+	: m_isUsingPad{ true }   // コントローラーがつながっていれば、最初はコントローラーの表示（つながっていなければ Update で false になる）
+{
 	for (int i = 0; i < ACTION_COUNT; i++) {
 		m_isDown[i] = false;
 		m_wasDown[i] = false;
@@ -45,10 +47,46 @@ void InputManager::Update() {
 	m_isDown[ACTION_PAUSE] = CheckHitKey(KEY_INPUT_P) || (hasPad && pad.Buttons[XINPUT_BUTTON_START]);
 	m_isDown[ACTION_DECIDE] = CheckHitKey(KEY_INPUT_SPACE) || (hasPad && pad.Buttons[XINPUT_BUTTON_A]);
 	m_isDown[ACTION_CANCEL] = CheckHitKey(KEY_INPUT_BACK) || (hasPad && pad.Buttons[XINPUT_BUTTON_B]);
+
+	// ⑤ 最後に触ったのはどちらか（操作説明の表示を切りかえる）
+	bool isKeyTouched = CheckHitKey(KEY_INPUT_LEFT) || CheckHitKey(KEY_INPUT_RIGHT) || CheckHitKey(KEY_INPUT_UP)
+		|| CheckHitKey(KEY_INPUT_DOWN) || CheckHitKey(KEY_INPUT_Z) || CheckHitKey(KEY_INPUT_C) || CheckHitKey(KEY_INPUT_X)
+		|| CheckHitKey(KEY_INPUT_P) || CheckHitKey(KEY_INPUT_SPACE) || CheckHitKey(KEY_INPUT_BACK);
+	bool isPadTouched = false;
+	if (hasPad) {
+		for (int i = 0; i < 16; i++) {   // ボタンは16個（十字キーもふくむ）
+			if (pad.Buttons[i]) {
+				isPadTouched = true;
+			}
+		}
+		if (pad.ThumbLX < -STICK_DEAD_ZONE || pad.ThumbLX > STICK_DEAD_ZONE
+			|| pad.ThumbLY < -STICK_DEAD_ZONE || pad.ThumbLY > STICK_DEAD_ZONE) {
+			isPadTouched = true;   // スティックを倒した
+		}
+	}
+	if (isPadTouched) {
+		m_isUsingPad = true;
+	}
+	else if (isKeyTouched || !hasPad) {
+		m_isUsingPad = false;   // キーボードを触った、またはコントローラーがつながっていない
+	}
 }
 bool InputManager::IsDown(int action) {
 	return m_isDown[action];
 }
 bool InputManager::IsPressed(int action) {
 	return !m_wasDown[action] && m_isDown[action];
+}
+
+
+
+/**
+ * @brief 最後に触ったのがコントローラーかを取得する（操作説明の表示を切りかえる）
+ *
+ * @param なし
+ *
+ * @return true：コントローラー / false：キーボード
+ */
+bool InputManager::IsUsingPad() {
+	return m_isUsingPad;
 }

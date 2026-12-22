@@ -36,7 +36,7 @@ public:
 
 private:
 	static constexpr float MAX_VALUE        = 100.0f;   // 最大の霊力
-	static constexpr float NATURAL_RECOVERY = 5.0f;     // 自然に回復する量[1秒あたり]
+	static constexpr float NATURAL_RECOVERY = 6.0f;     // 自然に回復する量[1秒あたり]
 
 	float m_value;   // 今の霊力
 };

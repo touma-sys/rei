@@ -56,7 +56,7 @@ void GameScene::Initialize()
 	m_stage.Initialize();
 	//m_enemy.Initialize(Vector2D{ 600.0f,550.0f });
 	// ゲームの初期化
-	m_player.Initialize(Vector2D{ 100.0f,100.0f });
+	m_player.Initialize(Vector2D{ 100.0f,550.0f });
 	m_boss.Initialize(Vector2D{ 900.0f, 300.0f });
 	m_effects.Initialize();
 

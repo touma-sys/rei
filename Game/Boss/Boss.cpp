@@ -49,7 +49,7 @@ void Boss::Initialize(Vector2D startPositio) {
 	m_Bossposition = startPositio;
 	m_isSign = false;
 	m_isAlive = true;
-	m_BossHP = MAX_HP;
+	m_BossHP = GetMaxHP();
 	m_isRushing = false;
 	m_animState = -1;   // 次の Update() で待機のアニメーションから始まる
 	m_ai.Initialize();
@@ -118,7 +118,7 @@ void Boss::Update(float elapsedTime, Vector2D playerPosition, float groundY) {
 	// 形態のタイマーを進める
 	m_phase.Update(elapsedTime);
 	if (m_phase.IsJustChanged()) {   // 今ちょうど次の形態になったら
-		m_BossHP = MAX_HP;           // 体力を戻す
+		m_BossHP = GetMaxHP();          // 体力を戻す
 		m_isRising = true;           // 元の高さまで浮き上がり始める
 	}
 
@@ -486,7 +486,7 @@ int Boss::GetHP() {
  * @return 1つの形態の体力
  */
 int Boss::GetMaxHP() {
-	return MAX_HP;
+	return MAX_HP_BY_PHASE[GetPhase()-1];
 }
 
 
@@ -500,7 +500,7 @@ int Boss::GetMaxHP() {
  */
 void Boss::StartFromPhase(int phase) {
 	m_phase.StartFrom(phase);   // 形態を決める（切りかわりの途中ではない状態）
-	m_BossHP = MAX_HP;          // その形態の体力は満タン
+	m_BossHP = GetMaxHP();          // その形態の体力は満タン
 }
 
 

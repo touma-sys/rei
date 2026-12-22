@@ -269,7 +269,13 @@
     <ClCompile Include="Game\System\Effects.cpp">
       <Filter>Game\System</Filter>
     </ClCompile>
+    <ClCompile Include="Game\Game\ControlGuide.cpp">
+      <Filter>Game\Game</Filter>
+    </ClCompile>
     <ClCompile Include="Game\System\SpiritGauge.cpp">
+      <Filter>Game\System</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\System\SoundManager.cpp">
       <Filter>Game\System</Filter>
     </ClCompile>
   </ItemGroup>
@@ -464,7 +470,13 @@
     <ClInclude Include="Game\System\Effects.h">
       <Filter>Game\System</Filter>
     </ClInclude>
+    <ClInclude Include="Game\Game\ControlGuide.h">
+      <Filter>Game\Game</Filter>
+    </ClInclude>
     <ClInclude Include="Game\System\SpiritGauge.h">
+      <Filter>Game\System</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\System\SoundManager.h">
       <Filter>Game\System</Filter>
     </ClInclude>
   </ItemGroup>

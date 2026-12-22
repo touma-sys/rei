@@ -14,6 +14,8 @@
 
 
 
+#include "ControlGuide.h"
+
 // 前方宣言 ===============================================================
 class Player;
 class Boss;
@@ -54,5 +56,6 @@ private:
 
 	float m_barRate;     // 表示している体力の割合（赤いバー）
 	float m_lagRate;     // 遅れてついてくる白いバーの割合
+	ControlGuide m_controlGuide;   // 画面の一番下の操作説明
 	float m_blinkTimer;  // 点滅用の時間[秒]
 };
