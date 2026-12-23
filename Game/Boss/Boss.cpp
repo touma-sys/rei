@@ -62,6 +62,11 @@ void Boss::Initialize(Vector2D startPositio) {
 	m_warpTimer = 0.0f;
 	m_appearTimer = 0.0f;
 	m_shockTimer = 0.0f;
+	m_hasBurst = false;
+	m_phaseBurstPending = false;
+	m_burstTimer = 0.0f;
+	m_nameTimer = 0.0f;
+	m_nextTitleName = nullptr;
 }
 
 
@@ -119,7 +124,26 @@ void Boss::Update(float elapsedTime, Vector2D playerPosition, float groundY) {
 	m_phase.Update(elapsedTime);
 	if (m_phase.IsJustChanged()) {   // 今ちょうど次の形態になったら
 		m_BossHP = GetMaxHP();          // 体力を戻す
-		m_isRising = true;           // 元の高さまで浮き上がり始める
+	}
+
+	// 形態の切りかわり：進み具合が BURST_PROGRESS をこえた瞬間に、ためた力が弾ける
+	if (m_phase.IsChanging()) {
+		if (!m_hasBurst && m_phase.GetChangeProgress() >= BURST_PROGRESS) {
+			m_hasBurst          = true;
+			m_phaseBurstPending = true;                          // GameScene に知らせる（画面を揺らす）
+			m_burstTimer        = BURST_TIME;
+			m_nameTimer         = NAME_TIME;
+			m_nextTitleName     = GetTitleNameOf(GetPhase() + 1);   // まだ前の形態なので、次の形態の名前を出す
+		}
+	}
+	else {
+		m_hasBurst = false;   // 次の切りかわりのために戻す
+	}
+	if (m_burstTimer > 0.0f) {
+		m_burstTimer -= elapsedTime;
+	}
+	if (m_nameTimer > 0.0f) {
+		m_nameTimer -= elapsedTime;
 	}
 
 	// 倒れた・崩れている間は地面に落ちる／復活したら元の高さまで浮き上がる
@@ -506,14 +530,32 @@ void Boss::StartFromPhase(int phase) {
 
 
 /**
- * @brief ワープ先に着いた（出てくる演出を始める。BTWarp が位置を変えたあとに呼ぶ）
+ * @brief 出てくる演出を始める（BTWarp が位置を変えたあと・登場演出で呼ぶ）
  *
- * @param なし
+ * @param[in] time 出てくるのにかかる時間[秒]（省略するとワープの速さ）
  *
  * @return なし
  */
-void Boss::StartWarpAppear() {
-	m_appearTimer = WARP_APPEAR_TIME;
+void Boss::StartWarpAppear(float time) {
+	m_appearDuration = time;
+	m_appearTimer = time;
+}
+
+
+
+/**
+ * @brief 登場演出の間の更新（出てくる演出とアニメーションだけ進める。AI・弾・雑魚は動かさない）
+ *
+ * @param[in] elapsedTime 前のフレームからの経過時間[秒]
+ *
+ * @return なし
+ */
+void Boss::UpdateIntro(float elapsedTime) {
+	if (m_appearTimer > 0.0f) {
+		m_appearTimer -= elapsedTime;   // 出てくる
+	}
+	UpdateAnimationState();
+	m_Animation.Update(elapsedTime);
 }
 
 
@@ -526,7 +568,20 @@ void Boss::StartWarpAppear() {
  * @return 二つ名つきの名前
  */
 const wchar_t* Boss::GetTitleName() {
-	switch (GetPhase()) {
+	return GetTitleNameOf(GetPhase());
+}
+
+
+
+/**
+ * @brief その形態の二つ名を取得する（切りかわりの演出では、次の形態の名前を出すのに使う）
+ *
+ * @param[in] phase 形態（1〜3）
+ *
+ * @return 二つ名つきの名前
+ */
+const wchar_t* Boss::GetTitleNameOf(int phase) {
+	switch (phase) {
 	case 1:  return L"屍術師 リッチ";
 	case 2:  return L"冥府の屍術師 リッチ";
 	default: return L"冥府の王 リッチ";

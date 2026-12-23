@@ -132,19 +132,33 @@ void TitleScene::Update(float elapsedTime) {
 void TitleScene::Render() {
 	// 背景（少し暗くする）
 	int bgImage = ImageManager::GetInstance().Get(L"bg");
+
+	SetDrawBright(170, 170, 210);
 	DrawExtendGraph(0, 0, Screen::WIDTH, Screen::HEIGHT, bgImage, FALSE);
-	SetDrawBlendMode(DX_BLENDMODE_ALPHA, 110);
-	DrawBox(0, 0, Screen::WIDTH, Screen::HEIGHT, GetColor(10, 0, 30), TRUE);
-	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+	SetDrawBright(255, 255, 255);   // 必ず元に戻す
 
+	// 加算：下から立ちのぼる霊気（1行ずつ強さを変えるので、帯の線が出ない）
+	constexpr int   GLOW_HEIGHT = 380;      // 光がとどく高さ[ピクセル]
+	constexpr float GLOW_MAX = 230.0f;   // 一番下の行の強さ（0〜255）
+	float breath = 0.85f + 0.15f * std::sin(m_time * 0.8f);   // ゆっくり呼吸するように明るさがゆれる
+	for (int i = 0; i < GLOW_HEIGHT; i++) {
+		float t = (float)i / GLOW_HEIGHT;            // 0.0（光の上の端）→ 1.0（画面の一番下）
+		int alpha = (int)(GLOW_MAX * breath * t * t);   // t * t：上の端はほぼ0から、ゆっくり始まる
+		if (alpha <= 0) {
+			continue;   // 足さない行はとばす
+		}
+		int y = Screen::HEIGHT - GLOW_HEIGHT + i;
+		SetDrawBlendMode(DX_BLENDMODE_ADD, alpha);
+		DrawLine(0, y, Screen::WIDTH, y, GetColor(90, 50, 160));
+	}
+	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);	
 	RenderSpirits();
-
 	// 巫女の絵（右側。ゆっくり上下にゆれる）
 	int artHandle = ImageManager::GetInstance().Get(L"player_waza");
 	int artY = 390 + (int)(8.0f * std::sin(m_time * 1.5f));
 	DrawRotaGraph(960, artY, 0.92, 0.0, artHandle, TRUE);
 
-	// ゲーム名（影 → 金色）
+	// ゲーム名
 	int titleFont = FontManager::GetInstance().Get(88, 8);
 	int logoHandle = ImageManager::GetInstance().Get(L"title_logo");
 	int logoW = 0;
@@ -187,15 +201,44 @@ void TitleScene::Render() {
  * @return なし
  */
 void TitleScene::RenderSpirits() {
-	SetDrawBlendMode(DX_BLENDMODE_ADD, 120);
 	for (const Spirit& spirit : m_spirits) {
 		float x = spirit.x + 12.0f * std::sin(m_time * 1.2f + spirit.phase);   // 左右にゆらゆら
-		DrawCircleAA(x, spirit.y, spirit.size * 3.0f, 16, GetColor(60, 90, 160), TRUE);   // まわりのぼんやりした光
-		DrawCircleAA(x, spirit.y, spirit.size, 16, GetColor(180, 220, 255), TRUE);        // 真ん中
+		float y = spirit.y;
+
+		// またたき：粒ごとに 0.0〜1.0 をゆっくり行き来する（phase で粒ごとにずらす）
+		float twinkle = 0.5f + 0.5f * std::sin(m_time * 3.0f + spirit.phase * 2.0f);
+		int   power = 140 + (int)(115.0f * twinkle);   // 足す強さ（140〜255）
+		float pulse = 1.0f + 0.15f * twinkle;          // 明るいときは少し大きくなる
+
+		// やわらかい光：うすい円を、小さくしながら何枚も重ねる
+		// 加算なので、真ん中ほど何回も足されて明るく、外ほどうすくなる（ふちのない光になる）
+		constexpr int GLOW_STEPS = 12;                       // 重ねる枚数（多いほどなめらか）
+		float glowRadius = spirit.size * 5.0f * pulse;       // 光の一番外の大きさ
+		SetDrawBlendMode(DX_BLENDMODE_ADD, power / 6);       // 1枚ずつは、うすく足す
+		for (int i = 0; i < GLOW_STEPS; i++) {
+			float r = glowRadius * (1.0f - (float)i / GLOW_STEPS);   // 外側から順に小さくしていく
+			DrawCircleAA(x, y, r, 24, GetColor(70, 110, 220), TRUE);
+		}
+
+		// 芯（はっきり明るい中心）
+		SetDrawBlendMode(DX_BLENDMODE_ADD, power);
+		DrawCircleAA(x, y, spirit.size * 1.0f, 16, GetColor(170, 220, 255), TRUE);   // 真ん中
+		DrawCircleAA(x, y, spirit.size * 0.5f, 12, GetColor(255, 255, 255), TRUE);   // 白い芯
+
+		// きらめき：一番明るいときだけ、十字の光がのびる
+		if (twinkle > 0.7f) {
+			float shine = (twinkle - 0.7f) / 0.3f;    // 0.0 → 1.0
+			float len = spirit.size * 6.0f * shine;   // 十字の長さ
+			SetDrawBlendMode(DX_BLENDMODE_ADD, (int)(80.0f * shine));    // 太くてうすい光
+			DrawLineAA(x - len, y, x + len, y, GetColor(120, 170, 255), 6.0f);
+			DrawLineAA(x, y - len, x, y + len, GetColor(120, 170, 255), 6.0f);
+			SetDrawBlendMode(DX_BLENDMODE_ADD, (int)(220.0f * shine));   // 細くて明るい線
+			DrawLineAA(x - len, y, x + len, y, GetColor(220, 240, 255), 2.0f);
+			DrawLineAA(x, y - len, x, y + len, GetColor(220, 240, 255), 2.0f);
+		}
 	}
 	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 }
-
 
 
 /**

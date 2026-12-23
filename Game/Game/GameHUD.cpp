@@ -40,6 +40,20 @@ GameHUD::GameHUD()
 
 
 /**
+ * @brief ボスの体力バーを空にする（登場演出で、左から伸ばすため。Update で満タンまで伸びていく）
+ *
+ * @param なし
+ *
+ * @return なし
+ */
+void GameHUD::ResetBossBar() {
+	m_barRate = 0.0f;
+	m_lagRate = 0.0f;
+}
+
+
+
+/**
  * @brief 更新処理（ボスの体力バーを、今の体力に向かってなめらかに動かす）
  *
  * @param[in] elapsedTime 前のフレームからの経過時間[秒]

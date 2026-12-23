@@ -39,6 +39,7 @@ public:
 	GameHUD();
 
 	void Update(float elapsedTime, Boss& boss);   // ボスの体力バーをなめらかに動かす
+	void ResetBossBar();   // ボスの体力バーを空にする（登場演出で、左から伸ばすため）
 	void Render(Player& player, Boss& boss, SpecialAttack& special, float playTime);
 	void RenderCenterMessage(const wchar_t* text, unsigned int color);
 	void RenderSpirit(Player& player, int left, int top);   // 霊力ゲージ（チュートリアルでも使うので public）   // 画面の真ん中に大きく文字を出す（撃破など）

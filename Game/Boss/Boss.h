@@ -50,7 +50,8 @@ public:
 	int GetLastHitDash();             // 最後に当たったダッシュの番号
 	// ワープ用の窓口
 	void SetWarpTarget(Vector2D target);
-	void StartWarpAppear();   // ワープ先に着いた（出てくる演出を始める。BTWarp が呼ぶ）
+	void StartWarpAppear(float time = WARP_APPEAR_TIME);   // 出てくる演出を始める（BTWarp が呼ぶ。登場演出ではゆっくり）
+	void UpdateIntro(float elapsedTime);   // 登場演出の間だけ呼ぶ（出てくる演出とアニメーションだけ進める。AIは動かさない）
 	Vector2D GetWarpTarget();
 	void ShowSign();
 	void HideSign();
@@ -68,6 +69,7 @@ public:
 	void SetRushing(bool isRushing);   // 突撃中かを切りかえる（BTRush が呼ぶ）
 	bool HitBullet(Rect target);
 	bool IsChangingPhase();   // 今、形態が切りかわっている途中か（ツリーのノードが聞く）
+	bool ConsumePhaseBurst(); // 形態の切りかわりで力が弾けたか（GameScene が受け取る。1回受け取ったら消える）
 
 	// ===== 分身（第2形態から） =====
 	void SpawnClones();   // 偽物を出す（第2形態からだけ。BTSpawnClones が呼ぶ）
@@ -117,7 +119,7 @@ private:
 	static constexpr int ANIM_WARP    = 5;   // ワープ（boss2.png 2段目）
 	static constexpr int ANIM_DEFEAT  = 6;   // 撃破（boss2.png 3段目）
 	static constexpr int ANIM_PURIFY  = 7;   // 浄化（boss_purify_16x1.png。最後に倒されたとき）
-	static constexpr int MAX_HP_BY_PHASE[3] = { 10, 50, 60 };   // 形態ごとの体力（第1・第2・第3）
+	static constexpr int MAX_HP_BY_PHASE[3] = { 10, 10,10 };   // 形態ごとの体力（第1・第2・第3）
 	void UpdateAnimationState();   // 今の状態を調べて、変わったらアニメーションを再生し直す
 	int  m_animState = -1;       // 今のアニメーションの状態（-1＝まだ何も再生していない）
 	bool m_isRushing = false;    // 突撃中か
@@ -144,9 +146,23 @@ private:
 	static constexpr float WARP_APPEAR_TIME = 0.35f;   // 出てくるのにかかる時間[秒]
 	float m_warpTimer   = 0.0f;   // 予兆を出してからの時間（消える演出の進み具合）
 	float m_appearTimer = 0.0f;   // 出てくる演出の残り時間（0より大きい間は出てくる途中）
+	float m_appearDuration = WARP_APPEAR_TIME;   // 出てくるのにかかる時間（ワープはすばやく、登場演出はゆっくり）
 	void RenderWarpEffect();      // ワープの光（消える柱・行き先の魔法陣・出てきたときの輪）
 	bool  m_ultHitPending = false;   // 全画面攻撃が出たか（GameScene に知らせる）
 	static constexpr float SHOCK_TIME = 0.6f;   // 衝撃波が画面の外まで広がる時間[秒]
 	float m_shockTimer = 0.0f;       // 衝撃波の残り時間（0より大きい間は広がっている途中）
 	void  RenderUltimateText();      // 大技の溜め中の文字（技名・警告・「ここへ！」）
+
+	// ===== 形態の切りかわりの演出（力をためる → 弾ける → 新しい二つ名） =====
+	static constexpr float GATHER_START   = 0.2f;    // 光の粒が集まり始める進み具合（0.0〜1.0）
+	static constexpr float BURST_PROGRESS = 0.67f;   // 力が弾ける進み具合（1.5秒のうちの約1.0秒）
+	static constexpr float BURST_TIME     = 0.5f;    // 弾けた輪と白い光が消えるまでの時間[秒]
+	static constexpr float NAME_TIME      = 1.6f;    // 新しい二つ名を出しておく時間[秒]
+	bool  m_hasBurst = false;            // 今の切りかわりで、もう弾けたか
+	bool  m_phaseBurstPending = false;   // 弾けたことを、まだ GameScene に知らせていないか
+	float m_burstTimer = 0.0f;           // 弾けた演出の残り時間
+	float m_nameTimer  = 0.0f;           // 二つ名を出しておく残り時間
+	const wchar_t* m_nextTitleName = nullptr;   // 出す二つ名（次の形態の名前）
+	const wchar_t* GetTitleNameOf(int phase);   // その形態の二つ名
+	void  RenderPhaseChangeEffect();     // 集まる光・弾ける輪・白い光・新しい二つ名を描く
 };

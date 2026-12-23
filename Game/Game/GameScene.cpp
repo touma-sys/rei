@@ -59,6 +59,8 @@ void GameScene::Initialize()
 	m_player.Initialize(Vector2D{ 100.0f,550.0f });
 	m_boss.Initialize(Vector2D{ 900.0f, 300.0f });
 	m_effects.Initialize();
+	m_intro.Start();          // ボスの登場演出から始める
+	m_hud.ResetBossBar();     // 体力バーは空から、登場演出の途中で伸ばす
 
 	// 「この形態から再挑戦」で来たとき：前の続きから始める（プレイヤーの体力・霊力は満タン）
 	ResultData& result = ResultData::GetInstance();
@@ -93,6 +95,25 @@ void GameScene::Update(float elapsedTime)
 		return;
 	}
 	if (m_pause.IsPaused()) {
+		return;
+	}
+
+	// ===== ボスの登場演出（この間は戦わない。タイムも数えない） =====
+	if (m_intro.IsPlaying()) {
+		m_effects.Update(elapsedTime);
+		m_intro.Update(elapsedTime);
+		if (m_intro.ConsumeAppearStart()) {
+			m_boss.StartWarpAppear(BossIntro::APPEAR_TIME);   // ワープの出現を、ゆっくり見せる
+		}
+		if (m_intro.ConsumeImpact()) {
+			m_effects.Shake(12.0f, 0.5f);                    // ボスが出きった：大きく揺れる
+		}
+		if (m_intro.IsBossVisible()) {
+			m_boss.UpdateIntro(elapsedTime);                 // 出てくる演出と待機のアニメーションだけ進める
+		}
+		if (m_intro.IsHudVisible()) {
+			m_hud.Update(elapsedTime, m_boss);               // 体力バーが左から伸びていく
+		}
 		return;
 	}
 
@@ -280,9 +301,13 @@ void GameScene::Update(float elapsedTime)
 	}
 	bool isBossChanging = m_boss.IsChangingPhase();
 	if (isBossChanging && !m_wasBossChanging && m_boss.IsAlive()) {
-		m_effects.Shake(10.0f, 0.5f);                               // 形態が切りかわり始めた
+		m_effects.Shake(3.0f, 0.3f);                                // 形態が切りかわり始めた（力をため始める：小さく揺れる）
 	}
 	m_wasBossChanging = isBossChanging;
+	if (m_boss.ConsumePhaseBurst()) {
+		m_effects.Shake(10.0f, 0.5f);                               // ためた力が弾けた：大きく揺れる
+		m_effects.SpawnPurify(m_boss.GetPosition(), 40);            // 光の粒が飛び散る
+	}
 
 	int hpBefore = m_player.GetHP();   // ダメージを受けたかを、あとで調べるため
 
@@ -362,11 +387,18 @@ void GameScene::Render()
 	m_enemy.Render();
 	m_player.Render();
 	m_OfudaManager.Render();
-	m_boss.Render();
+	if (m_intro.IsPlaying()) {
+		m_intro.RenderBack(m_boss.GetPosition(), m_stage.GetGroundY());   // 暗さ・召喚陣・光の柱・光の輪（ボスの後ろ）
+	}
+	if (m_intro.IsBossVisible()) {
+		m_boss.Render();     // 登場演出で出てくる前は描かない
+	}
 	m_effects.Render();      // 光と火花と光の粒
 	m_effects.EndWorld();    // 揺れる画面を、ずらして本当の画面へ写す（HUD は揺らさない）
-	// HUD（体力・ボスの体力バー・必殺技・タイム）
-	m_hud.Render(m_player, m_boss, m_specialsttack, m_playTime);
+	// HUD（体力・ボスの体力バー・必殺技・タイム）。登場演出でボスが出きるまでは出さない
+	if (m_intro.IsHudVisible()) {
+		m_hud.Render(m_player, m_boss, m_specialsttack, m_playTime);
+	}
 
 	m_specialsttack.Render();   // 必殺技はボスより手前に描く（カットインが一番上）
 
@@ -376,6 +408,11 @@ void GameScene::Render()
 	}
 	else if (!m_boss.IsAlive()) {
 		m_hud.RenderCenterMessage(L"討伐！", GetColor(255, 225, 140));
+	}
+
+	// 登場演出の名前・「討伐開始！」・スキップの案内
+	if (m_intro.IsPlaying()) {
+		m_intro.RenderFront(m_boss.GetTitleName());
 	}
 
 	// ポーズ画面（一番上に描く）

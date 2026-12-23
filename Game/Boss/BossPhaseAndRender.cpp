@@ -81,6 +81,14 @@ void Boss::Render() {
 
 	// 本体：横は今の位置、縦は足元が m_radius の下に来るように
 	int drawX = (int)m_Bossposition.x;
+
+	// 形態の切りかわり：力をためている間は、小きざみに震えて白く点滅する
+	bool  isGathering = m_phase.IsChanging() && m_phase.GetChangeProgress() < BURST_PROGRESS;
+	float gather = 0.0f;   // ためている進み具合（0.0 → 1.0）
+	if (isGathering) {
+		gather = m_phase.GetChangeProgress() / BURST_PROGRESS;
+		drawX += (int)(std::sin(gather * 90.0f) * (2.0f + 4.0f * gather));   // だんだん強く震える
+	}
 	int drawY = (int)(m_Bossposition.y + m_radius - footY * scale);
 	int isTurn = (m_playerPosition.x < m_Bossposition.x) ? TRUE : FALSE;   // 元の絵は右向きなので、プレイヤーが左にいるときだけ反転
 
@@ -97,7 +105,7 @@ void Boss::Render() {
 		bodyAlpha  = 1.0f - e;                      // 透けていく
 	}
 	else if (m_appearTimer > 0.0f) {
-		float p = 1.0f - m_appearTimer / WARP_APPEAR_TIME;   // 0.0 → 1.0（出てくる進み具合）
+		float p = 1.0f - m_appearTimer / m_appearDuration;   // 0.0 → 1.0（出てくる進み具合）
 		float e = 1.0f - (1.0f - p) * (1.0f - p);           // 最初に一気に、最後はゆっくり
 		bodyScaleX = 0.1f + 0.9f * e;
 		bodyScaleY = 1.3f - 0.3f * e;
@@ -109,6 +117,16 @@ void Boss::Render() {
 		DrawRectRotaGraph(drawX, drawY,
 			frameX * frameW, frameY * frameH, frameW, frameH,
 			scale, 0.0, handle, TRUE, isTurn);
+
+		// 力をためている間：同じ絵を加算でもう1回重ねて、白く光らせる（点滅）
+		if (isGathering) {
+			int flash = (int)((0.5f + 0.5f * std::sin(gather * 40.0f)) * (80.0f + 120.0f * gather));
+			SetDrawBlendMode(DX_BLENDMODE_ADD, flash);
+			DrawRectRotaGraph(drawX, drawY,
+				frameX * frameW, frameY * frameH, frameW, frameH,
+				scale, 0.0, handle, TRUE, isTurn);
+			SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+		}
 	}
 	else {
 		// ワープ中：横と縦を別々の倍率で描く。足元の位置が動かないように、縦に伸びた分だけ上にずらす
@@ -142,6 +160,9 @@ void Boss::Render() {
 
 	// ワープの光（消える柱・行き先の魔法陣・出てきたときの輪）
 	RenderWarpEffect();
+
+	// 形態の切りかわりの演出（集まる光・弾ける輪・白い光・新しい二つ名）
+	RenderPhaseChangeEffect();
 
 	// ===== 大技の演出（画面全体） =====
 	if (m_ultState == ULT_CHARGE) {
@@ -201,7 +222,7 @@ void Boss::UpdateAnimationState() {
 		state = ANIM_PURIFY;   // 最後に倒された：浄化されて消える
 	}
 	else if (m_phase.IsChanging()) {
-		state = ANIM_DEFEAT;   // 形態の切りかわり中（崩れる → あとで復活する）
+		state = ANIM_SUMMON;   // 形態の切りかわり中：杖を掲げて力をためる（倒れる絵は、負けたように見えるので使わない）
 	}
 	else if (m_ultState == ULT_CHARGE || m_ultState == ULT_FLASH) {
 		state = ANIM_SUMMON;   // 大技の溜め：杖を掲げる
@@ -282,8 +303,8 @@ int Boss::GetPhase() {
  * @return なし
  */
 void Boss::UpdateFallAndRise(float elapsedTime, float groundY) {
-	// 倒れた・崩れている間：重力で地面まで落ちる
-	if (!m_isAlive || m_phase.IsChanging()) {
+	// 最後に倒されたとき：重力で地面まで落ちる（形態の切りかわりでは落ちずに、その場で力をためる）
+	if (!m_isAlive) {
 		m_fallSpeed += FALL_GRAVITY * elapsedTime;       // だんだん速くなる
 		m_Bossposition.y += m_fallSpeed * elapsedTime;
 
@@ -497,12 +518,110 @@ void Boss::RenderWarpEffect() {
 	}
 
 	if (m_appearTimer > 0.0f) {
-		float p = 1.0f - m_appearTimer / WARP_APPEAR_TIME;   // 0.0 → 1.0
+		float p = 1.0f - m_appearTimer / m_appearDuration;   // 0.0 → 1.0
 		float cx = m_Bossposition.x;
 		float cy = m_Bossposition.y;
 		SetDrawBlendMode(DX_BLENDMODE_ADD, (int)(255.0f * (1.0f - p)));
 		DrawCircleAA(cx, cy, 30.0f + 110.0f * p, 48, purple, FALSE, 6.0f * (1.0f - p) + 1.0f);   // 広がる輪
 		DrawCircleAA(cx, cy, 60.0f * (1.0f - p), 32, white, TRUE);                                 // 真ん中の光
+		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+	}
+}
+
+
+
+/**
+ * @brief 形態の切りかわりで力が弾けたかを取得する（1回受け取ったら消える）
+ *
+ * @param なし
+ *
+ * @return true：今弾けた / false：弾けていない
+ */
+bool Boss::ConsumePhaseBurst() {
+	bool result = m_phaseBurstPending;
+	m_phaseBurstPending = false;
+	return result;
+}
+
+
+
+/**
+ * @brief 形態の切りかわりの演出を描く（加算で光らせる）
+ *
+ *   ためている間：まわりから光の粒がボスに吸いこまれ、ボスのまわりの光がふくらむ
+ *   弾けたとき：光の輪が広がり、画面が一瞬白く光る
+ *   弾けたあと：次の形態の二つ名が、画面の真ん中に出て消える
+ *
+ * @param なし
+ *
+ * @return なし
+ */
+void Boss::RenderPhaseChangeEffect() {
+	const unsigned int purple = GetColor(190, 110, 255);
+	const unsigned int white  = GetColor(255, 240, 255);
+	float cx = m_Bossposition.x;
+	float cy = m_Bossposition.y;
+
+	// ===== ためている間：光の粒が吸いこまれる =====
+	if (m_phase.IsChanging()) {
+		float p = m_phase.GetChangeProgress();
+		if (p >= GATHER_START && p < BURST_PROGRESS) {
+			float g = (p - GATHER_START) / (BURST_PROGRESS - GATHER_START);   // 0.0 → 1.0（集まる進み具合）
+
+			SetDrawBlendMode(DX_BLENDMODE_ADD, 220);
+			for (int i = 0; i < 24; i++) {
+				// t：0.0（遠く）→ 1.0（ボスの真ん中）をくり返す。粒ごとにずらして、次々に吸いこまれるように見せる
+				float t = std::fmod(g * 3.0f + i / 24.0f, 1.0f);
+				float angle = i * 2.4f;                    // 粒ごとに方向をばらばらにする
+				float r = 220.0f * (1.0f - t) + 10.0f;     // 真ん中に近づく
+				float x = cx + std::cos(angle) * r;
+				float y = cy + std::sin(angle) * r;
+				DrawCircleAA(x, y, 2.0f + 2.5f * t, 12, (i % 3 == 0) ? white : purple, TRUE);
+			}
+
+			// ボスのまわりの光（だんだんふくらむ）
+			SetDrawBlendMode(DX_BLENDMODE_ADD, (int)(140.0f * g));
+			DrawCircleAA(cx, cy, 30.0f + 60.0f * g, 48, purple, TRUE);
+			SetDrawBlendMode(DX_BLENDMODE_ADD, (int)(200.0f * g));
+			DrawCircleAA(cx, cy, 15.0f + 25.0f * g, 32, white, TRUE);
+			SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+		}
+	}
+
+	// ===== 弾けたとき：光の輪が広がる・画面が一瞬白く光る =====
+	if (m_burstTimer > 0.0f) {
+		float q = 1.0f - m_burstTimer / BURST_TIME;   // 0.0（弾けた瞬間）→ 1.0
+		float e = 1.0f - (1.0f - q) * (1.0f - q);    // 最初に一気に広がって、だんだんゆっくり
+
+		SetDrawBlendMode(DX_BLENDMODE_ADD, (int)(255.0f * (1.0f - q)));
+		DrawCircleAA(cx, cy, 40.0f + 500.0f * e, 96, purple, FALSE, 10.0f * (1.0f - q) + 2.0f);
+		DrawCircleAA(cx, cy, 30.0f + 460.0f * e, 96, white, FALSE, 3.0f);
+		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+
+		if (q < 0.4f) {   // 最初の少しだけ、画面全体が白く光る
+			SetDrawBlendMode(DX_BLENDMODE_ALPHA, (int)(200.0f * (1.0f - q / 0.4f)));
+			DrawBox(0, 0, Screen::WIDTH, Screen::HEIGHT, GetColor(255, 255, 255), TRUE);
+			SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+		}
+	}
+
+	// ===== 弾けたあと：次の形態の二つ名 =====
+	if (m_nameTimer > 0.0f && m_nextTitleName != nullptr) {
+		float elapsed = NAME_TIME - m_nameTimer;   // 出てからの時間
+		float alpha = 1.0f;
+		if (elapsed < 0.2f) {
+			alpha = elapsed / 0.2f;                // 0.2秒でふわっと出る
+		}
+		if (m_nameTimer < 0.5f) {
+			alpha = m_nameTimer / 0.5f;            // 最後の0.5秒で消える
+		}
+
+		int font = FontManager::GetInstance().Get(56, 8);
+		int nameW = GetDrawStringWidthToHandle(m_nextTitleName, (int)wcslen(m_nextTitleName), font);
+		int nameX = Screen::CENTER_X - nameW / 2;
+		SetDrawBlendMode(DX_BLENDMODE_ALPHA, (int)(255.0f * alpha));
+		DrawStringToHandle(nameX + 4, 184, m_nextTitleName, GetColor(0, 0, 0), font);          // 影
+		DrawStringToHandle(nameX, 180, m_nextTitleName, GetColor(220, 170, 255), font);        // 文字
 		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 	}
 }

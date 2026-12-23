@@ -272,6 +272,9 @@
     <ClCompile Include="Game\Game\ControlGuide.cpp">
       <Filter>Game\Game</Filter>
     </ClCompile>
+    <ClCompile Include="Game\Game\BossIntro.cpp">
+      <Filter>Game\Game</Filter>
+    </ClCompile>
     <ClCompile Include="Game\System\SpiritGauge.cpp">
       <Filter>Game\System</Filter>
     </ClCompile>
@@ -471,6 +474,9 @@
       <Filter>Game\System</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game\ControlGuide.h">
+      <Filter>Game\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Game\BossIntro.h">
       <Filter>Game\Game</Filter>
     </ClInclude>
     <ClInclude Include="Game\System\SpiritGauge.h">

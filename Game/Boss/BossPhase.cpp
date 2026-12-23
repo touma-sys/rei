@@ -111,3 +111,19 @@ void BossPhase::StartFrom(int phase) {
 	m_changeTimer = 0.0f;
 	m_justChanged = false;
 }
+
+
+
+/**
+ * @brief 切りかわりの進み具合を取得する（演出に使う）
+ *
+ * @param なし
+ *
+ * @return 0.0（始まった瞬間）→ 1.0（終わり）。切りかわり中でなければ 0.0
+ */
+float BossPhase::GetChangeProgress() const {
+	if (m_changeTimer <= 0.0f) {
+		return 0.0f;
+	}
+	return 1.0f - m_changeTimer / CHANGE_TIME;   // 残り時間が減るほど 1.0 に近づく
+}

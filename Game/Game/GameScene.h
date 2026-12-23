@@ -19,6 +19,7 @@
 #include"Game/System/Hitstop.h"
 #include"Game/System/SlowMotion.h"
 #include "GameHUD.h"
+#include "BossIntro.h"
 #include "Game/System/Effects.h"
 #include"Game/Player/Attack/SpecialAttack.h"
 #include"Game/Player/Attack/SpecialOfuda.h"
@@ -46,6 +47,7 @@ private:
 	//SpecialOfuda m_specialOfuda;
 	Hitstop m_hitstop;
 	Effects m_effects;          ///< 画面の揺れ・ヒットの光と火花・祓ったときの光の粒
+	BossIntro m_intro;          ///< ボスの登場演出（この間は戦わない）
 	bool    m_wasBossChanging = false;   ///< 前のフレームでボスの形態が切りかわっている途中だったか
 	SlowMotion m_slowMotion;   ///< 必殺技がボスに当たったときのスロー
 	static constexpr float SLOW_TIME  = 0.6f;   ///< スローの時間[秒]
