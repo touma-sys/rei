@@ -54,7 +54,6 @@ void Boss::Initialize(Vector2D startPositio) {
 	m_animState = -1;   // 次の Update() で待機のアニメーションから始まる
 	m_ai.Initialize();
 	m_fallSpeed = 0.0f;
-	m_isRising = false;
 	m_clones.Clear();
 	m_ultState = ULT_NONE;
 	m_ultTime = 0.0f;
@@ -146,8 +145,8 @@ void Boss::Update(float elapsedTime, Vector2D playerPosition, float groundY) {
 		m_nameTimer -= elapsedTime;
 	}
 
-	// 倒れた・崩れている間は地面に落ちる／復活したら元の高さまで浮き上がる
-	UpdateFallAndRise(elapsedTime, groundY);
+	// 最後に倒されたら、地面まで落ちる
+	UpdateFall(elapsedTime, groundY);
 
 	// アニメーション：今の状態を調べて、変わったら再生し直す → 時間を進める
 	UpdateAnimationState();
@@ -196,7 +195,6 @@ void Boss::TakeDamage(int damage) {
 			m_isAlive = false;   // 最後の形態 → 本当に祓われた
 		}
 		else {
-			m_floatY = m_Bossposition.y;   // 浮き上がって戻る高さをメモしておく
 			m_phase.OnHPZero();  // まだ次の形態がある → 切りかわりを始める
 		}
 	}

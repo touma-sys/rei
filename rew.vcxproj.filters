@@ -51,6 +51,27 @@
     <Filter Include="Game\Game">
       <UniqueIdentifier>{01c2af0a-e46e-4692-b1bb-ed3c3f86e784}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Game\Game\Scene">
+      <UniqueIdentifier>{e3dc918c-3bb9-4209-839c-b39669e74493}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Game\UI">
+      <UniqueIdentifier>{9b17c22d-8415-4aee-a351-55835c2b8a31}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Game\Direction">
+      <UniqueIdentifier>{35bd6e34-8d10-4f4f-8a56-59efed991e3e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Game\Common">
+      <UniqueIdentifier>{abab887b-a922-4873-900f-61c3738fa26c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\System\Manager">
+      <UniqueIdentifier>{34f563b3-c414-445b-bafb-aa287dd4cba0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\System\Effect">
+      <UniqueIdentifier>{d6575837-ba48-4535-917b-c9b9c6383946}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\System\Gameplay">
+      <UniqueIdentifier>{3bbee4df-8bab-4a02-8253-2977aca71cbd}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Resources\Textures">
       <UniqueIdentifier>{c6b76197-dffd-4a17-9adf-cfb71c6102ad}</UniqueIdentifier>
     </Filter>
@@ -106,14 +127,14 @@
     <ClCompile Include="Game\Player\Attack\SpecialOfuda.cpp">
       <Filter>Game\Player\Attack</Filter>
     </ClCompile>
-    <ClCompile Include="Game\System\Hitstop.cpp">
-      <Filter>Game\System</Filter>
+    <ClCompile Include="Game\System\Effect\Hitstop.cpp">
+      <Filter>Game\System\Effect</Filter>
     </ClCompile>
-    <ClCompile Include="Game\System\FontManager.cpp">
-      <Filter>Game\System</Filter>
+    <ClCompile Include="Game\System\Manager\FontManager.cpp">
+      <Filter>Game\System\Manager</Filter>
     </ClCompile>
-    <ClCompile Include="Game\System\SlowMotion.cpp">
-      <Filter>Game\System</Filter>
+    <ClCompile Include="Game\System\Effect\SlowMotion.cpp">
+      <Filter>Game\System\Effect</Filter>
     </ClCompile>
     <ClCompile Include="Game\Stage\Stage.cpp">
       <Filter>Game\Stage</Filter>
@@ -193,8 +214,8 @@
     <ClCompile Include="Game\Boss\Actions\BTWarpSign.cpp">
       <Filter>Game\Boss\Actions</Filter>
     </ClCompile>
-    <ClCompile Include="Game\Game\Game.cpp">
-      <Filter>Game\Game</Filter>
+    <ClCompile Include="Game\Game\Scene\Game.cpp">
+      <Filter>Game\Game\Scene</Filter>
     </ClCompile>
     <ClCompile Include="pch.cpp" />
     <ClCompile Include="Game\Enemy\Minion.cpp">
@@ -203,35 +224,35 @@
     <ClCompile Include="Game\Enemy\TutorialGhost.cpp">
       <Filter>Game\Enemy</Filter>
     </ClCompile>
-    <ClCompile Include="Game\Game\ResultScene.cpp">
-      <Filter>Game\Game</Filter>
+    <ClCompile Include="Game\Game\Scene\ResultScene.cpp">
+      <Filter>Game\Game\Scene</Filter>
     </ClCompile>
-    <ClCompile Include="Game\Game\TitleScene.cpp">
-      <Filter>Game\Game</Filter>
+    <ClCompile Include="Game\Game\Scene\TitleScene.cpp">
+      <Filter>Game\Game\Scene</Filter>
     </ClCompile>
-    <ClCompile Include="Game\Game\TutorialScene.cpp">
-      <Filter>Game\Game</Filter>
+    <ClCompile Include="Game\Game\Scene\TutorialScene.cpp">
+      <Filter>Game\Game\Scene</Filter>
     </ClCompile>
-    <ClCompile Include="Game\Game\TutorialGuide.cpp">
-      <Filter>Game\Game</Filter>
+    <ClCompile Include="Game\Game\UI\TutorialGuide.cpp">
+      <Filter>Game\Game\UI</Filter>
     </ClCompile>
-    <ClCompile Include="Game\Game\SceneManager.cpp">
-      <Filter>Game\Game</Filter>
+    <ClCompile Include="Game\Game\Scene\SceneManager.cpp">
+      <Filter>Game\Game\Scene</Filter>
     </ClCompile>
-    <ClCompile Include="Game\Game\GameScene.cpp">
-      <Filter>Game\Game</Filter>
+    <ClCompile Include="Game\Game\Scene\GameScene.cpp">
+      <Filter>Game\Game\Scene</Filter>
     </ClCompile>
-    <ClCompile Include="Game\Game\GameHUD.cpp">
-      <Filter>Game\Game</Filter>
+    <ClCompile Include="Game\Game\UI\GameHUD.cpp">
+      <Filter>Game\Game\UI</Filter>
     </ClCompile>
-    <ClCompile Include="Game\Game\ResultData.cpp">
-      <Filter>Game\Game</Filter>
+    <ClCompile Include="Game\Game\Common\ResultData.cpp">
+      <Filter>Game\Game\Common</Filter>
     </ClCompile>
-    <ClCompile Include="Game\System\Pause.cpp">
-      <Filter>Game\System</Filter>
+    <ClCompile Include="Game\System\Gameplay\Pause.cpp">
+      <Filter>Game\System\Gameplay</Filter>
     </ClCompile>
-    <ClCompile Include="Game\System\ImageManager.cpp">
-      <Filter>Game\System</Filter>
+    <ClCompile Include="Game\System\Manager\ImageManager.cpp">
+      <Filter>Game\System\Manager</Filter>
     </ClCompile>
     <ClCompile Include="Game\Player\Attack\OfudaManager.cpp">
       <Filter>Game\Player\Attack</Filter>
@@ -242,8 +263,8 @@
     <ClCompile Include="Game\Boss\Actions\BossFlinching.cpp">
       <Filter>Game\Boss\Actions</Filter>
     </ClCompile>
-    <ClCompile Include="Game\System\Animation.cpp">
-      <Filter>Game\System</Filter>
+    <ClCompile Include="Game\System\Effect\Animation.cpp">
+      <Filter>Game\System\Effect</Filter>
     </ClCompile>
     <ClCompile Include="Game\Boss\BossPhase.cpp">
       <Filter>Game\Boss</Filter>
@@ -263,23 +284,29 @@
     <ClCompile Include="Game\Boss\Actions\BTPhaseChange.cpp">
       <Filter>Game\Boss\Actions</Filter>
     </ClCompile>
-    <ClCompile Include="Game\System\InputManager.cpp">
-      <Filter>Game\System</Filter>
+    <ClCompile Include="Game\System\Manager\InputManager.cpp">
+      <Filter>Game\System\Manager</Filter>
     </ClCompile>
-    <ClCompile Include="Game\System\Effects.cpp">
-      <Filter>Game\System</Filter>
+    <ClCompile Include="Game\System\Effect\Effects.cpp">
+      <Filter>Game\System\Effect</Filter>
     </ClCompile>
-    <ClCompile Include="Game\Game\ControlGuide.cpp">
-      <Filter>Game\Game</Filter>
+    <ClCompile Include="Game\Game\UI\ControlGuide.cpp">
+      <Filter>Game\Game\UI</Filter>
     </ClCompile>
-    <ClCompile Include="Game\Game\BossIntro.cpp">
-      <Filter>Game\Game</Filter>
+    <ClCompile Include="Game\Game\Direction\BossIntro.cpp">
+      <Filter>Game\Game\Direction</Filter>
     </ClCompile>
-    <ClCompile Include="Game\System\SpiritGauge.cpp">
-      <Filter>Game\System</Filter>
+    <ClCompile Include="Game\Game\Direction\BossDefeat.cpp">
+      <Filter>Game\Game\Direction</Filter>
     </ClCompile>
-    <ClCompile Include="Game\System\SoundManager.cpp">
-      <Filter>Game\System</Filter>
+    <ClCompile Include="Game\Game\Direction\PlayerDefeat.cpp">
+      <Filter>Game\Game\Direction</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\System\Gameplay\SpiritGauge.cpp">
+      <Filter>Game\System\Gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\System\Manager\SoundManager.cpp">
+      <Filter>Game\System\Manager</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -304,14 +331,14 @@
     <ClInclude Include="Game\Player\Attack\SpecialOfuda.h">
       <Filter>Game\Player\Attack</Filter>
     </ClInclude>
-    <ClInclude Include="Game\System\Hitstop.h">
-      <Filter>Game\System</Filter>
+    <ClInclude Include="Game\System\Effect\Hitstop.h">
+      <Filter>Game\System\Effect</Filter>
     </ClInclude>
-    <ClInclude Include="Game\System\FontManager.h">
-      <Filter>Game\System</Filter>
+    <ClInclude Include="Game\System\Manager\FontManager.h">
+      <Filter>Game\System\Manager</Filter>
     </ClInclude>
-    <ClInclude Include="Game\System\SlowMotion.h">
-      <Filter>Game\System</Filter>
+    <ClInclude Include="Game\System\Effect\SlowMotion.h">
+      <Filter>Game\System\Effect</Filter>
     </ClInclude>
     <ClInclude Include="Game\Stage\Stage.h">
       <Filter>Game\Stage</Filter>
@@ -388,14 +415,14 @@
     <ClInclude Include="Game\Boss\Actions\BTWarpSign.h">
       <Filter>Game\Boss\Actions</Filter>
     </ClInclude>
-    <ClInclude Include="Game\Game\Game.h">
-      <Filter>Game\Game</Filter>
+    <ClInclude Include="Game\Game\Scene\Game.h">
+      <Filter>Game\Game\Scene</Filter>
     </ClInclude>
-    <ClInclude Include="Game\Game\GameMath.h">
-      <Filter>Game\Game</Filter>
+    <ClInclude Include="Game\Game\Common\GameMath.h">
+      <Filter>Game\Game\Common</Filter>
     </ClInclude>
-    <ClInclude Include="Game\Game\Screen.h">
-      <Filter>Game\Game</Filter>
+    <ClInclude Include="Game\Game\Common\Screen.h">
+      <Filter>Game\Game\Common</Filter>
     </ClInclude>
     <ClInclude Include="pch.h" />
     <ClInclude Include="Game\Enemy\Minion.h">
@@ -404,38 +431,38 @@
     <ClInclude Include="Game\Enemy\TutorialGhost.h">
       <Filter>Game\Enemy</Filter>
     </ClInclude>
-    <ClInclude Include="Game\Game\Scene.h">
-      <Filter>Game\Game</Filter>
+    <ClInclude Include="Game\Game\Scene\Scene.h">
+      <Filter>Game\Game\Scene</Filter>
     </ClInclude>
-    <ClInclude Include="Game\Game\ResultScene.h">
-      <Filter>Game\Game</Filter>
+    <ClInclude Include="Game\Game\Scene\ResultScene.h">
+      <Filter>Game\Game\Scene</Filter>
     </ClInclude>
-    <ClInclude Include="Game\Game\TitleScene.h">
-      <Filter>Game\Game</Filter>
+    <ClInclude Include="Game\Game\Scene\TitleScene.h">
+      <Filter>Game\Game\Scene</Filter>
     </ClInclude>
-    <ClInclude Include="Game\Game\TutorialScene.h">
-      <Filter>Game\Game</Filter>
+    <ClInclude Include="Game\Game\Scene\TutorialScene.h">
+      <Filter>Game\Game\Scene</Filter>
     </ClInclude>
-    <ClInclude Include="Game\Game\TutorialGuide.h">
-      <Filter>Game\Game</Filter>
+    <ClInclude Include="Game\Game\UI\TutorialGuide.h">
+      <Filter>Game\Game\UI</Filter>
     </ClInclude>
-    <ClInclude Include="Game\Game\SceneManager.h">
-      <Filter>Game\Game</Filter>
+    <ClInclude Include="Game\Game\Scene\SceneManager.h">
+      <Filter>Game\Game\Scene</Filter>
     </ClInclude>
-    <ClInclude Include="Game\Game\GameScene.h">
-      <Filter>Game\Game</Filter>
+    <ClInclude Include="Game\Game\Scene\GameScene.h">
+      <Filter>Game\Game\Scene</Filter>
     </ClInclude>
-    <ClInclude Include="Game\Game\GameHUD.h">
-      <Filter>Game\Game</Filter>
+    <ClInclude Include="Game\Game\UI\GameHUD.h">
+      <Filter>Game\Game\UI</Filter>
     </ClInclude>
-    <ClInclude Include="Game\Game\ResultData.h">
-      <Filter>Game\Game</Filter>
+    <ClInclude Include="Game\Game\Common\ResultData.h">
+      <Filter>Game\Game\Common</Filter>
     </ClInclude>
-    <ClInclude Include="Game\System\Pause.h">
-      <Filter>Game\System</Filter>
+    <ClInclude Include="Game\System\Gameplay\Pause.h">
+      <Filter>Game\System\Gameplay</Filter>
     </ClInclude>
-    <ClInclude Include="Game\System\ImageManager.h">
-      <Filter>Game\System</Filter>
+    <ClInclude Include="Game\System\Manager\ImageManager.h">
+      <Filter>Game\System\Manager</Filter>
     </ClInclude>
     <ClInclude Include="Game\Player\Attack\OfudaManager.h">
       <Filter>Game\Player\Attack</Filter>
@@ -446,8 +473,8 @@
     <ClInclude Include="Game\Boss\Actions\BossFlinching.h">
       <Filter>Game\Boss\Actions</Filter>
     </ClInclude>
-    <ClInclude Include="Game\System\Animation.h">
-      <Filter>Game\System</Filter>
+    <ClInclude Include="Game\System\Effect\Animation.h">
+      <Filter>Game\System\Effect</Filter>
     </ClInclude>
     <ClInclude Include="Game\Boss\BossPhase.h">
       <Filter>Game\Boss</Filter>
@@ -467,33 +494,39 @@
     <ClInclude Include="Game\Boss\Actions\BTPhaseChange.h">
       <Filter>Game\Boss\Actions</Filter>
     </ClInclude>
-    <ClInclude Include="Game\System\InputManager.h">
-      <Filter>Game\System</Filter>
+    <ClInclude Include="Game\System\Manager\InputManager.h">
+      <Filter>Game\System\Manager</Filter>
     </ClInclude>
-    <ClInclude Include="Game\System\Effects.h">
-      <Filter>Game\System</Filter>
+    <ClInclude Include="Game\System\Effect\Effects.h">
+      <Filter>Game\System\Effect</Filter>
     </ClInclude>
-    <ClInclude Include="Game\Game\ControlGuide.h">
-      <Filter>Game\Game</Filter>
+    <ClInclude Include="Game\Game\UI\ControlGuide.h">
+      <Filter>Game\Game\UI</Filter>
     </ClInclude>
-    <ClInclude Include="Game\Game\BossIntro.h">
-      <Filter>Game\Game</Filter>
+    <ClInclude Include="Game\Game\Direction\BossIntro.h">
+      <Filter>Game\Game\Direction</Filter>
     </ClInclude>
-    <ClInclude Include="Game\System\SpiritGauge.h">
-      <Filter>Game\System</Filter>
+    <ClInclude Include="Game\Game\Direction\BossDefeat.h">
+      <Filter>Game\Game\Direction</Filter>
     </ClInclude>
-    <ClInclude Include="Game\System\SoundManager.h">
-      <Filter>Game\System</Filter>
+    <ClInclude Include="Game\Game\Direction\PlayerDefeat.h">
+      <Filter>Game\Game\Direction</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\System\Gameplay\SpiritGauge.h">
+      <Filter>Game\System\Gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\System\Manager\SoundManager.h">
+      <Filter>Game\System\Manager</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <Image Include="Resources\Textures\bg_shrine_town.png">
+    <Image Include="Resources\Unused\bg_shrine_town.png">
       <Filter>Resources\Textures</Filter>
     </Image>
-    <Image Include="Resources\Textures\boss.png">
+    <Image Include="Resources\Unused\boss.png">
       <Filter>Resources\Textures</Filter>
     </Image>
-    <Image Include="Resources\Textures\boss2.png">
+    <Image Include="Resources\Unused\boss2.png">
       <Filter>Resources\Textures</Filter>
     </Image>
     <Image Include="Resources\Textures\player.png">
@@ -517,16 +550,16 @@
     <Image Include="Resources\Textures\summon.png">
       <Filter>Resources\Textures</Filter>
     </Image>
-    <Image Include="Resources\Textures\TridentLogo.png">
+    <Image Include="Resources\Unused\TridentLogo.png">
       <Filter>Resources\Textures</Filter>
     </Image>
     <Image Include="Resources\Textures\gb.jpeg">
       <Filter>Resources\Textures</Filter>
     </Image>
-    <Image Include="Resources\Textures\boss3.jpeg">
+    <Image Include="Resources\Unused\boss3.jpeg">
       <Filter>Resources\Textures</Filter>
     </Image>
-    <Image Include="Resources\Textures\player_waza.jpeg">
+    <Image Include="Resources\Unused\player_waza.jpeg">
       <Filter>Resources\Textures</Filter>
     </Image>
     <Image Include="EmbeddedResources\Icon\Game.ico">

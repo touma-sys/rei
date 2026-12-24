@@ -12,7 +12,7 @@
 #include "pch.h"
 #include "Game/Boss/Boss.h"
 #include "BTRush.h"
-#include "Game/Game/Screen.h"
+#include "Game/Game/Common/Screen.h"
 
 
 

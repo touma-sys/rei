@@ -11,8 +11,8 @@
 // ヘッダファイルの読み込み ===============================================
 #include "pch.h"
 #include "SpecialAttack.h"
-#include "Game/System/InputManager.h"
-#include "Game/Game/Screen.h"
+#include "Game/System/Manager/InputManager.h"
+#include "Game/Game/Common/Screen.h"
 #include <cmath>
 
 

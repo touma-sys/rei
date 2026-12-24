@@ -12,10 +12,10 @@
 #pragma once
 
 // ヘッダファイルの読み込み ===============================================
-#include"Game/Game/GameMath.h"
+#include"Game/Game/Common/GameMath.h"
 #include<vector>
-#include "Game/System/InputManager.h"
-#include "Game/System/SpiritGauge.h"
+#include "Game/System/Manager/InputManager.h"
+#include "Game/System/Gameplay/SpiritGauge.h"
 // クラスの定義 ===========================================================
 /**
  * @brief プレイヤーの霊力ダッシュ（8方向）

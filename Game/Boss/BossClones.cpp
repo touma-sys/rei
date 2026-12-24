@@ -11,7 +11,7 @@
 // ヘッダファイルの読み込み ===============================================
 #include "pch.h"
 #include "BossClones.h"
-#include "Game/Game/Screen.h"
+#include "Game/Game/Common/Screen.h"
 #include <cmath>
 
 

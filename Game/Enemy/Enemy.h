@@ -12,9 +12,9 @@
 #pragma once
 
 // ヘッダファイルの読み込み ===============================================
-#include"Game/Game/GameMath.h"
+#include"Game/Game/Common/GameMath.h"
 #include"Game/Player/Player.h"
-#include"Game/System/Animation.h"
+#include"Game/System/Effect/Animation.h"
 
 // クラスの定義 ===========================================================
 /**

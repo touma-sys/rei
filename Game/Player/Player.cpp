@@ -11,7 +11,7 @@
 // ヘッダファイルの読み込み ===============================================
 #include "pch.h"
 #include "Player.h"
-#include "Game/System/ImageManager.h"
+#include "Game/System/Manager/ImageManager.h"
 #include"Game/Stage/Stage.h"
 
 
@@ -86,65 +86,63 @@ void Player::Update(float timeScale, Stage& stage){
 	m_isMoving = canControl &&
 		(input.IsDown(InputManager::ACTION_LEFT) || input.IsDown(InputManager::ACTION_RIGHT));
 	m_technique.Update(canControl, m_spirit, timeScale);
-	float m_moveX = 0.0f;
+	// 左右の移動
 	if (canControl && input.IsDown(InputManager::ACTION_LEFT)) {
-		m_position.x -= MOVE_SPEED* timeScale;
-			m_facing = -1;
-		}
+		m_position.x -= MOVE_SPEED * timeScale;
+		m_facing = -1;
+	}
 	if (canControl && input.IsDown(InputManager::ACTION_RIGHT)) {
-		m_position.x+= MOVE_SPEED* timeScale;
-			m_facing = +1;
-		}
+		m_position.x += MOVE_SPEED * timeScale;
+		m_facing = +1;
+	}
+
+	// ジャンプ（地面か足場に立っているときだけ）
 	if (canControl && input.IsDown(InputManager::ACTION_JUMP) && m_isGrounded) {
 		m_velocity.y -= JUMP_POWER;
-			m_isGrounded = false;
-		}
-		/*if (key & PAD_INPUT_DOWN) {
-			m_position.y += MOVE_SPEED;
-		}*/
-		m_position.x += m_moveX;
-
-		// 怯み中：後ろ側（向いている方向と反対）に下がる。最初が一番強く、だんだん弱くなる
-		if (isFlinching) {
-			m_position.x += m_flinching.GetKnockbackSpeed() * timeScale;
-		}
-		if (m_technique.IsDashing()) {
-			// ダッシュ中：ダッシュの速度で動く（重力なし）
-			Vector2D dashVelocity = m_technique.GetDashVelocity();
-			m_position.x += dashVelocity.x * timeScale;
-			m_position.y += dashVelocity.y * timeScale;
-			m_velocity.y = 0.0f;
-		}
-		else {
-			// ふだん：重力で落ちる
-			m_velocity.y += GRAVITY * timeScale;
-			if (m_velocity.y > MAX_FALL_SPEED) {
-				m_velocity.y = MAX_FALL_SPEED;
-			}
-			m_position.y += m_velocity.y * timeScale;
-		}
 		m_isGrounded = false;
-		if (m_position.y + 40 > groundY) {
-			m_position.y = groundY - 40;
+	}
+
+	// 怯み中：後ろ側（向いている方向と反対）に下がる。最初が一番強く、だんだん弱くなる
+	if (isFlinching) {
+		m_position.x += m_flinching.GetKnockbackSpeed() * timeScale;
+	}
+	if (m_technique.IsDashing()) {
+		// ダッシュ中：ダッシュの速度で動く（重力なし）
+		Vector2D dashVelocity = m_technique.GetDashVelocity();
+		m_position.x += dashVelocity.x * timeScale;
+		m_position.y += dashVelocity.y * timeScale;
+		m_velocity.y = 0.0f;
+	}
+	else {
+		// ふだん：重力で落ちる
+		m_velocity.y += GRAVITY * timeScale;
+		if (m_velocity.y > MAX_FALL_SPEED) {
+			m_velocity.y = MAX_FALL_SPEED;
+		}
+		m_position.y += m_velocity.y * timeScale;
+	}
+	m_isGrounded = false;
+	if (m_position.y + 40 > groundY) {
+		m_position.y = groundY - 40;
+		m_isGrounded = true;
+		m_velocity.y = 0.0f;
+	}
+
+	// 足場（上からだけ乗れる。下からはすり抜ける）
+	float footY = m_position.y + 40.0f;   // 動かしたあとの足の高さ
+	for (int i = 0; i < stage.GetPlatformCount(); i++) {
+		Rect p = stage.GetPlatform(i);
+
+		bool isFalling = m_velocity.y > 0.0f;                                     // ① 落ちている途中
+		bool isOnX = m_position.x >= p.x && m_position.x <= p.x + p.width;   // ② 横の位置が足場の上
+		bool isCrossing = prevFootY <= p.y && footY >= p.y;                       // ③ このフレームで上の面をまたいだ
+
+		if (isFalling && isOnX && isCrossing) {
+			m_position.y = p.y - 40;   // 足を上の面にぴったり合わせる
 			m_isGrounded = true;
 			m_velocity.y = 0.0f;
 		}
-
-		// 足場（上からだけ乗れる。下からはすり抜ける）
-		float footY = m_position.y + 40.0f;   // 動かしたあとの足の高さ
-		for (int i = 0; i < stage.GetPlatformCount(); i++) {
-			Rect p = stage.GetPlatform(i);
-
-			bool isFalling = m_velocity.y > 0.0f;                                     // ① 落ちている途中
-			bool isOnX = m_position.x >= p.x && m_position.x <= p.x + p.width;   // ② 横の位置が足場の上
-			bool isCrossing = prevFootY <= p.y && footY >= p.y;                       // ③ このフレームで上の面をまたいだ
-
-			if (isFalling && isOnX && isCrossing) {
-				m_position.y = p.y - 40;   // 足を上の面にぴったり合わせる
-				m_isGrounded = true;
-				m_velocity.y = 0.0f;
-			}
-		}
+	}
 	// アニメーション
 	UpdateAnimationState();
 	m_animation.Update(timeScale);
@@ -161,7 +159,7 @@ void Player::Update(float timeScale, Stage& stage){
  */
 void Player::Render() {
 	// 無敵中は点滅させる（0.1秒ごとに表示／非表示）
-	if (m_invincibleTimer > 0.0f && (int)(m_invincibleTimer * 10.0f) % 2 == 0) {
+	if (IsAlive() && m_invincibleTimer > 0.0f && (int)(m_invincibleTimer * 10.0f) % 2 == 0) {   // やられたあとは点滅しない
 		return;
 	}
 	// ===== 画像の描画 =====
@@ -178,13 +176,25 @@ void Player::Render() {
 	int drawX = (int)(m_position.x + 25.0f);
 	int drawY = (int)(m_position.y + 40.0f - FOOT_Y * SCALE);
 
+	// やられたとき：吹き飛んだ向きに倒れる（絵を回して、寝た分だけ下げて地面に付ける）
+	constexpr float FALL_DOWN_Y = 35.0f;   // 倒れきったときに下げる量（立っているときの体の中心 → 寝たときの体の中心）
+	double angle = 0.0;
+	if (m_fallRate > 0.0f) {
+		float e = m_fallRate * m_fallRate * (3.0f - 2.0f * m_fallRate);   // ゆっくり始まって、ゆっくり止まる
+		angle = e * (DX_PI / 2.0) * m_lastPushDir;                         // 90度まで回す（吹き飛んだ向きに頭が倒れる）
+		drawY += (int)(FALL_DOWN_Y * e);
+	}
+
 	// 元の絵は右向きなので、左を向いているときだけ左右反転する
 	int isTurn = (m_facing < 0) ? TRUE : FALSE;
 
 	int handle = ImageManager::GetInstance().Get(L"player");
+	int bright = (int)(255.0f * m_brightness);   // やられたあと、だんだん暗くなる
+	SetDrawBright(bright, bright, bright);
 	DrawRectRotaGraph(drawX, drawY,
 		frameX * FRAME_W, frameY * FRAME_H, FRAME_W, FRAME_H,
-		SCALE, 0.0, handle, TRUE, isTurn);
+		SCALE, angle, handle, TRUE, isTurn);
+	SetDrawBright(255, 255, 255);   // 明るさを元に戻す
 }
 
 
@@ -294,6 +304,7 @@ void Player::TakeDamage(int damage, float fromX) {
 	// 怯み：ぶつかった相手から離れる向きに下がる（後ろから当たったら前へ飛ぶ）
 	float pushDir = (m_position.x < fromX) ? -1.0f : 1.0f;   // 相手が右にいたら左へ、左にいたら右へ
 	m_flinching.Start(pushDir);
+	m_lastPushDir = pushDir;   // やられたとき、この向きに倒れる
 	m_velocity.y = -PlayerFlinching::KNOCKBACK_JUMP;   // 少し浮く
 	m_isGrounded = false;
 }
@@ -362,8 +373,8 @@ int Player::GetHP() {
 void Player::UpdateAnimationState() {
 	// 今の状態を決める（上ほど優先）
 	int state = ANIM_IDLE;
-	if (m_invincibleTimer > INVINCIBLE_TIME - DAMAGE_ANIM_TIME) {
-		state = ANIM_DAMAGE;   // ダメージを受けた直後
+	if (m_hp <= 0 || m_invincibleTimer > INVINCIBLE_TIME - DAMAGE_ANIM_TIME) {
+		state = ANIM_DAMAGE;   // ダメージを受けた直後・やられたあと（最後のコマで止まる）
 	}
 	else if (m_technique.IsDashing()) {
 		state = ANIM_DASH;
@@ -414,6 +425,7 @@ void Player::TakeUltimateDamage() {
 
 	m_invincibleTimer = INVINCIBLE_TIME;              // しばらく無敵
 	m_flinching.Start(-m_facing);                     // 大技は相手がいないので、向いている方向の反対（後ろ）に下がる
+	m_lastPushDir = -m_facing;                        // やられたとき、この向きに倒れる
 	m_velocity.y = -PlayerFlinching::KNOCKBACK_JUMP;  // 少し浮く
 	m_isGrounded = false;
 }
@@ -533,4 +545,70 @@ bool Player::IsSpiritLow() {
  */
 SpiritGauge& Player::GetSpiritGauge() {
 	return m_spirit;
+}
+
+
+
+/**
+ * @brief やられたあとの更新（操作は受けつけない。吹き飛んだ勢いで下がり、重力で地面に落ちるだけ）
+ *
+ * @param[in] elapsedTime 前のフレームからの経過時間[秒]（止まる・スローのときは小さい）
+ * @param[in] stage       ステージ（地面と足場）
+ *
+ * @return なし
+ */
+void Player::UpdateDefeat(float elapsedTime, Stage& stage) {
+	float groundY   = stage.GetGroundY();
+	float prevFootY = m_position.y + 40.0f;
+
+	// 吹き飛んだ勢いで下がる（だんだん弱くなる）
+	m_flinching.Update(elapsedTime);
+	if (m_flinching.IsFlinching()) {
+		m_position.x += m_flinching.GetKnockbackSpeed() * elapsedTime;
+	}
+
+	// 重力で落ちる
+	m_velocity.y += GRAVITY * elapsedTime;
+	if (m_velocity.y > MAX_FALL_SPEED) {
+		m_velocity.y = MAX_FALL_SPEED;
+	}
+	m_position.y += m_velocity.y * elapsedTime;
+
+	// 地面
+	if (m_position.y + 40 > groundY) {
+		m_position.y = groundY - 40;
+		m_velocity.y = 0.0f;
+	}
+
+	// 足場（上からだけ乗れる。Update() と同じ判定）
+	float footY = m_position.y + 40.0f;
+	for (int i = 0; i < stage.GetPlatformCount(); i++) {
+		Rect p = stage.GetPlatform(i);
+		bool isFalling  = m_velocity.y > 0.0f;
+		bool isOnX      = m_position.x >= p.x && m_position.x <= p.x + p.width;
+		bool isCrossing = prevFootY <= p.y && footY >= p.y;
+		if (isFalling && isOnX && isCrossing) {
+			m_position.y = p.y - 40;
+			m_velocity.y = 0.0f;
+		}
+	}
+
+	// アニメーション（被ダメージの絵を最後のコマまで進めて止める）
+	UpdateAnimationState();
+	m_animation.Update(elapsedTime);
+}
+
+
+
+/**
+ * @brief やられたときの見た目を決める（PlayerDefeat から毎フレームもらう）
+ *
+ * @param[in] fallRate   倒れ具合（0.0＝立っている → 1.0＝倒れきった）
+ * @param[in] brightness 絵の明るさ（1.0＝ふつう → 小さいほど暗い）
+ *
+ * @return なし
+ */
+void Player::SetDefeatLook(float fallRate, float brightness) {
+	m_fallRate   = fallRate;
+	m_brightness = brightness;
 }

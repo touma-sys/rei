@@ -12,7 +12,7 @@
 #pragma once
 
 // ヘッダファイルの読み込み ===============================================
-#include "Game/Game/GameMath.h"
+#include "Game/Game/Common/GameMath.h"
 #include "Game/Boss/Core/BTSelector.h"
 #include "Game/Boss/Core/BTIsPlayerNear.h"
 #include "Game/Boss/Core/BTRandomSkill.h"

@@ -12,14 +12,14 @@
 #pragma once
 
 // ヘッダファイルの読み込み ===============================================
-#include "Game/System/InputManager.h"
-#include"Game/Game/GameMath.h"
+#include "Game/System/Manager/InputManager.h"
+#include"Game/Game/Common/GameMath.h"
 #include"pch.h"
 #include"Game/Stage/Stage.h"
 #include"Game/Player/Attack/PlayerTechnique.h"
-#include"Game/System/Animation.h"
+#include"Game/System/Effect/Animation.h"
 #include"Game/Player/PlayerFlinching.h"
-#include "Game/System/SpiritGauge.h"
+#include "Game/System/Gameplay/SpiritGauge.h"
 
 // クラスの定義 ===========================================================
 /**
@@ -53,6 +53,8 @@ public:
 	bool IsInvincible();           // 無敵中か
 	bool IsFlinching();            // 怯み中か（ノックバックで後ろに下がっている間）
 	void TakeUltimateDamage();     // 大技を受ける（体力2以上なら1に、体力1ならやられる。無敵中でも受ける）
+	void UpdateDefeat(float elapsedTime, Stage& stage);   // やられたあとの更新（操作なし。吹き飛んで地面に落ちるだけ）
+	void SetDefeatLook(float fallRate, float brightness); // やられたときの見た目（倒れ具合 0〜1・明るさ 0〜1）
 	int  GetHP();                  // 今の体力
 	int  GetMaxHP();               // 最大の体力（HUD のハートの数）
 	bool IsGrounded();             // 地面に立っているか（チュートリアルでジャンプを数える）
@@ -74,7 +76,6 @@ private:
 	static constexpr int MAX_HP = 5;                ///< 最大体力
 	static constexpr float INVINCIBLE_TIME = 1.0f;  ///< ダメージ後の無敵時間[秒]
 
-	int GetJoypadInputState(int InputType);
 	bool m_isGrounded = false;
 	Vector2D m_position;
 	Vector2D m_velocity;
@@ -83,6 +84,9 @@ private:
 	int m_hp;                 // 今の体力
 	float m_invincibleTimer;  // 無敵の残り時間[秒]
 	PlayerFlinching m_flinching;   // 怯み（ノックバック）
+	float m_lastPushDir = 1.0f;    // 最後に吹き飛んだ向き（右なら1、左なら-1。やられたとき、この向きに倒れる）
+	float m_fallRate    = 0.0f;    // 倒れ具合（0.0＝立っている → 1.0＝倒れきった）
+	float m_brightness  = 1.0f;    // 絵の明るさ（やられたあと、だんだん暗くなる）
 
 	// ===== 霊力 =====
 	static constexpr float OFUDA_COST      = 10.0f;   // お札1枚で使う霊力

@@ -14,7 +14,7 @@
 
 // ヘッダファイルの読み込み ===============================================
 #include"Game/Boss/Core/BTNode.h"
-#include"Game/Game/GameMath.h"
+#include"Game/Game/Common/GameMath.h"
 
 
 // クラスの宣言 ===========================================================

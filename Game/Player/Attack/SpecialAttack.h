@@ -15,11 +15,11 @@
 
 
 // ヘッダファイルの読み込み ===============================================
-#include"Game/Game/GameMath.h"
+#include"Game/Game/Common/GameMath.h"
 #include"SpecialOfuda.h"
 #include "Game/Enemy/Enemy.h"
 #include"Game/Boss/Boss.h"
-#include "Game/System/SpiritGauge.h"
+#include "Game/System/Gameplay/SpiritGauge.h"
 
 
 

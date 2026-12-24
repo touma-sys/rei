@@ -12,10 +12,10 @@
 // ヘッダファイルの読み込み ===============================================
 #include "pch.h"
 #include "Boss.h"
-#include "Game/Game/Screen.h"   // 大技で画面全体を暗くする
+#include "Game/Game/Common/Screen.h"   // 大技で画面全体を暗くする
 #include <cmath>                // 点滅
 #include <cwchar>               // 文字の長さ（wcslen）
-#include "Game/System/FontManager.h"   // 大技の文字
+#include "Game/System/Manager/FontManager.h"   // 大技の文字
 
 
 
@@ -37,14 +37,6 @@ void Boss::Render() {
 	SetDrawBlendMode(DX_BLENDMODE_ALPHA, 100);
 	m_fakeBullets.Render();
 	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
-
-	// デバッグ表示（生きている間だけ。分身中は本物が分かってしまうので出さない）
-	// 体力は、画面の上の体力バー（GameHUD）に出すようにした
-	/*if (m_isAlive && !m_clones.IsActive()) {
-		if (IsFlinching()) {
-			DrawString((int)m_Bossposition.x - 70, (int)m_Bossposition.y - 90, L"怯み中", GetColor(255, 255, 0));
-		}
-	}*/
 
 	// 召喚陣（地面に描く）
 	if (m_isSummonCircle) {
@@ -153,10 +145,6 @@ void Boss::Render() {
 	}
 
 	SetDrawBright(255, 255, 255);   // 色を元に戻す
-
-	//// デバッグ表示：当たり判定の枠
-	//Rect hit = GetRect();
-	//DrawBox((int)hit.x, (int)hit.y, (int)(hit.x + hit.width), (int)(hit.y + hit.height), GetColor(255, 0, 0), FALSE);
 
 	// ワープの光（消える柱・行き先の魔法陣・出てきたときの輪）
 	RenderWarpEffect();
@@ -276,7 +264,7 @@ void Boss::UpdateAnimationState() {
  * @return true：切りかわり中 / false：切りかわり中ではない
  */
 bool Boss::IsChangingPhase() {
-	return m_phase.IsChanging()||m_isRising;
+	return m_phase.IsChanging();
 }
 
 
@@ -295,14 +283,14 @@ int Boss::GetPhase() {
 
 
 /**
- * @brief 倒れた・崩れている間は地面まで落ちる／復活したら元の高さまで浮き上がる
+ * @brief 最後に倒されたとき、重力で地面まで落ちる
  *
  * @param[in] elapsedTime 前のフレームからの経過時間[秒]
  * @param[in] groundY     地面の高さ
  *
  * @return なし
  */
-void Boss::UpdateFallAndRise(float elapsedTime, float groundY) {
+void Boss::UpdateFall(float elapsedTime, float groundY) {
 	// 最後に倒されたとき：重力で地面まで落ちる（形態の切りかわりでは落ちずに、その場で力をためる）
 	if (!m_isAlive) {
 		m_fallSpeed += FALL_GRAVITY * elapsedTime;       // だんだん速くなる
@@ -312,16 +300,6 @@ void Boss::UpdateFallAndRise(float elapsedTime, float groundY) {
 		if (footY > groundY) {                           // 地面より下に行ったら
 			m_Bossposition.y = groundY - m_radius;       // 地面の上に止める
 			m_fallSpeed = 0.0f;
-		}
-		return;
-	}
-
-	// 復活したあと：元の高さまで浮き上がる
-	if (m_isRising) {
-		m_Bossposition.y -= RISE_SPEED * elapsedTime;
-		if (m_Bossposition.y <= m_floatY) {              // 元の高さに着いたら
-			m_Bossposition.y = m_floatY;
-			m_isRising = false;
 		}
 	}
 }

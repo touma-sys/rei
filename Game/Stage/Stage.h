@@ -12,10 +12,10 @@
 #pragma once
 
 // ヘッダファイルの読み込み ===============================================
-#include"Game/Game/GameMath.h"
+#include"Game/Game/Common/GameMath.h"
 #include"Game/Enemy/Enemy.h"
-#include"Game/Game/Screen.h"
-#include"Game/System/ImageManager.h"
+#include"Game/Game/Common/Screen.h"
+#include"Game/System/Manager/ImageManager.h"
 #include"pch.h"
 
 // クラスの定義 ===========================================================
@@ -45,6 +45,10 @@ public:
 	// 描画処理
 	void Render();
 
+	// 背景（ゆっくり呼吸するように、大きく・小さくなる）
+	void UpdateBackground(float elapsedTime, int phase = 1);   // 背景の時間を進める（phase：ボスの形態。空気の色が変わる）
+	void RenderBackground();                    // 背景を描く（一番最初に描く。下からの光・霧・光の粒も）
+
 	// 終了処理
 	void Finalize();
 	int  GetPlatformCount();          // 足場が何枚あるか
@@ -53,5 +57,20 @@ public:
 private:
 	Rect m_ground;//左の位置
 	Rect m_platforms[PLATFORM_COUNT];            // 足場（何枚ぶんの箱が要る？）
+
+	// ===== 背景の呼吸 =====
+	static constexpr float BREATH_MIN   = 1.02f;   // 一番小さいときの倍率（1.0より大きくして、画面の端を見せない）
+	static constexpr float BREATH_MAX   = 1.05f;   // 一番大きいときの倍率
+	static constexpr float BREATH_SPEED = 0.8f;    // 呼吸の速さ（約8秒で1回）
+	static constexpr float DRIFT_X      = 8.0f;    // 左右に流れる幅[ピクセル]（倍率で広げた分より小さく）
+	static constexpr float DRIFT_SPEED  = 0.3f;    // 左右に流れる速さ（約20秒で1往復）
+	float m_bgTime = 0.0f;                         // 背景の時間[秒]
+
+	// ===== 背景の空気（下からの光・流れる霧・漂う光の粒。形態で色が変わる） =====
+	static constexpr float TINT_CHANGE_SPEED = 1.5f;   // 形態が変わったとき、色が移っていく速さ（約1秒で切りかわる）
+	float m_tint[3] = { 70.0f, 110.0f, 220.0f };      // 今の空気の色（赤・緑・青）。最初は第1形態の青白い色
+	void RenderAmbient();   // 下から立ちのぼる光（加算）
+	void RenderFog();       // 地面の近くを流れる霧（加算）
+	void RenderMotes();     // 漂って昇っていく光の粒（加算）
 };
 

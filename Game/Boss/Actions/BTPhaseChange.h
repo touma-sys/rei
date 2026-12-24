@@ -1,4 +1,14 @@
-﻿#pragma once
+﻿/**
+ * @file   BTPhaseChange.h
+ *
+ * @brief  形態の切りかわり中のボスを止めておくノードに関するヘッダファイル
+ *
+ * @author 制作者名
+ *
+ * @date   2026/12/24
+ */
+
+#pragma once
 #include "Game/Boss/Core/BTNode.h"
 #include"Game/Boss/Boss.h"
 

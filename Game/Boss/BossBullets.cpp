@@ -11,8 +11,8 @@
 // ヘッダファイルの読み込み ===============================================
 #include "pch.h"
 #include "BossBullets.h"
-#include "Game/Game/Screen.h"
-#include "Game/System/ImageManager.h"
+#include "Game/Game/Common/Screen.h"
+#include "Game/System/Manager/ImageManager.h"
 
 
 

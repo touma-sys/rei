@@ -12,10 +12,10 @@
 #pragma once
 
 // ヘッダファイルの読み込み ===============================================
-#include "Game/Game/GameMath.h"
+#include "Game/Game/Common/GameMath.h"
 #include "Game/Enemy/Minions.h"
-#include"Game/System/ImageManager.h"
-#include"Game/System/Animation.h"
+#include"Game/System/Manager/ImageManager.h"
+#include"Game/System/Effect/Animation.h"
 #include "BossBullets.h"
 #include "BossAI.h"
 #include "Actions/BossFlinching.h"
@@ -117,21 +117,18 @@ private:
 	static constexpr int ANIM_RUSH    = 3;   // 突撃（boss.png 4段目）
 	static constexpr int ANIM_FLINCH  = 4;   // 怯み（boss2.png 1段目）
 	static constexpr int ANIM_WARP    = 5;   // ワープ（boss2.png 2段目）
-	static constexpr int ANIM_DEFEAT  = 6;   // 撃破（boss2.png 3段目）
+	static constexpr int ANIM_DEFEAT  = 6;   // 撃破（boss2.png 3段目）。今は使っていない（形態の切りかわりは召喚の段を使う）
 	static constexpr int ANIM_PURIFY  = 7;   // 浄化（boss_purify_16x1.png。最後に倒されたとき）
 	static constexpr int MAX_HP_BY_PHASE[3] = { 10, 10,10 };   // 形態ごとの体力（第1・第2・第3）
 	void UpdateAnimationState();   // 今の状態を調べて、変わったらアニメーションを再生し直す
 	int  m_animState = -1;       // 今のアニメーションの状態（-1＝まだ何も再生していない）
 	bool m_isRushing = false;    // 突撃中か
-	// ===== 倒れたときに落ちる・復活して浮き上がる =====
+	// ===== 最後に倒されたとき、地面まで落ちる =====
 	static constexpr float FALL_GRAVITY = 2000.0f;   // 落ちるときの重力
-	static constexpr float RISE_SPEED = 300.0f;      // 浮き上がる速さ[1秒あたり]
 
-	void UpdateFallAndRise(float elapsedTime, float groundY);   // 落ちる・浮き上がる処理
+	void UpdateFall(float elapsedTime, float groundY);   // 落ちる処理
 
 	float m_fallSpeed = 0.0f;   // 今の落ちる速さ
-	float m_floatY = 0.0f;      // 浮き上がって戻る高さ（崩れ始めたときの高さ）
-	bool  m_isRising = false;   // 元の高さまで浮き上がっている途中か
 
 	// ===== 分身 =====
 	BossClones  m_clones;        // 偽物

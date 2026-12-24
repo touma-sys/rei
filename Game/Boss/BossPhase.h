@@ -1,4 +1,14 @@
-﻿#pragma once
+﻿/**
+ * @file   BossPhase.h
+ *
+ * @brief  ボスの形態（第1〜第3）と切りかわりの時間に関するヘッダファイル
+ *
+ * @author 制作者名
+ *
+ * @date   2026/12/24
+ */
+
+#pragma once
 
 // ボスの形態（第1〜第3）と、形態が切りかわるまでの時間を管理するクラス
 class BossPhase

@@ -11,7 +11,7 @@
  // ヘッダファイルの読み込み ===============================================
 #include "pch.h"
 #include "Enemy.h"
-#include "Game/System/ImageManager.h"
+#include "Game/System/Manager/ImageManager.h"
 
 
 

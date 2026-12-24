@@ -1,4 +1,14 @@
-﻿#include "pch.h"
+﻿/**
+ * @file   BossPhase.cpp
+ *
+ * @brief  ボスの形態（第1〜第3）と切りかわりの時間に関するソースファイル
+ *
+ * @author 制作者名
+ *
+ * @date   2026/12/24
+ */
+
+#include "pch.h"
 #include "BossPhase.h"
 
 /**

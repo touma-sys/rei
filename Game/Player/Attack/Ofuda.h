@@ -12,9 +12,9 @@
 #pragma once
 
 // ヘッダファイルの読み込み ===============================================
-#include"Game/Game/GameMath.h"
-#include"Game/Game/Screen.h"
-#include<Game/System/ImageManager.h>
+#include"Game/Game/Common/GameMath.h"
+#include"Game/Game/Common/Screen.h"
+#include"Game/System/Manager/ImageManager.h"
 // クラスの定義 ===========================================================
 /**
  * @brief お札（まっすぐ飛び、近くの敵をホーミングする）
