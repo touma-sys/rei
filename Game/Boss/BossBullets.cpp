@@ -69,6 +69,7 @@ void BossBullets::Update(float elapsedTime) {
 		// 画面の外に出たら消す
 		if (m_bullets[i].position.x < -50.0f || m_bullets[i].position.x > Screen::WIDTH + 50.0f ||
 			m_bullets[i].position.y < -50.0f || m_bullets[i].position.y > Screen::HEIGHT + 50.0f) {
+			m_bullets[i].isActive = false;   // 使い終わった弾を空ける（空けないと、400発で撃てなくなる）
 		}
 	}
 }

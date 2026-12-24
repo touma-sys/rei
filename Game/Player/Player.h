@@ -84,8 +84,7 @@ private:
 	int m_hp;                 // 今の体力
 	float m_invincibleTimer;  // 無敵の残り時間[秒]
 	PlayerFlinching m_flinching;   // 怯み（ノックバック）
-	float m_lastPushDir = 1.0f;    // 最後に吹き飛んだ向き（右なら1、左なら-1。やられたとき、この向きに倒れる）
-	float m_fallRate    = 0.0f;    // 倒れ具合（0.0＝立っている → 1.0＝倒れきった）
+	float m_fallRate    = 0.0f;    // 倒れるアニメの進み具合（0.0＝1コマ目 → 1.0＝最後のコマ。player_defeat.png）
 	float m_brightness  = 1.0f;    // 絵の明るさ（やられたあと、だんだん暗くなる）
 
 	// ===== 霊力 =====
@@ -107,6 +106,12 @@ private:
 	static constexpr float DAMAGE_ANIM_TIME = 0.4f;   // 被ダメージの絵を出す時間[秒]
 
 	void UpdateAnimationState();   // 今の状態を調べて、変わったらアニメーションを再生し直す
+
+	// ===== 画面の外に出ない =====
+	static constexpr float DRAW_OFFSET_X  = 25.0f;   // 絵の中心は m_position.x からこれだけ右（Render と同じ）
+	static constexpr float SCREEN_MARGIN  = 30.0f;   // 絵の中心が、画面の左右の端からこれより外に出ない
+	static constexpr float SCREEN_TOP_Y   = 70.0f;   // m_position.y がこれより上に行かない（頭が画面の上から出ない）
+	void ClampToScreen();          // 画面の外に出ていたら、画面の中に戻す
 
 	Animation m_animation;        // アニメーション
 	int   m_animState = -1;       // 今のアニメーションの状態（-1＝まだ何も再生していない）

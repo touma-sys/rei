@@ -13,6 +13,7 @@
 #include "pch.h"
 #include "Boss.h"
 #include <cmath>   // 弾を回す（第3形態）
+#include "Game/Game/Common/Screen.h"   // 画面の外に出ない
 
 
 
@@ -249,7 +250,7 @@ Vector2D Boss::GetPosition() {
  * @return なし
  */
 void Boss::SetPosition(Vector2D target) {
-	m_Bossposition = target;
+	m_Bossposition = ClampToScreen(target);   // 突撃・後ろに下がる・ワープで、画面の外に出ない
 }
 
 
@@ -262,7 +263,7 @@ void Boss::SetPosition(Vector2D target) {
  * @return なし
  */
 void Boss::SetWarpTarget(Vector2D target) {
-	m_warpTarget = target;
+	m_warpTarget = ClampToScreen(target);   // 行き先の魔法陣も、画面の中に出す
 }
 
 
@@ -584,4 +585,26 @@ const wchar_t* Boss::GetTitleNameOf(int phase) {
 	case 2:  return L"冥府の屍術師 リッチ";
 	default: return L"冥府の王 リッチ";
 	}
+}
+
+
+
+/**
+ * @brief 画面の中におさめた位置を返す（左右と上。下は地面に落ちる処理があるのでいらない）
+ *
+ * @param[in] position おさめたい位置
+ *
+ * @return 画面の中におさめた位置
+ */
+Vector2D Boss::ClampToScreen(Vector2D position) {
+	if (position.x < SCREEN_MARGIN_X) {
+		position.x = SCREEN_MARGIN_X;
+	}
+	if (position.x > Screen::WIDTH - SCREEN_MARGIN_X) {
+		position.x = Screen::WIDTH - SCREEN_MARGIN_X;
+	}
+	if (position.y < SCREEN_MARGIN_TOP) {
+		position.y = SCREEN_MARGIN_TOP;
+	}
+	return position;
 }

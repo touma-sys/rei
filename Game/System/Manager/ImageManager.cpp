@@ -87,6 +87,7 @@ void ImageManager::LoadAll()
 {
 	Load(L"bg", L"Resources/Textures/gb.jpeg");   // 背景
 	Load(L"player", L"Resources/Textures/player.png");           // プレイヤー（4x5）
+	Load(L"player_defeat", L"Resources/Textures/player_defeat.png");   // プレイヤーがやられたとき（4x4・16コマ。1コマは player.png と同じ 464x460）
 	Load(L"boss", L"Resources/Textures/boss_8x4.png");         // ボスの攻撃（8x4・中割り入り）
 	Load(L"boss2", L"Resources/Textures/boss2_8x3.png");       // ボスの状態（8x3・中割り入り）
 	Load(L"boss_purify", L"Resources/Textures/boss_purify_16x1.png");   // ボスの浄化（16x1・最後に倒されたとき）

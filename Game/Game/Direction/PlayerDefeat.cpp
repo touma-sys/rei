@@ -154,14 +154,14 @@ float PlayerDefeat::GetTimeScale() const {
 
 
 /**
- * @brief 倒れ具合を取得する（止まっている間は立ったまま、スローの間に倒れる）
+ * @brief 倒れるアニメの進み具合を取得する（止まっている間は1コマ目、そのあと1.6秒かけて16コマ進む）
  *
  * @param なし
  *
  * @return 0.0（立っている）→ 1.0（倒れきった）
  */
 float PlayerDefeat::GetFallRate() const {
-	return Rate(m_timer, 0.5f, 0.6f);
+	return Rate(m_timer, FREEZE_TIME, FALL_TIME);
 }
 
 

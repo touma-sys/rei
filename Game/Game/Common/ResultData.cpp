@@ -151,7 +151,7 @@ int ResultData::GetScore() {
 		int over = (int)((m_playTime - TARGET_TIME) / 10.0f) + 1;
 		score -= over * 5;
 	}
-	score -= m_damageTaken * 10;    // ダメージ：1につき -10
+	score -= m_continueCount * 15;  // 再挑戦：1回につき -15
 	score -= m_specialCount * 5;    // 必殺技：1回につき -5
 
 	if (score < 0) {

@@ -22,7 +22,7 @@
  * @brief プレイヤーがやられたときの演出（約3.4秒。終わったらリザルトへ。文字は出さない）
  *
  *   0.0〜0.4秒 時間が止まる。画面が赤く光り、ふちが赤黒くなる
- *   0.4〜1.2秒 スロー。巫女が吹き飛んで、その向きに倒れる
+ *   0.4〜2.0秒 巫女が、のけぞって → ひざをついて → 前に崩れて倒れる（player_defeat.png の16コマ。1.2秒まではスロー）
  *   1.2〜2.6秒 倒れた巫女の体から、青い霊力の光の粒が抜けて昇る。巫女の絵がだんだん暗くなる
  *   2.4〜3.2秒 画面全体がゆっくり暗くなる
  *
@@ -46,7 +46,7 @@ public:
 	void RenderFront();                     // 赤い光・ふちの赤黒さ・暗転
 
 	float GetTimeScale() const;    // プレイヤーの時間の速さ（0.0＝止まる、スロー、1.0＝ふつう）
-	float GetFallRate() const;     // 倒れ具合（0.0＝立っている → 1.0＝倒れきった）
+	float GetFallRate() const;     // 倒れるアニメの進み具合（0.0＝1コマ目 → 1.0＝最後のコマ）
 	float GetBrightness() const;   // 巫女の絵の明るさ（1.0＝ふつう → だんだん暗く）
 	bool  IsFinished() const;      // 演出が終わったか（リザルトへ進んでいい）
 
@@ -56,6 +56,7 @@ private:
 	static constexpr float FREEZE_TIME = 0.4f;    // 止まっている時間[秒]
 	static constexpr float SLOW_END    = 1.2f;    // スローが終わる時間[秒]
 	static constexpr float SLOW_SCALE  = 0.35f;   // スローの速さ
+	static constexpr float FALL_TIME   = 1.6f;    // 倒れるアニメ（16コマ）にかける時間[秒]
 	static constexpr float SOUL_START  = 1.2f;    // 霊力が抜け始める時間[秒]
 	static constexpr float DARK_START  = 2.4f;    // 画面が暗くなり始める時間[秒]
 	static constexpr float TOTAL_TIME  = 3.4f;    // 演出の長さ[秒]

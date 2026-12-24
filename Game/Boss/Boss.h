@@ -110,6 +110,11 @@ private:
 	BossFlinching m_bssFlinching;
 	Animation m_Animation;
 	BossPhase m_phase;
+
+	// ===== 画面の外に出ない =====
+	static constexpr float SCREEN_MARGIN_X   = 70.0f;    // 中心が、画面の左右の端からこれより外に出ない（体の半分くらい）
+	static constexpr float SCREEN_MARGIN_TOP = 120.0f;   // 中心が、画面の上からこれより上に行かない（頭が出ない）
+	Vector2D ClampToScreen(Vector2D position);           // 画面の中におさめた位置を返す
 	// ===== アニメーション =====
 	static constexpr int ANIM_IDLE    = 0;   // 待機（boss.png 1段目）
 	static constexpr int ANIM_SUMMON  = 1;   // 召喚（boss.png 2段目）

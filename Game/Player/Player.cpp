@@ -143,6 +143,9 @@ void Player::Update(float timeScale, Stage& stage){
 			m_velocity.y = 0.0f;
 		}
 	}
+	// 画面の外に出ないようにする（移動・ダッシュ・ノックバックを全部すませたあと）
+	ClampToScreen();
+
 	// アニメーション
 	UpdateAnimationState();
 	m_animation.Update(timeScale);
@@ -176,24 +179,30 @@ void Player::Render() {
 	int drawX = (int)(m_position.x + 25.0f);
 	int drawY = (int)(m_position.y + 40.0f - FOOT_Y * SCALE);
 
-	// やられたとき：吹き飛んだ向きに倒れる（絵を回して、寝た分だけ下げて地面に付ける）
-	constexpr float FALL_DOWN_Y = 35.0f;   // 倒れきったときに下げる量（立っているときの体の中心 → 寝たときの体の中心）
-	double angle = 0.0;
-	if (m_fallRate > 0.0f) {
-		float e = m_fallRate * m_fallRate * (3.0f - 2.0f * m_fallRate);   // ゆっくり始まって、ゆっくり止まる
-		angle = e * (DX_PI / 2.0) * m_lastPushDir;                         // 90度まで回す（吹き飛んだ向きに頭が倒れる）
-		drawY += (int)(FALL_DOWN_Y * e);
+	// やられたとき：player_defeat.png（横4コマ×縦4段＝16コマ）の、倒れる進み具合に合ったコマを描く
+	// （1コマの大きさと足元の位置は player.png と同じにしてあるので、描く場所はそのままでいい）
+	const wchar_t* imageName = L"player";
+	if (!IsAlive()) {
+		constexpr int DEFEAT_COLUMNS = 4;    // 横のコマ数
+		constexpr int DEFEAT_FRAMES  = 16;   // 全部のコマ数
+		int frame = (int)(m_fallRate * DEFEAT_FRAMES);   // 0.0〜1.0 → 0〜15 コマ目
+		if (frame > DEFEAT_FRAMES - 1) {
+			frame = DEFEAT_FRAMES - 1;   // 倒れきったら、最後のコマで止める
+		}
+		frameX = frame % DEFEAT_COLUMNS;   // 横：あまり
+		frameY = frame / DEFEAT_COLUMNS;   // 縦：わり算
+		imageName = L"player_defeat";
 	}
 
 	// 元の絵は右向きなので、左を向いているときだけ左右反転する
 	int isTurn = (m_facing < 0) ? TRUE : FALSE;
 
-	int handle = ImageManager::GetInstance().Get(L"player");
+	int handle = ImageManager::GetInstance().Get(imageName);
 	int bright = (int)(255.0f * m_brightness);   // やられたあと、だんだん暗くなる
 	SetDrawBright(bright, bright, bright);
 	DrawRectRotaGraph(drawX, drawY,
 		frameX * FRAME_W, frameY * FRAME_H, FRAME_W, FRAME_H,
-		SCALE, angle, handle, TRUE, isTurn);
+		SCALE, 0.0, handle, TRUE, isTurn);
 	SetDrawBright(255, 255, 255);   // 明るさを元に戻す
 }
 
@@ -304,7 +313,6 @@ void Player::TakeDamage(int damage, float fromX) {
 	// 怯み：ぶつかった相手から離れる向きに下がる（後ろから当たったら前へ飛ぶ）
 	float pushDir = (m_position.x < fromX) ? -1.0f : 1.0f;   // 相手が右にいたら左へ、左にいたら右へ
 	m_flinching.Start(pushDir);
-	m_lastPushDir = pushDir;   // やられたとき、この向きに倒れる
 	m_velocity.y = -PlayerFlinching::KNOCKBACK_JUMP;   // 少し浮く
 	m_isGrounded = false;
 }
@@ -425,7 +433,6 @@ void Player::TakeUltimateDamage() {
 
 	m_invincibleTimer = INVINCIBLE_TIME;              // しばらく無敵
 	m_flinching.Start(-m_facing);                     // 大技は相手がいないので、向いている方向の反対（後ろ）に下がる
-	m_lastPushDir = -m_facing;                        // やられたとき、この向きに倒れる
 	m_velocity.y = -PlayerFlinching::KNOCKBACK_JUMP;  // 少し浮く
 	m_isGrounded = false;
 }
@@ -593,6 +600,9 @@ void Player::UpdateDefeat(float elapsedTime, Stage& stage) {
 		}
 	}
 
+	// 吹き飛んでも、画面の外には出ない
+	ClampToScreen();
+
 	// アニメーション（被ダメージの絵を最後のコマまで進めて止める）
 	UpdateAnimationState();
 	m_animation.Update(elapsedTime);
@@ -611,4 +621,33 @@ void Player::UpdateDefeat(float elapsedTime, Stage& stage) {
 void Player::SetDefeatLook(float fallRate, float brightness) {
 	m_fallRate   = fallRate;
 	m_brightness = brightness;
+}
+
+
+
+/**
+ * @brief 画面の外に出ていたら、画面の中に戻す（左右と上。下は地面があるのでいらない）
+ *
+ * @param なし
+ *
+ * @return なし
+ */
+void Player::ClampToScreen() {
+	// 左右：絵の中心（m_position.x + DRAW_OFFSET_X）が、端から SCREEN_MARGIN の内側にあるようにする
+	float minX = SCREEN_MARGIN - DRAW_OFFSET_X;
+	float maxX = Screen::WIDTH - SCREEN_MARGIN - DRAW_OFFSET_X;
+	if (m_position.x < minX) {
+		m_position.x = minX;
+	}
+	if (m_position.x > maxX) {
+		m_position.x = maxX;
+	}
+
+	// 上：頭が画面の上から出ないようにする。上に向かう勢いも止める（天井にぶつかった感じ）
+	if (m_position.y < SCREEN_TOP_Y) {
+		m_position.y = SCREEN_TOP_Y;
+		if (m_velocity.y < 0.0f) {
+			m_velocity.y = 0.0f;
+		}
+	}
 }

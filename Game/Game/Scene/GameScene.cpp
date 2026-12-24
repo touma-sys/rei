@@ -55,7 +55,7 @@ void GameScene::Initialize()
 {
 	m_stage.Initialize();
 	// ゲームの初期化
-	m_player.Initialize(Vector2D{ 100.0f,550.0f });
+	m_player.Initialize(Vector2D{ 100.0f,560.0f });
 	m_boss.Initialize(Vector2D{ 900.0f, 300.0f });
 	m_effects.Initialize();
 	m_intro.Start();          // ボスの登場演出から始める
@@ -67,7 +67,7 @@ void GameScene::Initialize()
 		m_boss.StartFromPhase(result.GetReachedPhase());   // やられた形態の始まりから
 		m_playTime     = result.GetPlayTime();             // タイマーは、やられたときの時間から
 		m_specialCount = result.GetSpecialCount();         // 必殺技の回数も引きつぐ
-		m_damageBefore = result.GetDamageTaken();          // 受けたダメージも足していく
+		m_damageBefore = 0;          // 受けたダメージも足していく
 		m_continueCount = result.GetContinueCount() + 1;
 	}
 }
@@ -256,11 +256,12 @@ void GameScene::Update(float elapsedTime)
 		m_slowMotion.Start(SLOW_TIME, SLOW_SCALE);   // ボスに当たったらスロー
 	}
 	// 演出中は、ボスの弾を全部消す
-	if (m_specialsttack.IsProtecting()) {
+	/*if (m_specialsttack.IsProtecting()) {
 		m_boss.ClearBullets();
-	}
-	m_boss.Update(gameTime, m_player.GetPosition(), m_stage.GetGroundY());
-
+	}*/
+	
+		m_boss.Update(gameTime, m_player.GetPosition(), m_stage.GetGroundY());
+	
 	// 幽霊を祓った（このフレームで倒れた）→ 霊力が回復する
 	if (wasEnemyAlive && !m_enemy.IsAlive()) {
 		m_player.OnPurify();
@@ -357,7 +358,7 @@ void GameScene::Update(float elapsedTime)
 	}
 
 	// ===== ボスの弾に当たったらダメージ =====
-	if (m_boss.HitBullet(m_player.GetRect()) && !m_specialsttack.IsProtecting()) {   // 必殺技の演出中は無敵
+	if (!m_specialsttack.IsProtecting() && m_boss.HitBullet(m_player.GetRect())) {   // 必殺技の演出中は無敵（弾はすり抜ける）
 		m_player.TakeDamage(1, m_boss.GetPosition().x);   // 弾はボスから飛んでくるので、ボスから離れる向きに飛ぶ
 	}
 
